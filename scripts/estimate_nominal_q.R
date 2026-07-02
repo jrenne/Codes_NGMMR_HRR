@@ -7,7 +7,7 @@ suppressPackageStartupMessages({
 source(file.path("scripts", "estimation_helpers.R"))
 
 make_tail_weight_spec <- function(tail_bin_weight = 3,
-                                  tail_moment_weight = 5,
+                                  tail_moment_weight = 0,
                                   fwd_bin_weight = 1,
                                   fwd_tail_bin_weight = tail_bin_weight,
                                   tail_weight_side = c("high", "both")) {
@@ -49,25 +49,17 @@ weighted_finegrid_loss <- function(model_g5, model_g10, model_fwd,
                     model_g10 - target_g10)
     bin_weights <- weight_spec$bin_weights[1:16]
   }
-  bin_loss <- mean(bin_weights * bin_errors^2)
+  bin_loss <- sum(bin_weights * bin_errors^2) / sum(bin_weights)
 
   tail_errors <- c(
     sum(model_g5[7:8]) - sum(target_g5[7:8]),
     sum(model_g10[7:8]) - sum(target_g10[7:8])
   )
-  if (include_fwd) {
-    ## The optional 5y5y target is not part of the baseline specification.
-    ## Do not also impose the explicit tail-moment overweight on it.
-  }
   if (weight_spec$tail_weight_side == "both") {
     low_tail_errors <- c(
       sum(model_g5[1:2]) - sum(target_g5[1:2]),
       sum(model_g10[1:2]) - sum(target_g10[1:2])
     )
-    if (include_fwd) {
-      ## Same logic as above: low-tail moment overweight applies only to the
-      ## directly option-implied 5y and 10y targets.
-    }
     tail_errors <- as.vector(rbind(low_tail_errors, tail_errors))
   }
   tail_loss <- weight_spec$tail_moment_weight * mean(tail_errors^2)
@@ -369,7 +361,6 @@ fit_one_month_finegrid <- function(month_id,
     } else {
       0
     },
-    fwd_proxy_weight = fwd_proxy_weight,
     fwd_bounds_weight = fwd_bounds_weight,
     tail_bin_weight = weight_spec$tail_bin_weight,
     fwd_bin_weight = weight_spec$fwd_bin_weight,
@@ -425,7 +416,7 @@ main <- function() {
   nlminb_iter <- as.integer(Sys.getenv("NLMINB_ITER", unset = "20"))
   nm_iter <- as.integer(Sys.getenv("NM_ITER", unset = "1000"))
   tail_bin_weight <- as.numeric(Sys.getenv("TAIL_BIN_WEIGHT", unset = "1.5"))
-  tail_moment_weight <- as.numeric(Sys.getenv("TAIL_MOMENT_WEIGHT", unset = "2"))
+  tail_moment_weight <- as.numeric(Sys.getenv("TAIL_MOMENT_WEIGHT", unset = "0"))
   fwd_bin_weight <- as.numeric(Sys.getenv("FWD_BIN_WEIGHT", unset = "0"))
   fwd_tail_bin_weight <- as.numeric(Sys.getenv("FWD_TAIL_BIN_WEIGHT", unset = "0"))
   tail_weight_side <- Sys.getenv("TAIL_WEIGHT_SIDE", unset = "high")
@@ -542,7 +533,7 @@ main <- function() {
                   area, length(month_ids), n_cores))
   message(sprintf("Target horizons: %s.", target_label))
   message(sprintf("Variant: %s.", variant))
-  message(sprintf("Weights: side=%s, tail bins=%g, explicit tail moments=%g.",
+  message(sprintf("Weights: side=%s, tail bins=%g, aggregate tail moment=%g.",
                   tail_weight_side, tail_bin_weight, tail_moment_weight))
   message(sprintf("Objective includes 5y5y target: %s.",
                   ifelse(include_fwd_target, "yes", "no")))

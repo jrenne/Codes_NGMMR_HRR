@@ -56,8 +56,8 @@ estimate_area <- function(area) {
     NM_ITER = as.character(NM_ITER),
     MODEL_VARIANT = "smooth_row_poly3",
     TAIL_WEIGHT_SIDE = "high",
-    TAIL_BIN_WEIGHT = "2",
-    TAIL_MOMENT_WEIGHT = "2",
+    TAIL_BIN_WEIGHT = "4",
+    TAIL_MOMENT_WEIGHT = "0",
     INCLUDE_5Y5Y_TARGET = "0",
     FWD_BIN_WEIGHT = "0",
     FWD_TAIL_BIN_WEIGHT = "0",
@@ -78,7 +78,7 @@ estimate_area <- function(area) {
 required_estimation_outputs <- function() {
   suffix <- paste0(
     "_nominal_Q_refit_smooth_row_poly3_finegrid_targets_",
-    "hightailbin2_tailmoment2_",
+    "hightailbin4_tailmoment0_",
     "spot_only_",
     "lrMean2p5W10_lrExtremeCap20W5_thetaShrinkW0p05"
   )

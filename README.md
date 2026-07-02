@@ -97,8 +97,8 @@ Running `source("main.R")` regenerates:
 
 When `REESTIMATE <- FALSE`, the code uses the stored estimates in:
 
-- `outputs/US_nominal_Q_refit_smooth_row_poly3_finegrid_targets_hightailbin2_tailmoment2_spot_only_lrMean2p5W10_lrExtremeCap20W5_thetaShrinkW0p05/`
-- `outputs/EZ_nominal_Q_refit_smooth_row_poly3_finegrid_targets_hightailbin2_tailmoment2_spot_only_lrMean2p5W10_lrExtremeCap20W5_thetaShrinkW0p05/`
+- `outputs/US_nominal_Q_refit_smooth_row_poly3_finegrid_targets_hightailbin4_tailmoment0_spot_only_lrMean2p5W10_lrExtremeCap20W5_thetaShrinkW0p05/`
+- `outputs/EZ_nominal_Q_refit_smooth_row_poly3_finegrid_targets_hightailbin4_tailmoment0_spot_only_lrMean2p5W10_lrExtremeCap20W5_thetaShrinkW0p05/`
 
 Each folder contains:
 

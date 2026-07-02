@@ -163,8 +163,8 @@ fit_hrr_form_one_month <- function(result, bt, eta0,
       target_fwd = result$target$fwd,
       weight_spec = weight_spec,
       include_fwd = FALSE,
-      fwd_tail4_proxy = NA_real_,
-      fwd_tail4_proxy_weight = 0
+      fwd_tail4_bounds = c(NA_real_, NA_real_),
+      fwd_tail4_bounds_weight = 0
     )
   }
 
@@ -208,14 +208,14 @@ make_hrr_form_consistent_p_series <- function(area, output_dir,
   pinew <- unwrap_matlab_cell(res$pinew)
   bts <- compute_bts(as.numeric(dists$infl))[seq_len(ncol(pinew))]
   weight_spec <- make_tail_weight_spec(
-    tail_bin_weight = 2,
-    tail_moment_weight = 2,
+    tail_bin_weight = 4,
+    tail_moment_weight = 0,
     fwd_bin_weight = 0,
     fwd_tail_bin_weight = 0,
     tail_weight_side = "high"
   )
 
-  n_core <- min(8L, max(1L, parallel::detectCores() - 1L))
+  n_core <- max(1L, as.integer(Sys.getenv("N_CORES", "8")))
   month_rows <- parallel::mclapply(seq_along(results), function(i) {
     eta0 <- hrr_theta_to_z(pinew[, i])
     fit <- fit_hrr_form_one_month(results[[i]], bts[i], eta0, weight_spec)
@@ -329,14 +329,14 @@ make_hrr_form_refit_series <- function(area, output_dir,
   pinew <- unwrap_matlab_cell(res$pinew)
   bts <- compute_bts(as.numeric(dists$infl))[seq_len(ncol(pinew))]
   weight_spec <- make_tail_weight_spec(
-    tail_bin_weight = 2,
-    tail_moment_weight = 2,
+    tail_bin_weight = 4,
+    tail_moment_weight = 0,
     fwd_bin_weight = 0,
     fwd_tail_bin_weight = 0,
     tail_weight_side = "high"
   )
 
-  n_core <- min(8L, max(1L, parallel::detectCores() - 1L))
+  n_core <- max(1L, as.integer(Sys.getenv("N_CORES", "8")))
   month_rows <- parallel::mclapply(seq_along(results), function(i) {
     eta0 <- hrr_theta_to_z(pinew[, i])
     fit <- fit_hrr_form_one_month(results[[i]], bts[i], eta0, weight_spec)
@@ -390,14 +390,14 @@ make_hrr_form_refit_bins <- function(area, output_dir,
   pinew <- unwrap_matlab_cell(res$pinew)
   bts <- compute_bts(as.numeric(dists$infl))[seq_len(ncol(pinew))]
   weight_spec <- make_tail_weight_spec(
-    tail_bin_weight = 2,
-    tail_moment_weight = 2,
+    tail_bin_weight = 4,
+    tail_moment_weight = 0,
     fwd_bin_weight = 0,
     fwd_tail_bin_weight = 0,
     tail_weight_side = "high"
   )
 
-  n_core <- min(8L, max(1L, parallel::detectCores() - 1L))
+  n_core <- max(1L, as.integer(Sys.getenv("N_CORES", "8")))
   month_rows <- parallel::mclapply(seq_along(results), function(i) {
     eta0 <- hrr_theta_to_z(pinew[, i])
     fit <- fit_hrr_form_one_month(results[[i]], bts[i], eta0, weight_spec)

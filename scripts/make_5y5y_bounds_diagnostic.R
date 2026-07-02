@@ -150,7 +150,7 @@ forward_average_bins_model <- function(A, bt,
 default_estimation_out_dir <- function(area) {
   suffix <- paste0(
     "_nominal_Q_refit_smooth_row_poly3_finegrid_targets_",
-    "hightailbin2_tailmoment2_",
+    "hightailbin4_tailmoment0_",
     "spot_only_",
     "lrMean2p5W10_lrExtremeCap20W5_thetaShrinkW0p05"
   )

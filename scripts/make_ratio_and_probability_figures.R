@@ -17,7 +17,7 @@ figure_n_cores <- function() {
 default_out_dir <- function(area) {
   file.path(getwd(), "outputs",
             paste0(area, "_nominal_Q_refit_smooth_row_poly3_finegrid_targets_",
-                   "hightailbin2_tailmoment2_",
+                   "hightailbin4_tailmoment0_",
                    "spot_only_",
                    "lrMean2p5W10_lrExtremeCap20W5_thetaShrinkW0p05"))
 }
@@ -90,9 +90,14 @@ compute_area_ies_series <- function(area, psi_values = c(1 / 3, 1.5),
       Qn_array[, , k] <- amatrix_hrr_101(pinew[, k])
     }
     hrr_p <- read_hrr_p(area)
+    date_vec <- if ("date_stata" %in% names(hrr_p)) {
+      as.Date(hrr_p$date_stata[seq_len(ncol(pinew))])
+    } else {
+      as.Date(paste0(make_month_labels(ncol(pinew)), "-01"))
+    }
     diagnostics <- data.frame(
       month = seq_len(ncol(pinew)),
-      date = as.Date(hrr_p$date_stata[seq_len(ncol(pinew))])
+      date = date_vec
     )
   }
 

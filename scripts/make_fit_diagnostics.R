@@ -1,7 +1,4 @@
-## Fit diagnostics:
-## 1. HRR reported P vs model-consistent P using HRR's own matrices.
-## 2. Nominal-Q high-tail fit: option-implied target, HRR fit, NGMMR fit.
-## 3. Compact RMSE table for 5y and 10y nominal-Q bin probabilities.
+## Real-Q fit diagnostic used in the paper.
 
 suppressPackageStartupMessages({
   library(haven)
@@ -9,7 +6,7 @@ suppressPackageStartupMessages({
 })
 
 source(file.path("scripts", "make_ratio_and_probability_figures.R"))
-source(file.path("scripts", "estimate_nominal_q.R"))
+source(file.path("scripts", "estimate_rn_matrix.R"))
 
 rmse_pp <- function(x) {
   100 * sqrt(mean(x^2, na.rm = TRUE))
@@ -91,10 +88,9 @@ ez_disaster_inputs <- function(n_state) {
   )
 }
 
-consistent_p_tails_from_qn <- function(Qn, bt, psi = 1.5,
-                                       pi_values = extended_pi_grid(nrow(Qn))) {
-  ez <- ez_disaster_inputs(nrow(Qn))
-  Qr <- nominal_to_real_q(Qn, pi_values)
+consistent_p_tails_from_qr <- function(Qr, bt, psi = 1.5,
+                                       pi_values = extended_pi_grid(nrow(Qr))) {
+  ez <- ez_disaster_inputs(nrow(Qr))
   sol <- solve_ez_fixed_point_from_q(
     Qr, ez$g_tilde, ez$g_star,
     beta = ez$beta, gamma = ez$gamma, psi = psi
@@ -116,11 +112,34 @@ consistent_p_tails_from_qn <- function(Qn, bt, psi = 1.5,
   do.call(rbind, rows)
 }
 
-make_nominal_q_fit_series <- function(area) {
+hrr_reference_model <- function(area) {
+  area <- normalize_hrr_area(area)
+  res <- load_hrr_monthquart(area)
+  dists <- load_hrr_dists(area)
+  pinew <- unwrap_matlab_cell(res$pinew)
+  pi_bar <- extended_pi_grid(8L)
+  bts <- compute_bts(as.numeric(dists$infl))[seq_len(ncol(pinew))]
+
+  out <- vector("list", ncol(pinew))
+  for (i in seq_len(ncol(pinew))) {
+    A_real <- amatrix_hrr_101(pinew[, i])
+    spot <- avg_inf_510_fast(A_real, bts[i], pi_bar = pi_bar)
+    out[[i]] <- list(
+      g5 = spot$g5,
+      g10 = spot$g10,
+      fwd = forward_proxy_bins_model(A_real, bts[i]),
+      A = A_real
+    )
+  }
+  out
+}
+
+make_real_q_fit_series <- function(area) {
   area <- normalize_hrr_area(area)
   results <- readRDS(file.path(default_out_dir(area), "all_results.rds"))
   diagnostics <- read.csv(file.path(default_out_dir(area), "diagnostics.csv"))
   diagnostics$date <- as.Date(diagnostics$date)
+  hrr_ref <- hrr_reference_model(area)
 
   rows <- list()
   row_id <- 1L
@@ -136,7 +155,7 @@ make_nominal_q_fit_series <- function(area) {
           threshold = threshold,
           horizon = h,
           q_data = sum(results[[i]]$target[[slot]][idx]),
-          q_hrr_model = sum(results[[i]]$hrr[[slot]][idx]),
+          q_hrr_model = sum(hrr_ref[[i]][[slot]][idx]),
           q_ngmmr_model = sum(results[[i]]$ngmmr[[slot]][idx])
         )
         row_id <- row_id + 1L
@@ -153,7 +172,7 @@ fit_hrr_form_one_month <- function(result, bt, eta0,
   obj <- function(eta) {
     A <- amatrix_hrr_101(z_to_hrr_theta(eta))
     mod <- avg_inf_510_fast(A, bt)
-    fwd <- forward_average_bins_model(A, bt)
+    fwd <- forward_proxy_bins_model(A, bt)
     weighted_finegrid_loss(
       model_g5 = mod$g5,
       model_g10 = mod$g10,
@@ -162,9 +181,7 @@ fit_hrr_form_one_month <- function(result, bt, eta0,
       target_g10 = result$target$g10,
       target_fwd = result$target$fwd,
       weight_spec = weight_spec,
-      include_fwd = FALSE,
-      fwd_tail4_bounds = c(NA_real_, NA_real_),
-      fwd_tail4_bounds_weight = 0
+      include_fwd = FALSE
     )
   }
 
@@ -176,7 +193,7 @@ fit_hrr_form_one_month <- function(result, bt, eta0,
   )
   A <- amatrix_hrr_101(z_to_hrr_theta(fit$par))
   mod <- avg_inf_510_fast(A, bt)
-  fwd <- forward_average_bins_model(A, bt)
+  fwd <- forward_proxy_bins_model(A, bt)
   list(par = fit$par, value = fit$objective, g5 = mod$g5, g10 = mod$g10,
        fwd = fwd, A = A)
 }
@@ -208,8 +225,8 @@ make_hrr_form_consistent_p_series <- function(area, output_dir,
   pinew <- unwrap_matlab_cell(res$pinew)
   bts <- compute_bts(as.numeric(dists$infl))[seq_len(ncol(pinew))]
   weight_spec <- make_tail_weight_spec(
-    tail_bin_weight = 4,
-    tail_moment_weight = 0,
+    tail_bin_weight = 2,
+    tail_moment_weight = 2,
     fwd_bin_weight = 0,
     fwd_tail_bin_weight = 0,
     tail_weight_side = "high"
@@ -219,7 +236,7 @@ make_hrr_form_consistent_p_series <- function(area, output_dir,
   month_rows <- parallel::mclapply(seq_along(results), function(i) {
     eta0 <- hrr_theta_to_z(pinew[, i])
     fit <- fit_hrr_form_one_month(results[[i]], bts[i], eta0, weight_spec)
-    p_rows <- consistent_p_tails_from_qn(fit$A, bts[i], psi = psi)
+    p_rows <- consistent_p_tails_from_qr(fit$A, bts[i], psi = psi)
     p_rows$area <- area
     p_rows$month <- diagnostics$month[i]
     p_rows$date <- diagnostics$date[i]
@@ -312,7 +329,7 @@ make_hrr_form_refit_series <- function(area, output_dir,
   dir.create(cache_dir, showWarnings = FALSE, recursive = TRUE)
   model_tag <- basename(default_out_dir(area))
   cache_file <- file.path(cache_dir,
-                          paste0(area, "_hrr_form_refit_series_",
+                          paste0(area, "_hrr_form_refit_series_hightailbin1_tailmoment2_forward_yoy_",
                                  model_tag, ".csv"))
   if (file.exists(cache_file) && !force) {
     out <- read.csv(cache_file)
@@ -329,8 +346,8 @@ make_hrr_form_refit_series <- function(area, output_dir,
   pinew <- unwrap_matlab_cell(res$pinew)
   bts <- compute_bts(as.numeric(dists$infl))[seq_len(ncol(pinew))]
   weight_spec <- make_tail_weight_spec(
-    tail_bin_weight = 4,
-    tail_moment_weight = 0,
+    tail_bin_weight = 1,
+    tail_moment_weight = 2,
     fwd_bin_weight = 0,
     fwd_tail_bin_weight = 0,
     tail_weight_side = "high"
@@ -373,7 +390,7 @@ make_hrr_form_refit_bins <- function(area, output_dir,
   dir.create(cache_dir, showWarnings = FALSE, recursive = TRUE)
   model_tag <- basename(default_out_dir(area))
   cache_file <- file.path(cache_dir,
-                          paste0(area, "_hrr_form_refit_bins_",
+                          paste0(area, "_hrr_form_refit_bins_hightailbin1_tailmoment2_forward_yoy_",
                                  model_tag, ".csv"))
   if (file.exists(cache_file) && !force) {
     out <- read.csv(cache_file)
@@ -390,8 +407,8 @@ make_hrr_form_refit_bins <- function(area, output_dir,
   pinew <- unwrap_matlab_cell(res$pinew)
   bts <- compute_bts(as.numeric(dists$infl))[seq_len(ncol(pinew))]
   weight_spec <- make_tail_weight_spec(
-    tail_bin_weight = 4,
-    tail_moment_weight = 0,
+    tail_bin_weight = 1,
+    tail_moment_weight = 2,
     fwd_bin_weight = 0,
     fwd_tail_bin_weight = 0,
     tail_weight_side = "high"
@@ -465,7 +482,7 @@ plot_hrr_consistent_p <- function(series, threshold, output_file) {
          horiz = TRUE, inset = 0.01, xpd = NA)
 }
 
-plot_nominal_q_fit <- function(series, threshold, output_file) {
+plot_real_q_fit <- function(series, threshold, output_file) {
   areas <- c("US", "EZ")
   area_names <- c(US = "U.S.", EZ = "Euro area")
   horizons <- c("5y", "10y")
@@ -503,8 +520,8 @@ plot_nominal_q_fit <- function(series, threshold, output_file) {
   par(fig = c(0, 1, 0, 1), new = TRUE, mar = c(0, 0, 0, 0), oma = c(0, 0, 0, 0))
   plot.new()
   legend("bottom",
-         legend = c("Option-implied Q", "HRR fitted Q",
-                    "HRR-form refit", "NGMMR fitted Q"),
+         legend = c("Option-implied real Q", "HRR fitted real Q",
+                    "HRR-form refit", "NGMMR fitted real Q"),
          col = c("gray20", "gray70", "gray45", "black"),
          lty = c(NA, 1, 3, 1), lwd = c(NA, 2, 1.8, 2.4),
          pch = c(4, NA, NA, NA), pt.cex = c(0.85, NA, NA, NA),
@@ -517,6 +534,7 @@ make_full_bin_rmse_rows <- function(output_dir) {
   row_id <- 1L
   for (area in c("US", "EZ")) {
     results <- readRDS(file.path(default_out_dir(area), "all_results.rds"))
+    hrr_ref <- hrr_reference_model(area)
     hrr_form_bins <- make_hrr_form_refit_bins(area, output_dir)
     for (h in c("5y", "10y", "All")) {
       hrr_err <- numeric(0)
@@ -535,7 +553,7 @@ make_full_bin_rmse_rows <- function(output_dir) {
             hrr_form_bins$month == i & hrr_form_bins$horizon == h_label,
           ]
           hrr_form_i <- hrr_form_i[order(hrr_form_i$bin), ]
-          hrr_err <- c(hrr_err, result$hrr[[slot]] - result$target[[slot]])
+          hrr_err <- c(hrr_err, hrr_ref[[i]][[slot]] - result$target[[slot]])
           hrr_form_err <- c(hrr_form_err,
                             hrr_form_i$q_hrr_form_refit_bin -
                               result$target[[slot]])
@@ -607,7 +625,7 @@ make_rmse_table <- function(qfit_series, output_dir) {
     "\\bottomrule",
     "\\end{tabular*}"
   )
-  writeLines(tex, file.path(output_dir, "nominal_Q_tail_rmse_table.tex"))
+  writeLines(tex, file.path(output_dir, "real_Q_tail_rmse_table.tex"))
   rbind(full_table, tail_table)
 }
 
@@ -615,22 +633,11 @@ main <- function() {
   out_dir <- file.path(getwd(), "outputs", "comment_figures")
   dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
-  hrr_p_series <- do.call(rbind, lapply(c("US", "EZ"),
-                                        make_hrr_consistent_p_series))
   qfit_series <- do.call(rbind, lapply(c("US", "EZ"),
-                                       make_nominal_q_fit_series))
+                                       make_real_q_fit_series))
   hrr_form_refit_series <- do.call(
     rbind,
     lapply(c("US", "EZ"), make_hrr_form_refit_series, output_dir = out_dir)
-  )
-  hrr_form_p_series <- do.call(
-    rbind,
-    lapply(c("US", "EZ"), make_hrr_form_consistent_p_series,
-           output_dir = out_dir)
-  )
-  ngmmr_p_series <- do.call(
-    rbind,
-    lapply(c("US", "EZ"), make_ngmmr_consistent_p_series)
   )
   qfit_series <- merge(
     qfit_series,
@@ -646,17 +653,10 @@ main <- function() {
           qfit_series$horizon, qfit_series$date),
   ]
 
-  plot_consistent_p_comparison(
-    hrr_p_series, hrr_form_p_series, ngmmr_p_series, 4,
-    file.path(out_dir, "model_consistent_P_comparison_gt4.pdf")
-  )
-  plot_nominal_q_fit(
+  plot_real_q_fit(
     qfit_series, 4,
-    file.path(out_dir, "nominal_Q_tail_fit_HRR_NGMMR_gt4.pdf")
+    file.path(out_dir, "real_Q_tail_fit_HRR_NGMMR_gt4.pdf")
   )
-
-  rmse_table <- make_rmse_table(qfit_series, out_dir)
-  print(rmse_table)
 
   message("Done.")
   message(sprintf("Outputs written to: %s", out_dir))

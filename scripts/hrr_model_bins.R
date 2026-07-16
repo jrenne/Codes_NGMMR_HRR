@@ -2,7 +2,8 @@
 ##
 ## This script implements a pure-R version of HRR's avg_inf_510.m, but
 ## stores cumulative inflation on an integer half-percentage-point grid.
-## It then validates the output against HRR's saved model-implied bins.
+## It can also validate the output against HRR's saved real-Q model-implied
+## bins. Those saved bins should not be compared directly with nominal targets.
 
 suppressPackageStartupMessages({
   library(R.matlab)
@@ -195,9 +196,11 @@ compute_bts <- function(infl, pi_lim = c(seq(-1, 5, by = 1), Inf)) {
   vapply(as.numeric(infl), function(z) which(pi_lim >= z)[1], integer(1))
 }
 
-validate_against_hrr_saved <- function(test_months = c(1, 40, 80, 121, 122, 123, 166)) {
-  res <- load_hrr_monthquart_us()
-  dists <- load_hrr_dists_us()
+validate_against_hrr_saved_real_q <- function(area = Sys.getenv("AREA", unset = "US"),
+                                              test_months = c(1, 40, 80, 121, 122, 123, 166)) {
+  area <- normalize_hrr_area(area)
+  res <- load_hrr_monthquart(area)
+  dists <- load_hrr_dists(area)
 
   pinew <- unwrap_matlab_cell(res$pinew)
   gs_model <- unwrap_matlab_cell(res$gs.model)
@@ -208,13 +211,13 @@ validate_against_hrr_saved <- function(test_months = c(1, 40, 80, 121, 122, 123,
     x <- pinew[, i]
     A <- amatrix_hrr_101(x)
     fast <- avg_inf_510_fast(A, bts[i])
-    hrr_g5 <- gs_model[, 1, i]
-    hrr_g10 <- gs_model[, 2, i]
+    hrr_real_g5 <- gs_model[, 1, i]
+    hrr_real_g10 <- gs_model[, 2, i]
 
     data.frame(
       month = i,
-      max_abs_g5 = max(abs(fast$g5 - hrr_g5)),
-      max_abs_g10 = max(abs(fast$g10 - hrr_g10)),
+      max_abs_real_q_g5 = max(abs(fast$g5 - hrr_real_g5)),
+      max_abs_real_q_g10 = max(abs(fast$g10 - hrr_real_g10)),
       sum_g5 = sum(fast$g5),
       sum_g10 = sum(fast$g10),
       row_min = min(rowSums(A)),
@@ -224,6 +227,8 @@ validate_against_hrr_saved <- function(test_months = c(1, 40, 80, 121, 122, 123,
 
   do.call(rbind, rows)
 }
+
+validate_against_hrr_saved <- validate_against_hrr_saved_real_q
 
 validate_parameterization <- function(n_draws = 1000, seed = 123) {
   set.seed(seed)

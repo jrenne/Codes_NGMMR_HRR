@@ -1,11 +1,11 @@
-## Helpers for date-by-date nominal RN matrix estimation.
+## Helpers for date-by-date risk-neutral matrix estimation.
 
 suppressPackageStartupMessages({
   library(parallel)
   library(optimx)
 })
 
-source(file.path("scripts", "qn_parameterization.R"))
+source(file.path("scripts", "transition_parameterization.R"))
 
 parse_month_ids <- function(n_month) {
   month_ids_env <- Sys.getenv("MONTH_IDS", unset = "")

@@ -5,6 +5,7 @@ suppressPackageStartupMessages({
 })
 
 source(file.path("scripts", "pq_mapping_helpers.R"))
+source(file.path("scripts", "baseline_config.R"))
 
 figure_n_cores <- function() {
   if (exists("N_CORES", inherits = TRUE)) {
@@ -15,11 +16,7 @@ figure_n_cores <- function() {
 }
 
 default_out_dir <- function(area) {
-  file.path(getwd(), "outputs",
-            paste0(area, "_nominal_Q_refit_smooth_row_poly3_finegrid_targets_",
-                   "hightailbin4_tailmoment0_",
-                   "spot_only_",
-                   "lrMean2p5W10_lrExtremeCap20W5_thetaShrinkW0p05"))
+  baseline_real_q_dir(area)
 }
 
 ies_series_cache_file <- function(area, matrix_source, psi_values) {
@@ -28,7 +25,7 @@ ies_series_cache_file <- function(area, matrix_source, psi_values) {
   source_tag <- if (matrix_source == "ngmmr") {
     basename(default_out_dir(area))
   } else {
-    "hrr_matrices"
+    "hrr_real_matrices"
   }
   psi_tag <- paste0("psi", paste(gsub("[.]", "p", as.character(psi_values)),
                                  collapse = "_"))
@@ -79,16 +76,19 @@ compute_area_ies_series <- function(area, psi_values = c(1 / 3, 1.5),
 
   if (matrix_source == "ngmmr") {
     out_dir <- default_out_dir(area)
-    q_file <- file.path(out_dir, "ngmmr_Q_matrices.rds")
-    Qn_array <- readRDS(q_file)
+    q_file <- file.path(out_dir, "ngmmr_Qr_matrices.rds")
+    Q_array <- readRDS(q_file)
+    matrix_measure <- "real"
     diagnostics <- read.csv(file.path(out_dir, "diagnostics.csv"))
     diagnostics$date <- as.Date(diagnostics$date)
   } else {
     pinew <- unwrap_matlab_cell(res$pinew)
-    Qn_array <- array(NA_real_, dim = c(8, 8, ncol(pinew)))
+    Q_array <- array(NA_real_, dim = c(8, 8, ncol(pinew)))
     for (k in seq_len(ncol(pinew))) {
-      Qn_array[, , k] <- amatrix_hrr_101(pinew[, k])
+      Q_array[, , k] <- amatrix_hrr_101(pinew[, k])
     }
+    ## HRR estimate pinew from their real-risk-neutral Q objects.
+    matrix_measure <- "real"
     hrr_p <- read_hrr_p(area)
     date_vec <- if ("date_stata" %in% names(hrr_p)) {
       as.Date(hrr_p$date_stata[seq_len(ncol(pinew))])
@@ -102,7 +102,7 @@ compute_area_ies_series <- function(area, psi_values = c(1 / 3, 1.5),
   }
 
   infl <- as.numeric(dists$infl)
-  pi_values <- extended_pi_grid(dim(Qn_array)[1])
+  pi_values <- extended_pi_grid(dim(Q_array)[1])
   bts <- compute_bts(infl)[seq_len(dim(res$gs.data)[3])]
   sprt_z <- as.numeric(dists$sprt.Z[, 1])
   years <- as.integer(dists$years[, 1])
@@ -142,9 +142,15 @@ compute_area_ies_series <- function(area, psi_values = c(1 / 3, 1.5),
 
   rows <- list()
   row_id <- 1L
-  for (k in seq_len(dim(Qn_array)[3])) {
-    Qn <- Qn_array[, , k]
-    Qr <- nominal_to_real_q(Qn, pi_values)
+  for (k in seq_len(dim(Q_array)[3])) {
+    Q_model <- Q_array[, , k]
+    if (matrix_measure == "nominal") {
+      Qn <- Q_model
+      Qr <- nominal_to_real_q(Qn, pi_values)
+    } else {
+      Qr <- Q_model
+      Qn <- real_to_nominal_q(Qr, pi_values)
+    }
     bt <- bts[diagnostics$month[k]]
 
     for (psi in psi_values) {
@@ -394,12 +400,6 @@ main <- function() {
   all_series <- do.call(rbind, ngmmr_series_list)
   message("Drawing NGMMR P/Q-ratio figure.")
   plot_ratio_figure(all_series, file.path(out_dir, "figure_ratios_NGMMR.pdf"))
-  message("Drawing physical-probability figure for the 4% threshold.")
-  plot_probability_threshold_figure(
-    all_series, 4,
-    file.path(out_dir, "figure_IES_6plots_HRR_gt4.pdf")
-  )
-
   message("Done.")
   message("Figure outputs have been written.")
 }

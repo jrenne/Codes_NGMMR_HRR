@@ -4,10 +4,10 @@ Replication code for the comment **"How Likely Is an Inflation Disaster? A Comme
 
 The comment revisits the mapping from option-implied risk-neutral inflation distributions to physical inflation tail probabilities in Hilscher, Raviv, and Reis (2025, hereafter HRR). The code implements two exercises:
 
-1. Applying a model-consistent Epstein-Zin change of measure to the nominal risk-neutral transition matrices estimated by HRR.
-2. Refitting parsimonious nominal risk-neutral transition matrices to HRR's option-implied probability targets, and then applying the same model-consistent change of measure.
+1. Applying a model-consistent Epstein-Zin change of measure to the real risk-neutral transition matrices stored by HRR.
+2. Refitting parsimonious real risk-neutral transition matrices to HRR's option-implied real risk-neutral probability targets, and then applying the same model-consistent change of measure.
 
-The package also produces the three-date numerical example and the diagnostics on 5y5y probability targets used in the comment.
+The package also produces the three-date numerical example and the fit diagnostics used in the comment.
 
 ## How To Run
 
@@ -17,7 +17,7 @@ Open `Codes_NGMMR_HRR.Rproj` in RStudio and run:
 source("main.R")
 ```
 
-By default, `main.R` uses the stored US and euro-area nominal-Q estimates and regenerates the figures and tables used in the comment. This is the fastest mode and typically takes about one minute on a standard computer.
+By default, `main.R` uses the stored US and euro-area real-Q estimates and regenerates the figures and tables used in the comment. This is the fastest mode. A first run may take about one minute; subsequent runs use cached probability series and take only a few seconds.
 
 To rerun the date-by-date estimation before producing the outputs, set:
 
@@ -39,7 +39,7 @@ NLMINB_ITER <- 20
 NM_ITER <- 1000
 ```
 
-With `REESTIMATE <- TRUE`, `main.R` reports progress by batches of dates and writes temporary `diagnostics_in_progress.csv` files in the relevant output folders. Runtime depends on the machine and on the number of cores; it is substantially longer than the default reproduction mode.
+With `REESTIMATE <- TRUE`, `main.R` reports progress by batches of dates and writes temporary `diagnostics_in_progress.csv` files in the relevant output folders. Runtime depends on the machine and number of cores; it is substantially longer than the default reproduction mode.
 
 ## Software Requirements
 
@@ -70,15 +70,12 @@ The input files are:
 - `input/dists_EZ.mat`
 - `input/USwestimates.dta`
 - `input/EZwestimates.dta`
-- `input/US_55tails_monthly.dta`
-- `input/EZ_55tails_monthly.dta`
 
 In the scripts:
 
-- `results_est_101_*_monthquart.mat` contains HRR's estimated transition-matrix objects and model-implied probability targets.
+- `results_est_101_*_monthquart.mat` contains HRR's estimated transition-matrix objects and probability targets. In HRR's convention, the stored `pinew` matrices are associated with the real-risk-neutral `Q` objects. The baseline refit targets the real-risk-neutral 5-year and 10-year binned probabilities stored in `gs.data`; the augmented refit also targets `fs.data`, HRR's eight-bin average of the real-risk-neutral year-on-year forward distributions.
 - `dists_*.mat` contains HRR option-implied nominal and real risk-neutral distribution objects.
 - `*westimates.dta` contains HRR reported physical probability series.
-- `*_55tails_monthly.dta` contains HRR's 5y5y nominal tail inputs, used in the 5y5y compatibility diagnostics and comparison figures.
 
 No external data are downloaded by the scripts. The package reads the files in `input/`, regenerates derived estimates and figures, and writes outputs under `outputs/`.
 
@@ -87,23 +84,23 @@ No external data are downloaded by the scripts. The package reads the files in `
 Running `source("main.R")` regenerates:
 
 - `outputs/comment_figures/figure_ratios_HRR.pdf`
-- `outputs/comment_figures/model_consistent_P_comparison_gt4.pdf`
-- `outputs/comment_figures/nominal_Q_tail_fit_HRR_NGMMR_gt4.pdf`
-- `outputs/comment_figures/nominal_Q_tail_rmse_table.tex`
-- `outputs/comment_figures/figure_IES_6plots_HRR_gt4.pdf`
+- `outputs/comment_figures/real_Q_tail_fit_HRR_NGMMR_gt4.pdf`
 - `outputs/comment_figures/figure_ratios_NGMMR.pdf`
-- `outputs/hrr_nominal_real_q_diagnostics/5y5y_tail_bounds_from_5y_10y.pdf`
+- `outputs/comment_figures/P_tail_HRR_quartic_spot_quartic_5y5y.pdf`
+- `outputs/comment_figures/RMSE_HRR_HRRrefit_quartic_NGMMR.tex`
 - `outputs/three_date_ez_example/three_date_ez_table_rows.tex`
 
 When `REESTIMATE <- FALSE`, the code uses the stored estimates in:
 
-- `outputs/US_nominal_Q_refit_smooth_row_poly3_finegrid_targets_hightailbin4_tailmoment0_spot_only_lrMean2p5W10_lrExtremeCap20W5_thetaShrinkW0p05/`
-- `outputs/EZ_nominal_Q_refit_smooth_row_poly3_finegrid_targets_hightailbin4_tailmoment0_spot_only_lrMean2p5W10_lrExtremeCap20W5_thetaShrinkW0p05/`
+- `outputs/US_real_Q_refit_smooth_row_poly4_finegrid_targets_hightailbin1_tailmoment2_fullsupport_spot_only_lrMean2p5W10_lrExtremeCap20W5_lrExtremeFloor2W5_thetaShrinkW0p01/`
+- `outputs/EZ_real_Q_refit_smooth_row_poly4_finegrid_targets_hightailbin1_tailmoment2_fullsupport_spot_only_lrMean2p5W10_lrExtremeCap20W5_lrExtremeFloor2W5_thetaShrinkW0p01/`
+- `outputs/US_real_Q_refit_smooth_row_poly4_finegrid_targets_hightailbin1_tailmoment2_fullsupport_fwdproxy_fwdBin1_fwdTail1_lrMean2p5W10_lrExtremeCap20W5_lrExtremeFloor2W5_thetaShrinkW0p01/`
+- `outputs/EZ_real_Q_refit_smooth_row_poly4_finegrid_targets_hightailbin1_tailmoment2_fullsupport_fwdproxy_fwdBin1_fwdTail1_lrMean2p5W10_lrExtremeCap20W5_lrExtremeFloor2W5_thetaShrinkW0p01/`
 
 Each folder contains:
 
 - `all_results.rds`
-- `ngmmr_Q_matrices.rds`
+- `ngmmr_Qr_matrices.rds`
 - `diagnostics.csv`
 
 ## Code Organization
@@ -111,24 +108,25 @@ Each folder contains:
 All active scripts are stored in `scripts/`.
 
 - `three_date_ez_example.R`: numerical three-date Epstein-Zin example and LaTeX table rows.
+- `baseline_config.R`: shared names for the baseline real-Q estimate folders.
 - `hrr_model_bins.R`: HRR transition-matrix construction and model-implied bin probabilities.
-- `qn_parameterization.R`: nominal risk-neutral transition-matrix parameterizations.
+- `transition_parameterization.R`: transition-matrix parameterizations used for risk-neutral dynamics.
 - `estimation_helpers.R`: optimization and date-loop helpers.
-- `estimate_nominal_q.R`: date-by-date estimation of nominal-Q matrices for `AREA = "US"` or `AREA = "EZ"`.
+- `estimate_rn_matrix.R`: date-by-date estimation of risk-neutral matrices for `AREA = "US"` or `AREA = "EZ"`; the active baseline uses real-Q targets.
 - `pq_mapping_helpers.R`: nominal-to-real and real-to-physical probability mappings.
 - `make_ratio_and_probability_figures.R`: ratio and physical-probability figures.
-- `make_fit_diagnostics.R`: HRR-consistent-probability figures, nominal-Q fit diagnostics, and RMSE table.
-- `make_5y5y_bounds_diagnostic.R`: Frechet-Hoeffding-bound diagnostic for the 5y5y high-inflation probability.
+- `make_fit_diagnostics.R`: real-Q fit diagnostics and the HRR-form refit used in the RMSE comparison.
+- `make_quartic_baseline_comparison.R`: comparison between HRR matrices, the spot-only NGMMR refit, and the NGMMR refit augmented with HRR's average real-risk-neutral year-on-year forward distribution.
 
-The active nominal-Q specification is the nine-parameter `smooth_row_poly3` parameterization. It preserves HRR's zero pattern and uses cubic destination-state logits whose coefficients vary smoothly with the current inflation state. The target set contains only the 5-year and 10-year nominal risk-neutral binned distributions. The 5y5y probabilities are then implied by the fitted transition matrices and used as diagnostics. The estimated matrices are shrunk toward area-specific empirical centers stored in `tempo/smooth_row_poly3_shrinkage/`, with weak long-run plausibility penalties matching the baseline settings in `main.R`.
+The active real-Q specification is the twelve-parameter `smooth_row_poly4` parameterization. It uses full support on the eight inflation states and quartic destination-state logits whose coefficients vary smoothly with the current inflation state. The package estimates two NGMMR target sets: a spot-only version using the 5-year and 10-year real risk-neutral binned distributions in `gs.data`, and an augmented version that also targets the eight-bin `fs.data` distribution. The latter is HRR's average of the real-risk-neutral year-on-year forward distributions for years 6 through 10; it is not the distribution of five-year average inflation over that interval. The ratio and real-Q fit figures use the spot-only NGMMR refit; the probability comparison and RMSE table report both target sets. The objective gives additional weight to the aggregate probability above 4% at the 5-year and 10-year horizons and includes the weak long-run plausibility penalties set in `main.R`. With re-estimation enabled, the final estimates are shrunk toward area-specific centers computed from the first-stage date-level fits.
 
 ## Reproducibility Notes
 
 Run the code from the project root, i.e., the folder containing `main.R`.
 
-The default `REESTIMATE <- FALSE` mode is intended for fast reproduction of the figures and tables. The `REESTIMATE <- TRUE` mode documents and reruns the estimation step that produced the stored nominal-Q matrices.
+The default `REESTIMATE <- FALSE` mode is intended for fast reproduction of the figures and tables. The `REESTIMATE <- TRUE` mode documents and reruns the three-step estimation procedure that produced the stored real-Q matrices: first an unshrunk date-by-date fit, then construction of area-specific shrinkage centers, then the final date-by-date fit.
 
-Model-consistent P/Q series used by several figures are cached under `cache/` so that regenerating charts does not repeatedly solve the same Epstein-Zin fixed-point problems.
+Model-consistent P/Q series are cached under `cache/`, avoiding repeated solutions of the same Epstein-Zin fixed-point problems.
 
 ## License
 

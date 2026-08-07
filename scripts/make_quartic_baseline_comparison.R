@@ -1,4 +1,4 @@
-## Baseline comparison: HRR matrices, NGMMR fitted on 5y/10y, and NGMMR
+## Baseline comparison: HRR matrices, RGNMM fitted on 5y/10y, and RGNMM
 ## fitted on 5y/10y plus HRR's average forward distribution.
 
 source(file.path("scripts", "make_fit_diagnostics.R"))
@@ -37,14 +37,14 @@ make_physical_probability_series <- function() {
 
   spot <- do.call(rbind, lapply(c("US", "EZ"), function(area) {
     compute_ngmmr_series_for_dir(
-      area, "NGMMR 5y/10y",
+      area, "RGNMM 5y/10y",
       quartic_out_dir(area, include_forward = FALSE)
     )
   }))
 
   fwd <- do.call(rbind, lapply(c("US", "EZ"), function(area) {
     compute_ngmmr_series_for_dir(
-      area, "NGMMR + forward",
+      area, "RGNMM + forward",
       quartic_out_dir(area, include_forward = TRUE)
     )
   }))
@@ -55,7 +55,7 @@ make_physical_probability_series <- function() {
 plot_physical_probability_comparison <- function(series, output_file) {
   area_labels <- c(US = "U.S.", EZ = "EA")
   horizons <- c("5y", "5y5y", "10y")
-  calibration_labels <- c("HRR matrices", "NGMMR 5y/10y", "NGMMR + forward")
+  calibration_labels <- c("HRR matrices", "RGNMM 5y/10y", "RGNMM + forward")
   threshold <- 4
 
   pdf(output_file, width = 11.2, height = 7.5, pointsize = 15)
@@ -90,7 +90,7 @@ plot_physical_probability_comparison <- function(series, output_file) {
         if (cal == "HRR matrices") {
           lines(pdat$date, 100 * pdat[[y_col]],
                 col = "gray65", lwd = 2.0, lty = 3)
-        } else if (cal == "NGMMR 5y/10y") {
+        } else if (cal == "RGNMM 5y/10y") {
           lines(pdat$date, 100 * pdat[[y_col]],
                 col = "gray35", lwd = 2.1, lty = 2)
         } else {
@@ -173,8 +173,8 @@ make_quartic_rmse_table <- function(output_dir) {
   labels <- c(
     hrr = "HRR",
     hrr_refit = "HRR-refit",
-    ngmmr_spot = "NGMMR 5y/10y",
-    ngmmr_fwd = "NGMMR + fwd."
+    ngmmr_spot = "RGNMM 5y/10y",
+    ngmmr_fwd = "RGNMM + fwd."
   )
 
   rows <- list()
@@ -219,9 +219,9 @@ make_quartic_rmse_table <- function(output_dir) {
     "\\end{tabular*}",
     "\\endgroup"
   )
-  write.csv(table, file.path(output_dir, "RMSE_HRR_HRRrefit_quartic_NGMMR.csv"),
+  write.csv(table, file.path(output_dir, "RMSE_HRR_HRRrefit_quartic_RGNMM.csv"),
             row.names = FALSE)
-  writeLines(tex, file.path(output_dir, "RMSE_HRR_HRRrefit_quartic_NGMMR.tex"))
+  writeLines(tex, file.path(output_dir, "RMSE_HRR_HRRrefit_quartic_RGNMM.tex"))
   table
 }
 

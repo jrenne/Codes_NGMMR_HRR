@@ -4,6 +4,13 @@
 # re-estimates both target specifications for the United States and euro area.
 REESTIMATE <- FALSE
 
+# Disaster calibration used only in the real-Q to P mapping:
+# - "per_period" uses HRR's 35.6% and 8.5% values in every extreme-state year.
+# - "five_year_episode" chooses per-period probabilities so that the chance of
+#   at least one disaster over five years, starting in the corresponding
+#   extreme inflation state, equals 35.6% and 8.5%.
+DISASTER_CALIBRATION <- "five_year_episode"
+
 # Parallel workers used for date-level estimation and probability series.
 AREAS <- c("US", "EZ")
 N_CORES <- 8

@@ -58,43 +58,9 @@ make_hrr_consistent_p_series <- function(area, psi = 1.5) {
   do.call(rbind, rows)
 }
 
-ez_disaster_inputs <- function(n_state) {
-  beta <- 0.99
-  gamma <- 3
-  g <- 0.02
-  z0_h <- 1.03
-  alpha_h <- 5.45
-  z0_l <- 1.06
-  alpha_l <- 15.18
-  p_bar_h <- 0.356
-  p_bar_l <- 0.085
-
-  kappa <- gamma - 1
-  g_tilde_l <- exp(-kappa * g) *
-    (p_bar_l * alpha_l / (alpha_l - kappa) * z0_l^kappa + 1 - p_bar_l)
-  g_tilde_h <- exp(-kappa * g) *
-    (p_bar_h * alpha_h / (alpha_h - kappa) * z0_h^kappa + 1 - p_bar_h)
-  kappa <- gamma
-  g_star_l <- exp(-kappa * g) *
-    (p_bar_l * alpha_l / (alpha_l - kappa) * z0_l^kappa + 1 - p_bar_l)
-  g_star_h <- exp(-kappa * g) *
-    (p_bar_h * alpha_h / (alpha_h - kappa) * z0_h^kappa + 1 - p_bar_h)
-
-  list(
-    beta = beta,
-    gamma = gamma,
-    g_tilde = c(g_tilde_l, rep(exp((1 - gamma) * g), n_state - 2L), g_tilde_h),
-    g_star = c(g_star_l, rep(exp(-gamma * g), n_state - 2L), g_star_h)
-  )
-}
-
 consistent_p_tails_from_qr <- function(Qr, bt, psi = 1.5,
                                        pi_values = extended_pi_grid(nrow(Qr))) {
-  ez <- ez_disaster_inputs(nrow(Qr))
-  sol <- solve_ez_fixed_point_from_q(
-    Qr, ez$g_tilde, ez$g_star,
-    beta = ez$beta, gamma = ez$gamma, psi = psi
-  )
+  sol <- solve_ez_from_q_with_disasters(Qr, psi = psi)
   P <- sol$P
   rows <- list()
   row_id <- 1L
@@ -208,7 +174,8 @@ make_hrr_form_consistent_p_series <- function(area, output_dir,
   cache_file <- file.path(
     cache_dir,
     paste0(area, "_hrr_form_consistent_p_",
-           model_tag, "_psi", gsub("[.]", "p", as.character(psi)), ".csv")
+           model_tag, "_psi", gsub("[.]", "p", as.character(psi)), "_",
+           disaster_calibration_tag(), ".csv")
   )
   if (file.exists(cache_file) && !force) {
     out <- read.csv(cache_file)
@@ -315,7 +282,7 @@ plot_consistent_p_comparison <- function(hrr_series, hrr_form_series,
          legend = c("HRR reported P",
                     "HRR matrices, consistent P",
                     "HRR-form refit, consistent P",
-                    "NGMMR refit, consistent P"),
+                    "RGNMM refit, consistent P"),
          col = c("gray65", "black", "gray45", "black"),
          lty = c(1, 1, 2, 3), lwd = c(2.4, 2.2, 2.0, 2.0),
          bg = "white", box.col = "gray80", cex = 0.95,
@@ -521,7 +488,7 @@ plot_real_q_fit <- function(series, threshold, output_file) {
   plot.new()
   legend("bottom",
          legend = c("Option-implied real Q", "HRR fitted real Q",
-                    "HRR-form refit", "NGMMR fitted real Q"),
+                    "HRR-form refit", "RGNMM fitted real Q"),
          col = c("gray20", "gray70", "gray45", "black"),
          lty = c(NA, 1, 3, 1), lwd = c(NA, 2, 1.8, 2.4),
          pch = c(4, NA, NA, NA), pt.cex = c(0.85, NA, NA, NA),
@@ -615,7 +582,7 @@ make_rmse_table <- function(qfit_series, output_dir) {
   tex <- c(
     "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}llcccc@{}}",
     "\\toprule",
-    "Area & Horizon & Object & HRR & HRR-form & NGMMR \\\\",
+    "Area & Horizon & Object & HRR & HRR-form & RGNMM \\\\",
     "\\midrule",
     "\\multicolumn{6}{l}{\\emph{Panel A: full binned distributions}}\\\\",
     full_tex_rows,
@@ -655,7 +622,7 @@ main <- function() {
 
   plot_real_q_fit(
     qfit_series, 4,
-    file.path(out_dir, "real_Q_tail_fit_HRR_NGMMR_gt4.pdf")
+    file.path(out_dir, "real_Q_tail_fit_HRR_RGNMM_gt4.pdf")
   )
 
   message("Done.")

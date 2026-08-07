@@ -30,7 +30,8 @@ ies_series_cache_file <- function(area, matrix_source, psi_values) {
   psi_tag <- paste0("psi", paste(gsub("[.]", "p", as.character(psi_values)),
                                  collapse = "_"))
   file.path(cache_dir, paste0(area, "_ies_series_", source_tag, "_",
-                              psi_tag, ".csv"))
+                              psi_tag, "_", disaster_calibration_tag(),
+                              ".csv"))
 }
 
 tail_bins <- function(threshold) {
@@ -115,31 +116,6 @@ compute_area_ies_series <- function(area, psi_values = c(1 / 3, 1.5),
     })
   )
 
-  pi_values_dec <- pi_values / 100
-  beta <- 0.99
-  gamma <- 3
-  g <- 0.02
-  z0_h <- 1.03
-  alpha_h <- 5.45
-  z0_l <- 1.06
-  alpha_l <- 15.18
-  p_bar_h <- 0.356
-  p_bar_l <- 0.085
-
-  kappa <- gamma - 1
-  g_tilde_l <- exp(-kappa * g) *
-    (p_bar_l * alpha_l / (alpha_l - kappa) * z0_l^kappa + 1 - p_bar_l)
-  g_tilde_h <- exp(-kappa * g) *
-    (p_bar_h * alpha_h / (alpha_h - kappa) * z0_h^kappa + 1 - p_bar_h)
-  kappa <- gamma
-  g_star_l <- exp(-kappa * g) *
-    (p_bar_l * alpha_l / (alpha_l - kappa) * z0_l^kappa + 1 - p_bar_l)
-  g_star_h <- exp(-kappa * g) *
-    (p_bar_h * alpha_h / (alpha_h - kappa) * z0_h^kappa + 1 - p_bar_h)
-
-  g_tilde <- c(g_tilde_l, rep(exp((1 - gamma) * g), length(pi_values) - 2L), g_tilde_h)
-  g_star <- c(g_star_l, rep(exp(-gamma * g), length(pi_values) - 2L), g_star_h)
-
   rows <- list()
   row_id <- 1L
   for (k in seq_len(dim(Q_array)[3])) {
@@ -152,10 +128,18 @@ compute_area_ies_series <- function(area, psi_values = c(1 / 3, 1.5),
       Qn <- real_to_nominal_q(Qr, pi_values)
     }
     bt <- bts[diagnostics$month[k]]
+    calibrated_hazards <- if (
+      disaster_calibration_mode() == "five_year_episode"
+    ) {
+      calibrate_episode_disaster_hazards(Qr, psi = 1.5)
+    } else {
+      NULL
+    }
 
     for (psi in psi_values) {
-      sol <- solve_ez_fixed_point_from_q(Qr, g_tilde, g_star,
-                                         beta = beta, gamma = gamma, psi = psi)
+      sol <- solve_ez_from_q_with_disasters(
+        Qr, psi = psi, calibrated_hazards = calibrated_hazards
+      )
       P <- sol$P
       for (threshold in c(4, 5)) {
         q_spot <- tail_prob_5_10_threshold(Qn, bt, threshold, pi_bar = pi_values)
@@ -196,6 +180,10 @@ compute_area_ies_series <- function(area, psi_values = c(1 / 3, 1.5),
           p_5y = p_spot[["y5"]],
           p_10y = p_spot[["y10"]],
           p_5y5y = tail_prob_5y5y_threshold(P, bt, threshold, pi_bar = pi_values),
+          p_disaster_high = sol$p_high,
+          p_disaster_low = sol$p_low,
+          episode_prob_high = sol$episode_prob_high,
+          episode_prob_low = sol$episode_prob_low,
           ez_converged = sol$converged
         )
         row_id <- row_id + 1L
@@ -356,12 +344,13 @@ plot_ratio_figure <- function(all_series, output_file) {
 
 compute_series_tasks <- function(tasks, psi_values, n_cores) {
   worker <- function(task) {
+    matrix_label <- if (task$matrix_source == "ngmmr") "RGNMM" else "HRR"
     message(sprintf("  Computing %s series with %s matrices",
-                    task$area, toupper(task$matrix_source)))
+                    task$area, matrix_label))
     series <- compute_area_ies_series(task$area, psi_values,
                                       matrix_source = task$matrix_source)
     message(sprintf("  Finished %s series with %s matrices",
-                    task$area, toupper(task$matrix_source)))
+                    task$area, matrix_label))
     series
   }
 
@@ -398,8 +387,8 @@ main <- function() {
   names(ngmmr_series_list) <- c("EZ", "US")
 
   all_series <- do.call(rbind, ngmmr_series_list)
-  message("Drawing NGMMR P/Q-ratio figure.")
-  plot_ratio_figure(all_series, file.path(out_dir, "figure_ratios_NGMMR.pdf"))
+  message("Drawing RGNMM P/Q-ratio figure.")
+  plot_ratio_figure(all_series, file.path(out_dir, "figure_ratios_RGNMM.pdf"))
   message("Done.")
   message("Figure outputs have been written.")
 }

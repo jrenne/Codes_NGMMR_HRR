@@ -375,7 +375,7 @@ plot_finegrid_rmse <- function(diagnostics, output_file) {
          main = title, las = 1)
     grid()
     lines(diagnostics$date, ngmmr, col = "black", lwd = 2)
-    legend("topleft", legend = c("HRR", "NGMMR"),
+    legend("topleft", legend = c("HRR", "RGNMM"),
            col = c("gray55", "black"), lwd = 2, bty = "n")
   }
 
@@ -384,7 +384,7 @@ plot_finegrid_rmse <- function(diagnostics, output_file) {
   plot_one(diagnostics$rmse5_hrr_pp, diagnostics$rmse5_ngmmr_pp, "5y")
   plot_one(diagnostics$rmse10_hrr_pp, diagnostics$rmse10_ngmmr_pp, "10y")
   plot_one(diagnostics$rmse_fwd_hrr_pp, diagnostics$rmse_fwd_ngmmr_pp, "5y5y")
-  mtext("Fine-grid target fit: HRR matrix vs. NGMMR",
+  mtext("Fine-grid target fit: HRR matrix vs. RGNMM",
         outer = TRUE, font = 2)
 }
 
@@ -656,7 +656,7 @@ main <- function() {
       out <- candidates[[which.min(values)]]
     }
     if (verbose) {
-      message(sprintf("Finished month %03d: HRR %.3f pp, NGMMR %.3f pp.",
+      message(sprintf("Finished month %03d: HRR %.3f pp, RGNMM %.3f pp.",
                       month_id,
                       out$diagnostics$rmse24_hrr_pp,
                       out$diagnostics$rmse24_ngmmr_pp))
@@ -700,7 +700,7 @@ main <- function() {
       results <- c(results, batch_results)
       diagnostics_so_far <- write_progress(results)
       elapsed_min <- (proc.time()[["elapsed"]] - start_time) / 60
-      message(sprintf("Completed %d/%d dates in %.1f minutes. Mean NGMMR RMSE: %.3f pp.",
+      message(sprintf("Completed %d/%d dates in %.1f minutes. Mean RGNMM RMSE: %.3f pp.",
                       nrow(diagnostics_so_far), length(month_ids), elapsed_min,
                       mean(diagnostics_so_far$rmse24_ngmmr_pp)))
     }
@@ -714,7 +714,7 @@ main <- function() {
       results <- c(results, batch_results)
       diagnostics_so_far <- write_progress(results)
       elapsed_min <- (proc.time()[["elapsed"]] - start_time) / 60
-      message(sprintf("Completed %d/%d dates in %.1f minutes. Mean NGMMR RMSE: %.3f pp.",
+      message(sprintf("Completed %d/%d dates in %.1f minutes. Mean RGNMM RMSE: %.3f pp.",
                       nrow(diagnostics_so_far), length(month_ids), elapsed_min,
                       mean(diagnostics_so_far$rmse24_ngmmr_pp)))
     }

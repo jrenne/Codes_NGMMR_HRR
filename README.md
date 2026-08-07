@@ -1,23 +1,31 @@
-# Codes_NGMMR_HRR
+# RGNMM replication package
 
 Replication code for the comment **"How Likely Is an Inflation Disaster? A Comment"** by Sophie Guilloux-Nefussi, Magali Marx, Sarah Mouabbi, and Jean-Paul Renne.
 
 The comment revisits the mapping from option-implied risk-neutral inflation distributions to physical inflation tail probabilities in Hilscher, Raviv, and Reis (2025, hereafter HRR). The code implements two exercises:
 
 1. Applying a model-consistent Epstein-Zin change of measure to the real risk-neutral transition matrices stored by HRR.
-2. Refitting parsimonious real risk-neutral transition matrices to HRR's option-implied real risk-neutral probability targets, and then applying the same model-consistent change of measure.
+2. Refitting real risk-neutral transition matrices to HRR's option-implied real risk-neutral probability targets, and then applying the same model-consistent change of measure.
 
 The package also produces the three-date numerical example and the fit diagnostics used in the comment.
 
 ## How To Run
 
-Open `Codes_NGMMR_HRR.Rproj` in RStudio and run:
+Open `Codes_RGNMM_HRR.Rproj` in RStudio and run:
 
 ```r
 source("main.R")
 ```
 
-By default, `main.R` uses the stored US and euro-area real-Q estimates and regenerates the figures and tables used in the comment. This is the fastest mode. A first run may take about one minute; subsequent runs use cached probability series and take only a few seconds.
+By default, `main.R` uses the stored US and euro-area real-Q estimates and regenerates the figures and tables used in the comment. This is the fastest mode. The first probability-mapping run can take several minutes; subsequent runs use cached probability series and take only a few seconds.
+
+The disaster-probability convention used in the real-Q to physical mapping is selected by:
+
+```r
+DISASTER_CALIBRATION <- "five_year_episode"
+```
+
+This setting chooses the per-period disaster probabilities so that, conditional on starting in the corresponding extreme inflation state, the probability of at least one disaster over five years equals HRR's episode-level estimates: 35.6% for high inflation and 8.5% for low inflation. Persistence is taken from each fitted transition matrix. The hazards are calibrated under the baseline IES of 1.5 and then held fixed when alternative IES values are displayed. The alternative `"per_period"` setting applies 35.6% and 8.5% in every year spent in an extreme state. This switch affects only the real-Q to physical mapping; it does not re-estimate the real-Q matrices.
 
 To rerun the date-by-date estimation before producing the outputs, set:
 
@@ -84,10 +92,10 @@ No external data are downloaded by the scripts. The package reads the files in `
 Running `source("main.R")` regenerates:
 
 - `outputs/comment_figures/figure_ratios_HRR.pdf`
-- `outputs/comment_figures/real_Q_tail_fit_HRR_NGMMR_gt4.pdf`
-- `outputs/comment_figures/figure_ratios_NGMMR.pdf`
+- `outputs/comment_figures/real_Q_tail_fit_HRR_RGNMM_gt4.pdf`
+- `outputs/comment_figures/figure_ratios_RGNMM.pdf`
 - `outputs/comment_figures/P_tail_HRR_quartic_spot_quartic_5y5y.pdf`
-- `outputs/comment_figures/RMSE_HRR_HRRrefit_quartic_NGMMR.tex`
+- `outputs/comment_figures/RMSE_HRR_HRRrefit_quartic_RGNMM.tex`
 - `outputs/three_date_ez_example/three_date_ez_table_rows.tex`
 
 When `REESTIMATE <- FALSE`, the code uses the stored estimates in:
@@ -116,9 +124,9 @@ All active scripts are stored in `scripts/`.
 - `pq_mapping_helpers.R`: nominal-to-real and real-to-physical probability mappings.
 - `make_ratio_and_probability_figures.R`: ratio and physical-probability figures.
 - `make_fit_diagnostics.R`: real-Q fit diagnostics and the HRR-form refit used in the RMSE comparison.
-- `make_quartic_baseline_comparison.R`: comparison between HRR matrices, the spot-only NGMMR refit, and the NGMMR refit augmented with HRR's average real-risk-neutral year-on-year forward distribution.
+- `make_quartic_baseline_comparison.R`: comparison between HRR matrices, the spot-only RGNMM refit, and the RGNMM refit augmented with HRR's average real-risk-neutral year-on-year forward distribution.
 
-The active real-Q specification is the twelve-parameter `smooth_row_poly4` parameterization. It uses full support on the eight inflation states and quartic destination-state logits whose coefficients vary smoothly with the current inflation state. The package estimates two NGMMR target sets: a spot-only version using the 5-year and 10-year real risk-neutral binned distributions in `gs.data`, and an augmented version that also targets the eight-bin `fs.data` distribution. The latter is HRR's average of the real-risk-neutral year-on-year forward distributions for years 6 through 10; it is not the distribution of five-year average inflation over that interval. The ratio and real-Q fit figures use the spot-only NGMMR refit; the probability comparison and RMSE table report both target sets. The objective gives additional weight to the aggregate probability above 4% at the 5-year and 10-year horizons and includes the weak long-run plausibility penalties set in `main.R`. With re-estimation enabled, the final estimates are shrunk toward area-specific centers computed from the first-stage date-level fits.
+The active real-Q specification is the twelve-parameter `smooth_row_poly4` parameterization. It uses full support on the eight inflation states and quartic destination-state logits whose coefficients vary smoothly with the current inflation state. The package estimates two RGNMM target sets: a spot-only version using the 5-year and 10-year real risk-neutral binned distributions in `gs.data`, and an augmented version that also targets the eight-bin `fs.data` distribution. The latter is HRR's average of the real-risk-neutral year-on-year forward distributions for years 6 through 10; it is not the distribution of five-year average inflation over that interval. The ratio and real-Q fit figures use the spot-only RGNMM refit; the probability comparison and RMSE table report both target sets. The objective gives additional weight to the aggregate probability above 4% at the 5-year and 10-year horizons and includes the weak long-run plausibility penalties set in `main.R`. With re-estimation enabled, the final estimates are shrunk toward area-specific centers computed from the first-stage date-level fits.
 
 ## Reproducibility Notes
 

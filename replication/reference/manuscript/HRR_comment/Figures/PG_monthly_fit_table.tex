@@ -1,0 +1,12 @@
+\begin{table}[ht]\centering\small
+\caption{Distribution fit: unweighted RMSE in probability points}\label{tab:pg_monthly_fit}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrr@{}}\toprule Distribution & Nominal-target model & HRR\\\midrule
+Nominal spot 5 years (target) & 4.04 & ---\\
+Nominal spot 10 years (target) & 2.91 & ---\\
+Real spot 5 years (diagnostic) & 4.06 & 5.74\\
+Real spot 10 years (diagnostic) & 2.91 & 4.29\\
+Annual forwards, nominal (excluded) & 7.85 & ---\\
+Annual forwards, HRR adjustment (excluded) & 7.86 & 5.89\\
+\bottomrule\end{tabular*}
+\par\smallskip\begin{minipage}{.98\textwidth}\footnotesize Each RMSE uses eight bins and all 166 months. Annual forwards are the mean of marginal distributions for years 6--10, not the distribution of the five-year average. Dashes indicate that no corresponding saved HRR nominal fitted distribution is used. The real spot diagnostics use transformations of the same underlying option data, so they are not independent validation. HRR target the real spot and adjusted annual inputs. Our model targets nominal spots; both annual objects are excluded.\end{minipage}
+\end{table}

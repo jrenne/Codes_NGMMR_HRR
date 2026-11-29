@@ -1,0 +1,15 @@
+\begin{table}[ht]\centering\small
+\caption{HRR and the integrated monthly estimation}\label{tab:pg_design_comparison}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & HRR & Integrated monthly model\\\midrule
+Market targets & Real-adjusted spot 5y and 10y; adjusted annual marginals 6--10 & Nominal payment-forward spot 5y and 10y\\
+Additional information & Historical episode frequency and loss law for the scalar & Physical PDS/SMP inflation probabilities, delayed CPI and fixed JST consumption moments\\
+Criterion & Equal weighting of 21 independent bin probabilities at each date & Common quasi-likelihood, normalized inverse-probability covariance shape, relative survey precision .5\\
+Time variation & Fitted transition parameters at each date & 14 common parameters and three filtered factors\\
+Physical probabilities & Historical scalar applied after pricing construction & Joint dynamics and preference-based SDF\\
+Annual forward options & Adjusted marginals enter the fit & Both nominal and adjusted marginals excluded\\
+\bottomrule
+\end{tabularx}
+\par\smallskip\begin{minipage}{.98\textwidth}\footnotesize The comparison changes targets, criterion, dynamics and information. Improved spot fit is not attributed to any one of these changes. Our preference and moment restrictions also differ from HRR's.\end{minipage}
+\end{table}

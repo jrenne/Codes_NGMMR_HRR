@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Sources of HRR's real risk-neutral probabilities}\label{tab:hrr_q_sources}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Horizon & Option data & Real risk-neutral input to Step 3\\
+\midrule
+Spot 5y & Five-year zero-coupon caps and floors & 5y option-implied distribution, adjusted by Equation~\eqref{eq:frealnominal}\\
+\addlinespace
+Spot 10y & Ten-year zero-coupon caps and floors & 10y option-implied distribution, adjusted by Equation~\eqref{eq:frealnominal}\\
+\addlinespace
+5y5y & Year-on-year caplets and floorlets on years 6--10, alongside the spot options & Fitted distribution of the five-year forward average from the Markov chain\\
+\bottomrule
+\end{tabularx}
+\end{table}

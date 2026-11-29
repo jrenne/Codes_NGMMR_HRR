@@ -1,0 +1,7 @@
+"method","parameter","estimate","lo","hi","overlap_lo","overlap_hi"
+"log_wald_shape","shape",5.45397766436364,3.68530169073136,8.07148908274978,NA,NA
+"exact_pareto_shape","shape",5.45397766436364,3.35468774434928,7.52895282466924,NA,NA
+"pareto_projection_overlap_fixed","risk_factor",0.661171117722637,0.106913009956907,0.806879059470057,0.356,0.356
+"bonferroni_projection_country_overlap","risk_factor",0.661408378475679,0,0.893317449284793,0.193989071038251,0.54948887241165
+"exact_shape_endpoint_fixed","shape",5.40983425142697,3.50095948813308,7.72742836337944,NA,NA
+"exact_risk_factor_overlap_and_endpoint_fixed","risk_factor",0.659069813863808,0.297388461141294,0.781326343785288,0.356,0.356

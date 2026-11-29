@@ -1,0 +1,13 @@
+"model","object","measure","rmse_pp"
+"current","spot_10y","nominal",3.07691196316564
+"nominal","spot_10y","nominal",2.90812262799423
+"current","spot_5y","nominal",4.04216505630258
+"nominal","spot_5y","nominal",4.04414771861088
+"current","spot_10y","real",3.06362214810909
+"nominal","spot_10y","real",2.91227582137767
+"current","spot_5y","real",4.05349362035959
+"nominal","spot_5y","real",4.0633399636939
+"current","annual_forward_heldout","HRR_adjusted",7.80633866317987
+"nominal","annual_forward_heldout","HRR_adjusted",7.86450925176586
+"current","annual_forward_heldout","nominal",7.79380917206998
+"nominal","annual_forward_heldout","nominal",7.85294099786397

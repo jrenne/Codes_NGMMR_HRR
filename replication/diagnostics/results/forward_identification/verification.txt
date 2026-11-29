@@ -1,0 +1,28 @@
+All checks passed: exact full inflation-Q law, nominal and real bond prices,
+same conditional loss frequency in both five-year windows, same Pareto block loss law,
+iid consumption disasters independent of date-1 information, same CRRA preferences.
+Validated 101 convex combinations and independent Pareto quadrature.
+Fixing the HH loss frequency at 35.6 percent fixes both spot ratios. Forward P ranges from 6.146 to 8.622 percent.
+    economy horizon        P        Q   ratio disaster_conditional
+A.1       A      5y 0.100000 0.138395 0.72257                0.356
+A.2       A     10y 0.020028 0.027679 0.72357                0.450
+A.3       A    5y5y 0.059675 0.113839 0.52421                0.356
+B.1       B      5y 0.100000 0.138395 0.72257                0.356
+B.2       B     10y 0.024249 0.027679 0.87607                0.250
+B.3       B    5y5y 0.087830 0.113839 0.77153                0.356
+    severity_moment
+A.1          2.4308
+A.2          2.4308
+A.3          2.4308
+B.1          2.4308
+B.2          2.4308
+B.3          2.4308
+  economy disaster_probability      d1d2  bond5 bond10 nominal_bond5
+A       A             0.063332 0.0040109 1.0361 1.0735       0.92625
+B       B             0.063332 0.0040109 1.0361 1.0735       0.92625
+  nominal_bond10 two_losses_given_spot10 past_disaster_given_forward
+A        0.86066                       0                    0.488846
+B        0.86066                       0                    0.022585
+  full_weight_forward omitted_factor
+A              2.2690        1.37841
+B              1.5417        0.93655

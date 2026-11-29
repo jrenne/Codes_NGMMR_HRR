@@ -1,0 +1,8 @@
+{
+  "full_terminal_normalizers": true,
+  "marginals_preserved": true,
+  "conditional_loss_calibration_fixed": true,
+  "path_probabilities_sum_to_one": true,
+  "strict_ten_year_event": "HH",
+  "no_estimation": true
+}

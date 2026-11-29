@@ -1,0 +1,17 @@
+{
+  "p": 0.01,
+  "conditional_loss_frequency": 0.356,
+  "gamma": 3,
+  "pareto_shape": 5.45,
+  "pareto_endpoint": 1.03,
+  "conditional_sdf_loss_mean": 2.4307600612244897,
+  "high_state_sdf_mean": 1.5093505817959183,
+  "block_sdf_mean": 1.005093505817959,
+  "HRR_rare_event_approximation": 0.6625365982303054,
+  "inflation_low": 0.02,
+  "inflation_high": 0.05,
+  "threshold": 0.04,
+  "independent_stay": 0.01,
+  "persistent_stay": 0.5,
+  "persistent_enter": 0.005050505050505051
+}

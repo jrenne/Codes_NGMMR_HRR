@@ -5,3 +5,10 @@ outputs/**/diagnostics_in_progress.csv
 cache/
 archive/
 tempo/
+
+# Local replication build products
+replication/**/rcpp_cache/
+replication/model/results/*_intervals.csv
+replication/diagnostics/figures/
+replication/diagnostics/output/
+replication/paper/previews/

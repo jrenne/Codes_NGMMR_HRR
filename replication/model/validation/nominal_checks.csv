@@ -1,0 +1,2 @@
+"model","months","parameters","loglik","score_step_error","feature_step_error","state_gradient_error","max_total_score","median_NW12_sd_ratio","elapsed_seconds"
+"nominal",166,14,9946.41464186149,7.96433706778557e-08,3.91468035765286e-06,1.54574554891984e-09,1.49221435208347e-06,3.62117768440665,17.629

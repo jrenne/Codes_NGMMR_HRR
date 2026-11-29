@@ -1,0 +1,16 @@
+script<-sub('^--file=','',grep('^--file=',commandArgs(),value=TRUE));out<-normalizePath(file.path(dirname(script),'..'));workspace<-normalizePath(file.path(out,'../..'))
+ref<-readRDS(file.path(out,'inputs/hamilton_reference.rds'));p<-ref$fit$parameters;theta<-p['theta'];u<-p[c('beta_h','beta_l')]*p[c('mu_h','mu_l')]
+cdf_low<-function(z)integrate(function(x)pgamma(z,shape=u[2]*x/theta,scale=theta)*exp(-x),0,Inf,rel.tol=1e-8,subdivisions=500)$value
+ql<-vapply(c(.95,.99),function(q)uniroot(function(z)cdf_low(z)-q,c(1e-12,1),tol=1e-10)$root,numeric(1))
+qh<-qgamma(c(.95,.99),shape=u[1]/theta,scale=theta)
+events<-data.frame(type=c('high','low'),mean_drop=100*c(1-(1+theta)^(-u[1]/theta),1-1/(1+u[2]/theta*log1p(theta))),q95=100*(-expm1(-c(qh[1],ql[1]))),q99=100*(-expm1(-c(qh[2],ql[2]))))
+write.csv(events,file.path(out,'inputs/loss_events.csv'),row.names=FALSE);print(events)
+old<-out
+wide<-read.csv(file.path(out,'inputs/growth_base_raw.csv'));dates<-read.csv(file.path(out,'inputs/growth_reference_dates.csv'))$date
+cg<-subset(read.csv(file.path(out,'inputs/consumption_diagnostics.csv')),horizon_months==60)
+j<-match(wide$date,cg$month);wide$model_probability<-100*cg$probability_contraction[j];wide$model_gap<-cg$median_annual_cagr_pct[j]-cg$q10_annual_cagr_pct[j]
+at<-match(dates,wide$date);stopifnot(length(at)==42,!anyNA(at),all(complete.cases(wide[at,])))
+keys<-c('model_probability','model_gap','nyfed_gap','pds','smp')
+long<-do.call(rbind,lapply(keys,function(k){x<-wide[is.finite(wide[[k]]),];v<-wide[[k]][at];data.frame(series=k,date=x$date,value=x[[k]],z=(x[[k]]-mean(v))/sd(v))}))
+correlations<-cor(wide[at,keys]);write.csv(long,file.path(out,'inputs/growth_standardized.csv'),row.names=FALSE);write.csv(correlations,file.path(out,'inputs/growth_correlations.csv'));print(round(correlations,4))
+rat<-read.csv(file.path(out,'inputs/ratios.csv'));print(subset(rat,month=='2024-10-01'&tail=='high'&cutoff_pct==3.5)[,c('horizon','ratio','lower_95','upper_95')]);print(ref$fit$parameters);print(c(tau=ref$fit$tau,projected=ref$filter$negative_updates,gaussian_5y=ref$fit$gaussian_monthly_sd*sqrt(60)))

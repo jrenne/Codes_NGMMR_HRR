@@ -1,0 +1,186 @@
+[
+  {
+    "file": "PG_external_risk_gap.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      306,
+      203
+    ]
+  },
+  {
+    "file": "PG_monthly_annual_distributions.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      306,
+      261
+    ]
+  },
+  {
+    "file": "PG_monthly_consumption.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      306,
+      216
+    ]
+  },
+  {
+    "file": "PG_monthly_empirical_spot.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      306,
+      252
+    ]
+  },
+  {
+    "file": "PG_monthly_fit_RMSE.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      306,
+      212
+    ]
+  },
+  {
+    "file": "PG_monthly_forward_P.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      306,
+      248
+    ]
+  },
+  {
+    "file": "PG_monthly_low_ratios.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      306,
+      351
+    ]
+  },
+  {
+    "file": "PG_monthly_model_ratios.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      324,
+      369
+    ]
+  },
+  {
+    "file": "PG_monthly_nominal_ratios.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      306,
+      252
+    ]
+  },
+  {
+    "file": "PG_monthly_nominal_spot_comparison.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      306,
+      360
+    ]
+  },
+  {
+    "file": "PG_monthly_physical_HRR.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      306,
+      320
+    ]
+  },
+  {
+    "file": "PG_monthly_severe_high.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      306,
+      252
+    ]
+  },
+  {
+    "file": "PG_monthly_severe_low.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      306,
+      252
+    ]
+  },
+  {
+    "file": "PG_monthly_spot_distributions.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      306,
+      360
+    ]
+  },
+  {
+    "file": "PG_monthly_states.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      306,
+      279
+    ]
+  },
+  {
+    "file": "PG_monthly_targets_comparison_high.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      306,
+      351
+    ]
+  },
+  {
+    "file": "PG_monthly_targets_comparison_low.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      306,
+      351
+    ]
+  },
+  {
+    "file": "R2_HRR_threshold_grid.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      473,
+      459
+    ]
+  },
+  {
+    "file": "R2_hrr_survey_bounds.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      473,
+      360
+    ]
+  },
+  {
+    "file": "Replies_R2_HRR_bootstrap_ratio.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      329,
+      207
+    ]
+  },
+  {
+    "file": "monthly_risk_adjustment_bounds.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      473,
+      320
+    ]
+  },
+  {
+    "file": "monthly_risk_adjustment_bounds_free_ten_year.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      473,
+      320
+    ]
+  },
+  {
+    "file": "monthly_risk_adjustment_bounds_one_loss.pdf",
+    "pixels_identical": true,
+    "dimensions": [
+      473,
+      320
+    ]
+  }
+]

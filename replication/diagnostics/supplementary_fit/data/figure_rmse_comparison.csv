@@ -1,0 +1,9 @@
+"variant","horizon","rmse_pp","max_abs_error_pp"
+"appendix_quart_end","10y",1.72799726947778,3.07133265918367
+"packaged_quart_mid","10y",5.10840536274504,10.6261050122951
+"appendix_quart_end","5y",0.886125422183667,1.57068600486536
+"packaged_quart_mid","5y",8.67963876022143,21.2599767982877
+"appendix_quart_end","annual_forward",3.08476036449221,5.75974289285715
+"packaged_quart_mid","annual_forward",5.69073218055572,10.8594566106557
+"appendix_quart_end","all_24",2.10451414294012,5.75974289285715
+"packaged_quart_mid","all_24",6.67873159387002,21.2599767982877

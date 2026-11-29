@@ -1,0 +1,122 @@
+[
+  {
+    "variant": "appendix_quart_end",
+    "horizon": "5y",
+    "extraction": {
+      "data": {
+        "baseline_native": 1085.0,
+        "max_hidden_vertex_disagreement_native": 0.00041717193657575535,
+        "peak_probability": 0.6066000376157935,
+        "sum": 1.0000000508198752
+      },
+      "model": {
+        "baseline_native": 1085.0,
+        "max_hidden_vertex_disagreement_native": 2.175640211987684e-05,
+        "peak_probability": 0.5908931775671399,
+        "sum": 0.9999999965671398
+      }
+    },
+    "rmse_pp": 0.8861254221836673,
+    "max_abs_error_pp": 1.5706860048653626
+  },
+  {
+    "variant": "packaged_quart_mid",
+    "horizon": "5y",
+    "extraction": {
+      "data": {
+        "baseline_native": 270.0,
+        "max_hidden_vertex_disagreement_native": 7.853338962604539e-05,
+        "peak_probability": 0.5704593013230412,
+        "sum": 0.9999999980443526
+      },
+      "model": {
+        "baseline_native": 270.0,
+        "max_hidden_vertex_disagreement_native": 0.0,
+        "peak_probability": 0.35785953334016396,
+        "sum": 0.9999999843647542
+      }
+    },
+    "rmse_pp": 8.67963876022143,
+    "max_abs_error_pp": 21.259976798287727
+  },
+  {
+    "variant": "appendix_quart_end",
+    "horizon": "10y",
+    "extraction": {
+      "data": {
+        "baseline_native": 1085.0,
+        "max_hidden_vertex_disagreement_native": 6.166138560104173e-05,
+        "peak_probability": 0.5687999773706504,
+        "sum": 1.000199949467589
+      },
+      "model": {
+        "baseline_native": 1085.0,
+        "max_hidden_vertex_disagreement_native": 0.00023375267362268914,
+        "peak_probability": 0.5652372730811089,
+        "sum": 0.999999908601517
+      }
+    },
+    "rmse_pp": 1.7279972694777788,
+    "max_abs_error_pp": 3.0713326591836747
+  },
+  {
+    "variant": "packaged_quart_mid",
+    "horizon": "10y",
+    "extraction": {
+      "data": {
+        "baseline_native": 270.0,
+        "max_hidden_vertex_disagreement_native": 1.2651458888512934e-05,
+        "peak_probability": 0.5360975717144811,
+        "sum": 1.0000000295218583
+      },
+      "model": {
+        "baseline_native": 270.0,
+        "max_hidden_vertex_disagreement_native": 0.0,
+        "peak_probability": 0.44519214942622953,
+        "sum": 1.00000003125
+      }
+    },
+    "rmse_pp": 5.1084053627450405,
+    "max_abs_error_pp": 10.626105012295085
+  },
+  {
+    "variant": "appendix_quart_end",
+    "horizon": "annual_forward",
+    "extraction": {
+      "data": {
+        "baseline_native": 1085.0,
+        "max_hidden_vertex_disagreement_native": 0.0,
+        "peak_probability": 0.3870639723163265,
+        "sum": 0.9999999999948981
+      },
+      "model": {
+        "baseline_native": 1085.0,
+        "max_hidden_vertex_disagreement_native": 0.0,
+        "peak_probability": 0.42471408454591836,
+        "sum": 1.0000000000000002
+      }
+    },
+    "rmse_pp": 3.0847603644922112,
+    "max_abs_error_pp": 5.7597428928571475
+  },
+  {
+    "variant": "packaged_quart_mid",
+    "horizon": "annual_forward",
+    "extraction": {
+      "data": {
+        "baseline_native": 270.0,
+        "max_hidden_vertex_disagreement_native": 0.0,
+        "peak_probability": 0.3973861287909836,
+        "sum": 1.000000015635246
+      },
+      "model": {
+        "baseline_native": 270.0,
+        "max_hidden_vertex_disagreement_native": 0.0,
+        "peak_probability": 0.3012557733196721,
+        "sum": 1.0000000624999998
+      }
+    },
+    "rmse_pp": 5.690732180555715,
+    "max_abs_error_pp": 10.859456610655743
+  }
+]

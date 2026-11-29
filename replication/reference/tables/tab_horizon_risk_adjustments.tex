@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Risk adjustments in the two-block CRRA benchmark}\label{tab:horizon_risk_adjustments}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+Horizon & High-inflation event $A$ & Payment year $T$ & Ratio $\mathbb{P}(A)/\mathbb{Q}_T(A)$\\
+\midrule
+Spot 5y & $H_{0,5}$ & 5 & $\dfrac{\mu}{\mathbb{E}[V_{0,5}\mid H_{0,5}]}$\\
+\addlinespace
+Spot 10y & $H_{0,10}$ & 10 & $\dfrac{\mathbb{E}[V_{0,10}]}{\mathbb{E}[V_{0,10}\mid H_{0,10}]}$\\
+\addlinespace
+5y5y & $H_{5,10}$ & 10 & $\dfrac{\mathbb{E}[V_{0,10}]}{\mathbb{E}[V_{0,10}\mid H_{5,10}]}$\\
+\bottomrule
+\end{tabular*}
+\end{table}

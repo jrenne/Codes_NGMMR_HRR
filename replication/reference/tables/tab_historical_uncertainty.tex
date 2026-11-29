@@ -1,0 +1,14 @@
+\begin{table}[ht]\centering\small
+\caption{Sampling sensitivity of the historical high-inflation inputs}\label{tab:historical_uncertainty}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Resampling scheme & 95\% range for $p$ & 95\% range for $c$\\
+\midrule
+Independent episodes & [.218,.486] & [.274,.852]\\
+Countries & [.211,.524] & [.016,.849]\\
+Calendar blocks, 20 years & [.000,.551] & [.000,1.000]\\
+Countries and 20-year blocks & [.000,.642] & [.000,1.000]\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{.98\textwidth}\footnotesize Calculations use 49,999 resamples per scheme. The first column gives percentile intervals for the duration-weighted frequency. The ratio column projects the percentile sensitivity over Pareto endpoints $1\leq z_0\leq\widehat z_0$, refitting the shape for each endpoint. It is not a uniform confidence interval over arbitrary dependence structures. Empty joint-episode resamples imply a zero fitted overlap frequency and a multiplier of one. If a fitted Pareto third moment is infinite, zero records the limiting multiplier as the finite-moment boundary is approached; it is not a finite-SDF economy.\end{minipage}
+\end{table}

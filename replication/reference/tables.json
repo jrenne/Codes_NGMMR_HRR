@@ -1,0 +1,66 @@
+[
+  {
+    "label": "tab:hrr_q_sources",
+    "file": "reference/tables/tab_hrr_q_sources.tex"
+  },
+  {
+    "label": "tab:violations",
+    "file": "reference/tables/tab_violations.tex"
+  },
+  {
+    "label": "unnamed",
+    "file": "reference/tables/unnamed.tex"
+  },
+  {
+    "label": "tab:pg_monthly_fit",
+    "file": "reference/tables/tab_pg_monthly_fit.tex"
+  },
+  {
+    "label": "tab:horizon_risk_adjustments",
+    "file": "reference/tables/tab_horizon_risk_adjustments.tex"
+  },
+  {
+    "label": "tab:allocation",
+    "file": "reference/tables/tab_allocation.tex"
+  },
+  {
+    "label": "tab:one_loss_monthly",
+    "file": "reference/tables/tab_one_loss_monthly.tex"
+  },
+  {
+    "label": "tab:hrr_fit_reaudit",
+    "file": "reference/tables/tab_hrr_fit_reaudit.tex"
+  },
+  {
+    "label": "tab:probabilities",
+    "file": "reference/tables/tab_probabilities.tex"
+  },
+  {
+    "label": "tab:pg_design_comparison",
+    "file": "reference/tables/tab_pg_design_comparison.tex"
+  },
+  {
+    "label": "tab:pg_gamma_sensitivity",
+    "file": "reference/tables/tab_pg_gamma_sensitivity.tex"
+  },
+  {
+    "label": "tab:pg_conditional_losses",
+    "file": "reference/tables/tab_pg_conditional_losses.tex"
+  },
+  {
+    "label": "tab:pg_monthly_parameters",
+    "file": "reference/tables/tab_pg_monthly_parameters.tex"
+  },
+  {
+    "label": "tab:pg_physical_decomposition",
+    "file": "reference/tables/tab_pg_physical_decomposition.tex"
+  },
+  {
+    "label": "tab:pg_target_comparison",
+    "file": "reference/tables/tab_pg_target_comparison.tex"
+  },
+  {
+    "label": "tab:historical_uncertainty",
+    "file": "reference/tables/tab_historical_uncertainty.tex"
+  }
+]

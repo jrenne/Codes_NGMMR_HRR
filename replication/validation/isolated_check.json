@@ -1,0 +1,35 @@
+{
+  "isolated_root": "/private/tmp/HRR_replication_clean_20261129_vbpj5wpa",
+  "run_from": "/private/tmp",
+  "modes": [
+    "--prepare",
+    "--all"
+  ],
+  "figure_pdfs": 23,
+  "generated_file_hashes": {
+    "monthly_risk_adjustment_bounds_free_ten_year.pdf": "f677559ce89501e71c8a1b84ff59f8d09071ae7b9d71bce52bd174f5657b4737",
+    "monthly_risk_adjustment_bounds.pdf": "636aec168794f63ac027377c0e7b467f424c1f074a83001a2957b5ade1c43e8e",
+    "PG_monthly_nominal_spot_comparison.pdf": "d24e0533a7c4103bda4a2f5e0f5a9ef4cf369254f0290e75014a7b95e0cb684e",
+    "PG_monthly_annual_distributions.pdf": "0e8add6a952aa7c8d2da747427b48de1df1c5d8dfbd5b9567697a7d999887a2e",
+    "PG_monthly_empirical_spot.pdf": "90b56ea2eb37bb8147b4c177434542919436291655f5d0d709483174d9bc0e30",
+    "monthly_risk_adjustment_bounds_one_loss.pdf": "43f463c3f8540eba2898962d3ee39d834dbbbe5de5ab7fc924e3ddd4703653d2",
+    "PG_monthly_forward_P.pdf": "eeb3532b55fdf71902e79167efd8e1f4def5abab4ccdfaf36769c8f50a3f1fc6",
+    "Replies_R2_HRR_bootstrap_ratio.pdf": "c91ec36da9cde06793a7059b495a33996856b24fbc1af419be057e89f542cfa9",
+    "PG_monthly_fit_RMSE.pdf": "b84afc2375c9c2b25d4ea916bd1723899390ae86218d564a0a737816cdc35347",
+    "PG_monthly_model_ratios.pdf": "a7850525cb9467a06c73cec348ee9c083eb6ccf3d69f296a18f06e38303f37ac",
+    "PG_monthly_targets_comparison_high.pdf": "21cb57b2afe30ac5135b39ee5d19256ab750feb6ddc7f4f8bcc32f74282ed27a",
+    "R2_hrr_survey_bounds.pdf": "d6a30f341d6fffe7d46e5b719aff78465902e471db9b3d174ad1ba97d5796190",
+    "PG_monthly_severe_low.pdf": "b0c2a580c6daa33aa3113edeb547aa150d94446b765bf78575fbbd9dcd5b629e",
+    "R2_HRR_threshold_grid.pdf": "51537b456ce609c0d888ffdbed7f9572364a17c34e43e190bafa66767af61409",
+    "PG_monthly_targets_comparison_low.pdf": "a83265a3eb3b694b1e1f7ec9090886725155393bd662135705b572ccbfac894b",
+    "PG_monthly_spot_distributions.pdf": "2c96b4fc277969b2c34311e43b5bd0b47c9b3657285ad11116a4dbae9c94e79c",
+    "PG_monthly_states.pdf": "65927be70724c97a2581852420ef0425d3649ebc997013612fcbd48b0c4c4a54",
+    "PG_monthly_low_ratios.pdf": "e1fbdad2b8fee735a215d4b786bf0253c263e8b0f8e6c48827f0d206e9dbc160",
+    "PG_monthly_nominal_ratios.pdf": "05f6aaf577b575a4445987d757373331ef8497f0a1a629d1825e1a56869473c4",
+    "PG_monthly_severe_high.pdf": "113d66400c6edcfb556d3dff6f66bafd834030ea5b00633bfe26310067473e64",
+    "PG_monthly_physical_HRR.pdf": "69e7bc585a87d2ae81c401f891e460ce8582a97c55dd8364359d78c6e3679ffe",
+    "PG_external_risk_gap.pdf": "ed0bd1b284a224b973d51b8cf7a3a4564857af4e3f4b10fd53fd85ac2f1333a7",
+    "PG_monthly_consumption.pdf": "de94b18058e84a22e014de443df27be7ee9e530382fec9fd0112bb3796dac758"
+  },
+  "result": "passed without the research workspace or old repository scripts"
+}

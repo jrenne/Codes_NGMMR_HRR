@@ -1,0 +1,28 @@
+VALIDATION OF THE INTEGRATED INFLATION-DISASTER REPLICATION
+
+The reference model has 14 common parameters and three filtered factors over
+166 US months. Nominal spot option distributions, physical inflation surveys
+and delayed CPI enter estimation. Annual forward option distributions do not.
+Historical US consumption moments discipline consumption risk and risk aversion.
+
+Checks completed:
+- Fresh filtering and pricing transforms recover the stored likelihood, states
+  and all real/nominal tail ratios. Log quasi-likelihood: 9946.41464186.
+- Risk aversion: 7.78253887991, conditional on fixed long-history JST moments.
+- Consumption moments reconstructed from 148 US levels, 1870-2017.
+- Scores, White/NW6/NW12/NW18 matrices and parameter-plus-filtering intervals
+  recomputed for nominal and real spot targets.
+- All 23 referenced figures regenerated with identical text and rendered pixels.
+- Four generated table fragments reproduce the reference rows exactly.
+- Published-label versus aligned-threshold counts: US 61/16; euro area 2/0.
+- Historical scalar inference, monthly simplex bounds and the supplementary
+  saved-MAT illustration check independently rerun.
+- Entry point tested from an independent directory with no research workspace.
+- All 17 explicit page references in the responses match the checked comment.
+
+No fresh parameter estimation was needed for these checks. The estimation mode
+is supplied separately from routine reproduction. Option extraction and the
+archived survey/CPI panel are supplied inputs, not re-collected by this package.
+Model intervals condition on the historical moment targets; they do not include
+sampling uncertainty in those targets. Independent survey ratios use option
+probabilities, not the fitted model's pricing probabilities.

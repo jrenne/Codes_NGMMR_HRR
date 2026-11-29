@@ -543,25 +543,25 @@
     "source": "Overleaf/NGMMR/HRR_comment/Figures/PG_monthly_fit_table.tex",
     "target": "replication/reference/manuscript/HRR_comment/Figures/PG_monthly_fit_table.tex",
     "source_sha256": "f020e176e5bdd685ba268ebf11f7e8dfd0f8347fd2f9e694d319edbaf82c7062",
-    "release_sha256": "f020e176e5bdd685ba268ebf11f7e8dfd0f8347fd2f9e694d319edbaf82c7062"
+    "release_sha256": "81f2c930f8d2d700e4ffa797a4b2a9722f867f0b84b5a56b91915b04b1254435"
   },
   {
     "source": "Overleaf/NGMMR/HRR_comment/Figures/PG_monthly_parameters_table.tex",
     "target": "replication/reference/manuscript/HRR_comment/Figures/PG_monthly_parameters_table.tex",
     "source_sha256": "f4d168d6cc9b9d20aa2ca5158d60863344c313ae0a85376aa98d4598dc97f878",
-    "release_sha256": "f4d168d6cc9b9d20aa2ca5158d60863344c313ae0a85376aa98d4598dc97f878"
+    "release_sha256": "5797cea448023ce44d5c0037a08c4509469d2a5ca679e198ed39057ca3688e51"
   },
   {
     "source": "Overleaf/NGMMR/HRR_comment/Figures/PG_monthly_physical_decomposition.tex",
     "target": "replication/reference/manuscript/HRR_comment/Figures/PG_monthly_physical_decomposition.tex",
     "source_sha256": "20a33b4381ae056a2f15ee45c80e25b4898aa772826a988141eb363fe877caf5",
-    "release_sha256": "20a33b4381ae056a2f15ee45c80e25b4898aa772826a988141eb363fe877caf5"
+    "release_sha256": "8a8c1c90a4c6a322450c9a3ed79f5596c665b697f595055fa7f73266fa248589"
   },
   {
     "source": "Overleaf/NGMMR/HRR_comment/Figures/PG_monthly_targets_comparison_table.tex",
     "target": "replication/reference/manuscript/HRR_comment/Figures/PG_monthly_targets_comparison_table.tex",
     "source_sha256": "5d402a86e618345d0370bc215a0e6c0e344592765f9e008ce1a185b749245b91",
-    "release_sha256": "5d402a86e618345d0370bc215a0e6c0e344592765f9e008ce1a185b749245b91"
+    "release_sha256": "f8a676b8f5856b835de9fd82cdf7f343c2f28a5beaee5d664745fa8d15faa678"
   },
   {
     "source": "Overleaf/NGMMR/HRR_comment/Figures/PG_external_risk_gap.pdf",

@@ -12,5 +12,6 @@ for(f in list.files(file.path(out,'results/Figures'),pattern='\\.tex$',full.name
                   substr(s,loc[1]+attr(loc,'match.length'),nchar(s)))
     }
     s<-paste(strsplit(s,'\\end{tabular}',fixed=TRUE)[[1]],collapse='\\end{tabular*}')
+    s<-paste(strsplit(s,'\\begin{table}[ht]',fixed=TRUE)[[1]],collapse='\\begin{table}[htbp]')
     writeLines(s,f)
 }

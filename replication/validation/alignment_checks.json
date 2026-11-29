@@ -2,7 +2,7 @@
   "documents": {
     "HRR_comment_R2": {
       "pages": 84,
-      "sha256": "e3675b2df9e36232d592186576657157507c79a6f437c482b21fb12df411a157"
+      "sha256": "83bdbd743f749c24f51b4358990111c21c4c6d18a73ff8aea5f39025b800a26e"
     },
     "Replies_R2": {
       "pages": 23,
@@ -151,5 +151,6 @@
   "LP_bounds_recomputed": true,
   "supplementary_illustration_check_recomputed": true,
   "estimation_rerun": false,
-  "layout": "Automatic float placement; no internal manual space reservations; each referee response starts on its own page."
+  "layout": "Automatic float placement; no internal manual space reservations; each referee response starts on its own page.",
+  "inflation_notation": "pi_t for monthly annualized log inflation, bar-pi for its window average; i_{t,T} reserved for the nominal interest rate."
 }

@@ -27,6 +27,10 @@ Model intervals condition on the historical moment targets; they do not include
 sampling uncertainty in those targets. Independent survey ratios use option
 probabilities, not the fitted model's pricing probabilities.
 
-The comment has been condensed from 84 to 65 pages. Complete removed calculations
+The comment contains 58 pages. Complete removed calculations
 and implementation details are preserved in the public supplementary technical note.
 Model estimates, data, intervals and plotting outputs are unchanged.
+
+All three questions, the iid/persistent illustration, propositions, equations,
+tables and figure assets are retained. All numbered reference identities and
+17 explicit page references in the responses match the checked comment.

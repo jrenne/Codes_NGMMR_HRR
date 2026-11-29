@@ -3,14 +3,14 @@
     "document": "comment",
     "label": "tab:hrr_q_sources",
     "number": "1",
-    "page": 5,
+    "page": 4,
     "file": "tab_hrr_q_sources.tex"
   },
   {
     "document": "comment",
     "label": "tab:violations",
     "number": "2",
-    "page": 13,
+    "page": 10,
     "file": "tab_violations.tex"
   },
   {
@@ -24,56 +24,56 @@
     "document": "comment",
     "label": "tab:pg_monthly_fit",
     "number": "4",
-    "page": 23,
+    "page": 18,
     "file": "tab_pg_monthly_fit.tex"
   },
   {
     "document": "comment",
     "label": "tab:probabilities",
     "number": "A.5",
-    "page": 34,
+    "page": 27,
     "file": "tab_probabilities.tex"
   },
   {
     "document": "comment",
     "label": "tab:historical_uncertainty",
     "number": "D.6",
-    "page": 49,
+    "page": 42,
     "file": "tab_historical_uncertainty.tex"
   },
   {
     "document": "comment",
     "label": "tab:pg_design_comparison",
     "number": "E.7",
-    "page": 50,
+    "page": 43,
     "file": "tab_pg_design_comparison.tex"
   },
   {
     "document": "comment",
     "label": "tab:pg_monthly_parameters",
     "number": "E.8",
-    "page": 51,
+    "page": 44,
     "file": "tab_pg_monthly_parameters.tex"
   },
   {
     "document": "comment",
     "label": "tab:pg_physical_decomposition",
     "number": "E.9",
-    "page": 55,
+    "page": 48,
     "file": "tab_pg_physical_decomposition.tex"
   },
   {
     "document": "comment",
     "label": "tab:pg_target_comparison",
     "number": "E.10",
-    "page": 58,
+    "page": 51,
     "file": "tab_pg_target_comparison.tex"
   },
   {
     "document": "comment",
     "label": "tab:pg_conditional_losses",
     "number": "E.11",
-    "page": 59,
+    "page": 52,
     "file": "tab_pg_conditional_losses.tex"
   },
   {

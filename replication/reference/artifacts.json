@@ -122,7 +122,8 @@
     "file": "HRR_comment/Figures/R2_HRR_threshold_grid.pdf",
     "sha256": "94e5ee5f6716d6b13af8f4bf9e2dd8fce24d963e463ac37030ce3718ed4a52cc",
     "documents": [
-      "comment"
+      "comment",
+      "technical_note"
     ]
   },
   {

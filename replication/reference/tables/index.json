@@ -31,49 +31,49 @@
     "document": "comment",
     "label": "tab:probabilities",
     "number": "A.5",
-    "page": 27,
+    "page": 28,
     "file": "tab_probabilities.tex"
   },
   {
     "document": "comment",
     "label": "tab:historical_uncertainty",
     "number": "D.6",
-    "page": 42,
+    "page": 41,
     "file": "tab_historical_uncertainty.tex"
   },
   {
     "document": "comment",
     "label": "tab:pg_design_comparison",
     "number": "E.7",
-    "page": 43,
+    "page": 42,
     "file": "tab_pg_design_comparison.tex"
   },
   {
     "document": "comment",
     "label": "tab:pg_monthly_parameters",
     "number": "E.8",
-    "page": 44,
+    "page": 43,
     "file": "tab_pg_monthly_parameters.tex"
   },
   {
     "document": "comment",
     "label": "tab:pg_physical_decomposition",
     "number": "E.9",
-    "page": 48,
+    "page": 47,
     "file": "tab_pg_physical_decomposition.tex"
   },
   {
     "document": "comment",
     "label": "tab:pg_target_comparison",
     "number": "E.10",
-    "page": 51,
+    "page": 50,
     "file": "tab_pg_target_comparison.tex"
   },
   {
     "document": "comment",
     "label": "tab:pg_conditional_losses",
     "number": "E.11",
-    "page": 52,
+    "page": 51,
     "file": "tab_pg_conditional_losses.tex"
   },
   {

@@ -2,7 +2,8 @@
 
 `Technical_note.pdf` contains the full probability allocations, monthly linear
 programs, numerical implementation details, alternative spot targets and earlier
-consumption calibrations, plus the saved-result fit-illustration check.
+consumption calibrations, plus the saved-result fit-illustration check and a detailed threshold source audit
+(Section S7).
 The comment retains a short identification construction and the complete proofs
 of its monthly-model solution, pricing and historical-moment inversion.
 

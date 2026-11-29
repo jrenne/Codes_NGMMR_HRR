@@ -91,6 +91,8 @@ a concise identification construction and the complete monthly-model proofs.
 The unreconciled Online Appendix fit illustration is briefly recorded in the
 comment; Section S6 of the technical note gives the full replication check.
 It is distinct from spot and excluded annual fit diagnostics.
+Section S7 records the source audit of threshold bins, aggregation and common
+risk multipliers; the comment presents their statistical and economic implications.
 The threshold audit distinguishes 61 U.S. discrepancies under the published
 labels from 16 violations after correcting the spot aggregation at 4%.
 The supplementary LP bounds and elementary illustrations use their stated

@@ -1,0 +1,46 @@
+\section{Source audit of HRR's threshold construction}\label{note:hrr_source_audit}\label{app:spot_grid_audit}
+The replication files allow the cutoff mismatch in Section~4.3 to be traced from the original cumulative distributions to the final reported tails. The following references are relative to the root of HRR's replication package. We inspected the stored formulas and extracted the VBA source without executing the macros.
+
+\paragraph{Cumulative probabilities and nominal bins}
+In both \nolinkurl{input/US_HistoricalDatabase_Z_Oct_2024.xlsm} and \nolinkurl{input/EZ_HistoricalDatabase_Z_Oct_2024.xlsm}, the sheet \emph{Dist under the nominal rate} contains gross annualized strikes 1.035 and 1.04 in cells \texttt{U41} and \texttt{U42}. For the five-year horizon, \texttt{Z41} and \texttt{Z42} call the VBA function \texttt{CumulativeDistval} at those strikes; \texttt{G42} is \texttt{=Z42-Z41}. For ten years, \texttt{L42} is \texttt{=AE42-AE41}. The offsets \texttt{Z2} and \texttt{AE2} referenced by these formulas are blank and hence zero. The VBA function in module \texttt{SABR} evaluates the nominal CDF by a finite difference of smoothed call prices, using the annual gross strike raised to the maturity and a difference increment of $10^{-7}$.
+
+Thus, for an interior label $x_j$ and grid spacing $\Delta=0.005$, the nominal weight is
+\[
+ w^N_{h,j}=\widehat F^N_h(x_j)-\widehat F^N_h(x_j-\Delta).
+\]
+The entry labelled 4\% represents $(3.5\%,4\%]$, not a point mass at 4\%. The source CDF is estimated numerically; this identity describes the interval used in the code, without claiming exact recovery of a continuous distribution.
+
+\paragraph{Conversion to real weights and export}
+In the sheet \emph{Dist Under the real rate}, \texttt{A123} equals \texttt{B123-1-0.25\%}, giving the midpoint 3.75\%. The formulas in \texttt{G123} and \texttt{L123} multiply the corresponding nominal bin weights by the nominal-to-real adjustment evaluated at this midpoint. Cells \texttt{G42=G123/G156} and \texttt{L42=L123/L156} normalize the weights. Equivalently, for an interior bin and a horizon-specific normalizing constant $Z_h$,
+\[
+ w^Q_{h,j}=Z_h^{-1}(1+x_j-\Delta/2)^h w^N_{h,j}.
+\]
+The common interest-rate factors cancel in normalization. This is a midpoint approximation to the measure change within a bin; it preserves the bin's endpoints.
+
+The U.S.\ processing routine \nolinkurl{functionsRA/process_US_historical_Z.m}, lines 129--135, copies source row 42 to export row 18 and assigns that row the support label 0.04. Specifically, \texttt{BC18=G42} for 5y and \texttt{BH18=L42} for 10y. The sheet \emph{dist merge} exports these weights in rows 351 and 456: column A is 0.04, column B is 5 or 10, column C is Q, and column F is the corresponding weight. The euro-area workbook gives the same mapping through \texttt{AD126}, \texttt{AG126}, \texttt{AD231}, and \texttt{AG231}. The VBA macro \texttt{MAKRO} in the formatted-distribution workbooks copies the \emph{dist merge} block as values for each date; it does not redefine the intervals. The cached nominal CDF differences, real weights, and exported weights reconcile to $10^{-12}$ in both workbooks at both horizons.
+
+\paragraph{Published tails versus estimation targets}
+The statements in \nolinkurl{functionsRA/data_ZQtails.do}, lines 35--36 and 62--63, select \texttt{support>=.04} and sum \texttt{frequency} for the published 5y and 10y tails. Therefore, with $k=0.04$,
+\begin{align*}
+ q^{\mathrm{pub}}_{0,h}&=\sum_{x_j\geq k}w^Q_{h,j}
+       &&\text{(numerical tail above 3.5\%)},\\
+ q^d_{0,h}&=\sum_{x_j>k}w^Q_{h,j}
+       &&\text{(numerical tail above 4\%)}.
+\end{align*}
+The second sum is the sum of the last two upper-bin targets constructed by \nolinkurl{functionsRA/read_data_US.m}, lines 145--153, and its euro-area counterpart. The difference is $w^Q_{h,j(k)}$, the weight of $(3.5\%,4\%]$. Multiplication by HRR's common high-inflation risk factor $c=0.6625366$ preserves this cutoff distinction.
+
+\paragraph{The forward cutoff is a different object}
+The routine \nolinkurl{functionsRA/avg_inf_6to10.m} enumerates the average of years 6--10 under the fitted Markov chain. Its bin assignment, lines 53--58, places an average equal to 4\% in the bin ending at 4\%, using tolerance $10^{-7}$. The statement \texttt{g(end-1)+g(end)} in \nolinkurl{functionsRA/graphs_time_monthquart_US.m}, line 62, sums only the upper bins, so the published forward tail is strictly above 4\%. Including the model atom at exactly 4\% is a separate calculation. Reconstruction of the forward distribution from the stored transition parameters reproduces both countries' published strict forward probabilities with maximum absolute error below $9\times10^{-9}$, consistent with source storage precision. Figure~\ref{fig:hrr_threshold_grid} distinguishes these genuine model atoms from the spot-bin weights.
+
+\paragraph{The finite support used in horizon calculations}\label{app:hrr_finite_support}
+The replication routines distinguish bin boundaries from representative inflation values. In \nolinkurl{functionsRA/params_monthquart.m}, lines 5--6, the boundaries are $(-1,0,1,2,3,4,5,+\infty)$ and the assigned annual values are $(-2,-0.5,0.5,1.5,2.5,3.5,4.5,6)$, in percent. Thus the upper category is $(5\%,+\infty)$, but a visit to that state contributes exactly 6\% in the model's horizon calculations. \nolinkurl{functionsRA/avg_inf_510.m} and \nolinkurl{functionsRA/avg_inf_6to10.m} form path averages from these assigned values and then allocate the averages to bins. Consequently, their calculated inflation averages cannot exceed 6\%, although the observed upper bin remains open-ended. Changing the transition probabilities cannot relax this support restriction. It can change how often the upper state is visited, but cannot represent an increase from, for example, 6\% to 8\% within that state. Aggregation also gives positive masses to attainable average-inflation values, including 4\%; their numerical importance is shown in Figure~\ref{fig:hrr_threshold_grid}. A finer or wider grid would change the approximation. The continuous inflation specification in Section~5 avoids choosing representative state values, while still evaluating the probabilities of the observed intervals.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{HRR_comment/Figures/R2_HRR_threshold_grid.pdf}
+\caption{Effect of including the entry labelled 4\% in HRR's physical probability estimates. Rows are 5y spot, 10y spot, and 5y5y; columns are the United States and euro area. Solid lines include the entry and dashed lines exclude it; grey shading is the difference. For the spot panels, the entry is the bin $(3.5\%,4\%]$: solid lines reproduce the published series and approximate the tail above 3.5\%, while dashed lines align the cutoff at 4\%. For the forward panels, the entry is the atom at exactly 4\% in the fitted discrete model, and dashed lines reproduce the published series. All curves use HRR's common risk factor. The sample is January 2011--October 2024.}\label{fig:hrr_threshold_grid}
+\end{figure}
+
+
+\subsection{Common risk multipliers at the published thresholds}
+The replication package computes a single \texttt{RiskFactor\_pos}, .6625366, using $\widetilde p=.356$, $z_0=1.03$, $\alpha=5.45$ and $\gamma=3$. In \texttt{data\_mergem.do}, both \texttt{tail4} and \texttt{tail5} receive this factor at all three horizons (lines 78--102). The low-tail factor, .9604566, is likewise shared by the zero and $-1\%$ series (lines 83--106). The saved U.S.\ and euro-area data confirm these equalities to storage precision. There is no threshold-specific recalibration of loss frequency or severity in these assignments.
+The common high-inflation calibration is calculated in \texttt{functionsRA/data\_RiskAdjustments.do}, lines 55--71. This numerical assignment does not itself establish that the same risk adjustment is appropriate at each horizon or cutoff.

@@ -1,12 +1,17 @@
 [
   {
     "document": "HRR_comment_R2.pdf",
-    "sha256": "dc57270faa7f829c2b562bfd28f020c7c2d96a97486904f9c4ae6a88ad6d79e5",
+    "sha256": "36457664fc7d061c368b3757ef878ce385797a2dead7e8db711b2ed2261ccb83",
     "date": "2026-11-29"
   },
   {
     "document": "Replies_R2.pdf",
-    "sha256": "c0f40ca5bde103aa705c5b8c30cd7b4d35ae035ab1b065e6ed1240e1d7360e95",
+    "sha256": "1ffde2f2177fea3197455a09e7423e3c948ee73a03fa3b02b78c01b9e5c37d00",
+    "date": "2026-11-29"
+  },
+  {
+    "document": "Technical_note.pdf",
+    "sha256": "823cd9ba67be1cadb29fa8b86166f016a65dee53ce89f7663ed352e05583088d",
     "date": "2026-11-29"
   }
 ]

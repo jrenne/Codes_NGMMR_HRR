@@ -22,8 +22,7 @@ Rscript main.R
 ```
 
 This refilters the reference estimate, verifies its moments and uncertainty
-calculations, and regenerates all **23 figure PDFs** used in the comment and
-replies. It also regenerates the monthly-model table fragments, the elementary
+calculations, and regenerates all **23 figure PDFs** used in the comment, replies and supplementary technical note. It also regenerates the monthly-model table fragments, the elementary
 iid/persistent illustration, the threshold audit and the historical-scalar
 comparison. No data are downloaded. The first run compiles the Rcpp kernels;
 later runs reuse a local compilation cache.
@@ -40,7 +39,7 @@ monthly.
 
 Main risk-adjustment figures report **P / real payment-forward Q**, although the
 estimation targets nominal probabilities. Nominal-denominator ratios are separate
-appendix comparisons. The 5y5y event concerns average inflation in months 61–120
+comparisons in the supplementary technical note. The 5y5y event concerns average inflation in months 61–120
 and payment at month 120; it is not the average of annual forward probabilities.
 The code evaluates nominal, real and HRR-adjusted annual objects with their
 separate pricing weights.
@@ -85,15 +84,22 @@ The paper's main figures are:
 4. Physical probabilities at a common strict 4% cutoff.
 5. Model consumption risks, recession surveys and NYFed GDP Q50−Q10.
 
-The check of HRR's unreconciled Online Appendix fit illustration is supplementary
-(Appendix C.3). It is distinct from spot and excluded annual fit diagnostics.
+`replication/reference/technical_note/Technical_note.pdf` supplies complete
+probability allocations and monthly bounds, implementation details, alternative
+estimation-target plots and earlier consumption calibrations. The comment keeps
+a concise identification construction and the complete monthly-model proofs.
+The unreconciled Online Appendix fit illustration is briefly recorded in the
+comment; Section S6 of the technical note gives the full replication check.
+It is distinct from spot and excluded annual fit diagnostics.
 The threshold audit distinguishes 61 U.S. discrepancies under the published
 labels from 16 violations after correcting the spot aggregation at 4%.
 The supplementary LP bounds and elementary illustrations use their stated
 HRR-based loss restrictions; they are not confidence intervals for the monthly
 model. They do not put the historical 35.6% frequency into its likelihood.
-The 16 numbered reference tables are in `replication/reference/tables/`; alternative calibration
-objects behind the historical comparison are in `replication/reference/alternative_calibrations/`.
+Table fragments and their document/number mapping are in
+`replication/reference/tables/` (`index.json`). Alternative calibration objects
+are in `replication/reference/alternative_calibrations/`. The figure inventory
+records which of the three accompanying documents uses each asset.
 
 ## Data and scope
 

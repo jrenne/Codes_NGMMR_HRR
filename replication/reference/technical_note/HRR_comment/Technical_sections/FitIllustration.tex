@@ -1,0 +1,19 @@
+\section{Supplementary check of HRR's fit illustration}\label{app:hrr_fit_reaudit}
+We re-examine the U.S.\ 2021Q1 illustration in Figure~2 of their Internet Appendix and the errors reported in its Figure~3. The three panels concern eight-bin distributions at 5y spot, 10y spot, and the average of annual marginal distributions in years 6--10. The third panel is not the aggregate 5y5y distribution.
+
+Table~\ref{tab:hrr_fit_reaudit} reports errors extracted from the vector curves in the published illustration and recomputed from saved replication results. The global error across the 24 displayed bins is 2.10 percentage points in the published illustration, compared with 6.68 in the saved quarterly result. The two sets of displayed data curves also differ. The available archive supplies a mid-quarter result for February 2021 and corresponding figures, but not the quarter-end result behind the published illustration.
+
+\begin{table}[htbp]\centering\small
+\caption{Re-examining HRR's U.S.\ 2021Q1 fit illustration}\label{tab:hrr_fit_reaudit}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+RMSE (percentage points) & 5y & 10y & Annual 6--10 & All 24 bins\\
+\midrule
+Published Appendix Figure~2 & .89 & 1.73 & 3.08 & 2.10\\
+Saved quarterly result (February 2021) & 8.68 & 5.11 & 5.69 & 6.68\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{.98\textwidth}\footnotesize The first row is recovered from the vector paths of the three published panels, including the line segments above their plotted vertical limit. The second row is computed directly from observation 41 of \texttt{results\_est\_101\_US\_quart\_mid.mat}; its curves reproduce the corresponding packaged mid-quarter figures. The global error gives equal weight to all 24 bins. The archive is the HRR replication package distributed with the published article.\end{minipage}
+\end{table}
+
+In contrast, the monthly RMSE series in Figure~3 is reproducible. For January, February and March 2021, the recomputed global errors are 4.732, 6.659 and 4.757 percentage points. Across the 135 U.S.\ dates shown in that figure, the maximum discrepancy from the extracted plotted series is below .0005 point. The quarterly routine stores RMSE, whereas the monthly routine overwrites its RMSE calculation with MSE before storage. Taking the square root of the stored monthly criterion reconciles the definitions. The issue is therefore not an arithmetic error in the published monthly RMSE series. The available data and codes do not reconcile the tighter Figure~2 fit with the saved results, and we do not identify the cause of the discrepancy.

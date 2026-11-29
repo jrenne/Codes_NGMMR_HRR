@@ -1,0 +1,12 @@
+\begin{table}[htbp]\centering\small
+\caption{Nominal versus real spot targets: common-data RMSE}\label{tab:pg_target_comparison}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrr@{}}\toprule Evaluation object & Real-target estimate & Nominal-target estimate\\\midrule
+Nominal spot 5 years & 4.042 & 4.044\\
+Nominal spot 10 years & 3.077 & 2.908\\
+Real spot 5 years & 4.053 & 4.063\\
+Real spot 10 years & 3.064 & 2.912\\
+Excluded nominal annual forwards & 7.794 & 7.853\\
+Excluded adjusted annual forwards & 7.806 & 7.865\\
+\bottomrule\end{tabular*}
+\par\smallskip\begin{minipage}{.98\textwidth}\footnotesize Probability points; eight bins and 166 months per object. Both estimates use the same 14-parameter joint mark family, JST moment targets, surveys, CPI information and relative source precisions. The covariance-reference rule is unchanged, but market reference probabilities follow the chosen target measure. Neither annual object is estimated. Real and nominal rows use their own payment-specific normalizers; adjusted annual rows use the operator in Equation~(C.15).\end{minipage}
+\end{table}

@@ -1,0 +1,51 @@
+\subsection{A three-date example at fixed option prices}\label{sec:identification}
+
+Consider two economies, A and B, with identical inflation-option prices at date 0 and the same consumption-loss process. In each five-year block, both have a 35.6\% probability of a loss conditional on high inflation in that block, with the same loss severity distribution. They differ in what follows a loss. In A, high inflation is more likely in the next five-year block after a consumption loss than after no loss; B has the opposite lagged association. This relationship across blocks is left open by the 35.6\% calibration within each block.
+
+To make this comparison concrete, take dates 0, 5 and 10. In each five-year block, gross price growth is 1.25 in the high state (H) or 1.10 in the low state (L). A mixed path averages about 3.2\% inflation over ten years, so $H_{0,10}$ consists of HH alone. The 5y spot event covers HH and HL, and the forward event covers HH and LH. The first letter refers to years 0--5.
+
+For 10y spot, the claim pays only when inflation is high in both blocks (HH). The five-year calibration does not determine how often a consumption loss occurs on these persistently high-inflation paths. Such losses are more common in A than in B.
+
+For 5y5y, the claim pays at year 10 on HH or LH. The 35.6\% calibration fixes the frequency of a loss during the forward window. It leaves open how often that window follows a loss in years 0--5. These earlier losses are more common on the forward high-inflation paths in A.\footnote{The lagged associations in A and B are illustrative choices. \hyperref[app:zero_lag]{\ref*{app:allocation}, ``Fixing the lagged association''} shows that non-identification persists when the earlier loss is independent of forward high inflation and the ten-year conditional loss frequency is also fixed at 35.6\%.}
+
+For both claims, payments are therefore more valuable on average when they occur in A. The same option prices correspond to lower physical probabilities in A. The 5y spot probability is the same in both economies because its pricing probability and loss calibration are common. Table~\ref{tab:probabilities} brings together the shared calibration, the conditional loss frequencies left open by it, and the resulting probabilities.\footnote{For this illustration, the second-block loss is independent of year-5 information, a stronger restriction than (\ref{ass:iid_losses}). This makes $\mathbb{Q}\coloneqq\mathbb{Q}_{10}$ agree with $\mathbb{Q}_5$ on first-block events. See \hyperref[app:payment_normalization]{\ref*{app:pricing}, ``Normalization across payment dates''}.}
+
+\begin{table}[htbp]
+\centering
+\caption{Common calibration and different physical probabilities at identical option prices}
+\label{tab:probabilities}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Quantity & Economy A & Economy B\\
+\midrule
+\multicolumn{3}{l}{\textit{Shared loss law and calibration}}\\
+$\mathbb{P}(\ell_{0,5}>0)=\mathbb{P}(\ell_{5,10}>0)$ & 6.33\% & 6.33\%\\
+$\mathbb{P}(\ell_{0,5}>0,\ell_{5,10}>0)$ & 0.401\% & 0.401\%\\
+$\mathbb{P}(\ell_{0,5}>0,\ell_{5,10}>0\mid H_{0,10})$ & 0\% & 0\%\\
+$\mathbb{P}(\ell_{0,5}>0\mid H_{0,5})$ & 35.6\% & 35.6\%\\
+$\mathbb{P}(\ell_{5,10}>0\mid H_{5,10})$ & 35.6\% & 35.6\%\\
+Conditional loss multiple $m_{d,\mathrm{HRR}}$ & 2.431 & 2.431\\
+\addlinespace[.4em]
+\multicolumn{3}{l}{\textit{Conditional loss frequencies left open by the calibration}}\\
+$\mathbb{P}(\ell_{0,10}>0\mid H_{0,10})$ & 45.0\% & 25.0\%\\
+$\mathbb{P}(\ell_{0,5}>0\mid H_{5,10})$ & 48.9\% & 2.3\%\\
+\addlinespace[.4em]
+\multicolumn{3}{l}{\textit{Physical probabilities (common pricing probability in parentheses)}}\\
+5y spot (13.8\%) & 10.0\% & 10.0\%\\
+10y spot (2.8\%) & 2.0\% & 2.4\%\\
+5y5y (11.4\%) & 6.0\% & 8.8\%\\
+\addlinespace[.4em]
+\multicolumn{3}{l}{\textit{Physical-to-risk-neutral ratios}}\\
+5y spot & 72.3\% & 72.3\%\\
+10y spot & 72.4\% & 87.6\%\\
+5y5y & 52.4\% & 77.2\%\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\textwidth}
+\footnotesize
+Both economies use CRRA preferences with $\gamma=3$ and $\beta=.95$ (\ref{ass:crra_preferences}), zero ordinary consumption shocks (\ref{ass:ordinary_risk}), and i.i.d.\ losses (\ref{ass:iid_losses}) with HRR's Pareto severity law (\ref{ass:pareto_loss}). The common five-year conditional moments satisfy (\ref{ass:historical_5y}). Numerical ratios depend on the additional unconditional frequency (\ref{ass:block_disaster_rate}). Mean SDF multiples are retained exactly: $\mu\simeq1.091$ and $\mu^2\simeq1.189$; (\ref{ass:mean_loss}) is used only for HRR's reference ratio of 0.663. Calculations use unrounded values.
+\end{minipage}
+\end{table}
+
+\ref{app:pricing} gives the setup; \ref{app:allocation} gives the complete joint probabilities. Fixing the ten-year conditional loss frequency at 35.6\% would fix the 10y spot ratio with at most one block loss on HH, while the forward ratio can still vary. \ref{sec:monthly_bounds} computes admissible ranges using HRR's monthly pricing probabilities.

@@ -1,0 +1,35 @@
+\section{Numerical implementation}
+\subsection{Parameterization and filtering}
+\input{HRR_comment/Technical_sections/ParameterTable.tex}
+The structural parameters are reported in Table~\ref{tab:pg_monthly_parameters}. The historical consumption windows used for calibration overlap. Annual and five-year total variances enter Proposition~4; the Gaussian consumption contribution is recovered jointly with the disaster loadings. The initial Gaussian factor and intensities have their stationary distribution: mean $(0,\bar\lambda_h,\bar\lambda_l)'$, Gaussian variance $\sigma_\pi^2/(1-\rho^2)$, and intensity variances in~(16). Initial factors are not additional fitted coefficients. The stationary mean of annualized log inflation is $\mu_\pi+m_h\bar\lambda_h-m_l\bar\lambda_l$, so $\mu_\pi$ alone is not the unconditional inflation mean.
+
+To use CPI released with a two-month delay, the filter augments $\mathbf X_t$ by $\mathbf X_{t-1}$ and $\mathbf X_{t-2}$. The nine-dimensional implementation adds no economic factor or parameter. Conditional on the relevant lagged state, CPI has mean
+\[
+ \mu_\pi+x+m_h\lambda_h-m_l\lambda_l
+\]
+and conditional event variance $2m_h^2\lambda_h+2m_l^2\lambda_l$. The filter approximates this non-Gaussian observation by a Gaussian observation with these moments.
+
+For probability observations, the affine transforms give the bin means and their analytic state derivatives. Let $\mathbf a_t^-$ and $P_t^-$ denote the predicted augmented mean and covariance, $e_t$ the innovation, $J_t$ its measurement Jacobian, and $R_t$ the reduced observation covariance. The update is
+\[
+ V_t=J_tP_t^-J_t'+R_t,\qquad
+ K_t=P_t^-J_t'V_t^{-1},\qquad
+ \mathbf a_t=\mathbf a_t^-+K_te_t.
+\]
+A Cholesky factorization evaluates the criterion contribution
+$-\{\log\det V_t+e_t'V_t^{-1}e_t\}/2$. The omitted Gaussian constant is identical across the compared specifications. A Joseph covariance update maintains symmetry and numerical positivity. Intensities with negative updated coordinates are projected by a smooth positive-part map, without a projection penalty. The retained solution has 23 negative-coordinate updates across the augmented states. This is part of the filter approximation; the affine conditional probabilities themselves are not computed by a Gaussian approximation.
+
+Each source/horizon/bin layout has a fixed mean reference vector for~(34), including separate three- and five-bin survey layouts. Reference probabilities are regularized at $10^{-6}$ if necessary. The omitted bin is the largest mean bin. The covariance retains the sum-to-one restrictions, and changing the omitted bin leaves the criterion invariant. There is no interpolation, zero filling, or invented survey observation before surveys become available.
+
+\subsection{Optimization and numerical checks}
+Positive parameters use logarithmic coordinates, persistences use positive half-lives, and the consumption allocation uses a fraction of its feasible interval. Logistic transformations retain the numerical domain, and local curvature scaling improves conditioning. The search alternates \texttt{nlminb}, Nelder--Mead, and \texttt{nlminb}, retaining the best feasible point. The mean Gaussian level is bounded between 0.5 and 5 annualized log percentage points; Gaussian and intensity half-lives are between 1 and 1400 and between 0.3 and 1400 months, respectively. Each stationary intensity lies between $10^{-5}$ and 0.2 per month; the intensity coefficient of variation is between 0.05 and 30; mean marks lie between 0.1 and 500 annualized log percentage points. Moment limits, rather than these ranges alone, constrain the admissible consumption-loss loadings. The noise scale is positive, and risk aversion is bounded between 1.1 and 9.99. The allocation interval enforces positive Gaussian consumption variance and the pricing-moment restrictions; its endpoints require only a scalar domain-bound calculation. Nominal mark and horizon moments must also exist; proposals outside their domain are rejected when evaluating the nominal transforms.
+
+Both inflation gamma shapes are fixed at one, and the transitory Gaussian inflation variance is zero. High-event consumption losses have a fixed gamma shape conditional on the event and are independent of its inflation amplitude. Low-event loss severity remains proportional to the inflation mark. The high mark's mean and mean consumption loss are estimated through the 14-coordinate moment map. These are maintained specification choices for inference, not the outcome of a grid over mark distributions.
+
+The earlier real-target estimate supplies the starting coordinates for the nominal-target exercise. In that search, both \texttt{nlminb} stages report relative convergence; the intervening stage reaches its iteration limit. The final log quasi-likelihood is 9946.41464, with a Newton decrement of $3.00\times10^{-6}$, maximum scaled gradient $1.47\times10^{-6}$, and positive-definite local curvature. These checks support a stabilized local solution, not global optimality. Risk aversion is interior to its bounds. The targeted search uses 559 objective calls in about 74 seconds, excluding initial curvature scaling. Its likelihood value cannot be compared directly with that of the real-target estimation: both observations and market covariance references differ.
+
+Fourier coefficients, probability derivatives and the extended filter are compiled in Rcpp/Eigen. Composite Gauss--Legendre quadrature uses eight nodes per panel of width one, short panels near zero, and a range chosen from the Gaussian aggregate variance. A finer grid changes the criterion by $2.86\times10^{-8}$. An independent consumption-intensity recursion agrees with the five-year target variance within $1.8\times10^{-18}$. The spot nominal coefficients also reproduce the independently evaluated tilted-real transform identity to $2.1\times10^{-17}$. Inference on real spot bin masses is recalculated under the nominal estimate, including parameter effects on its entire nominal-target filter; it does not reuse the former real-target bands. Numerical checks concern integration and differentiation, not economic accuracy or data-extraction validity.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\textwidth]{HRR_comment/Figures/PG_monthly_states.pdf}
+\caption{The three filtered economic factors under the common monthly parameters. The first panel is the zero-mean Gaussian inflation component; the other panels report annualized arrival intensities, $12\lambda_{s,t}$. The curves are filtered, not retrospectively smoothed. Initial states are integrated through the stationary filter initialization.}\label{fig:pg_states}
+\end{figure}

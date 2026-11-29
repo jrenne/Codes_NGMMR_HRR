@@ -1,0 +1,148 @@
+[
+  {
+    "document": "comment",
+    "label": "tab:hrr_q_sources",
+    "number": "1",
+    "page": 5,
+    "file": "tab_hrr_q_sources.tex"
+  },
+  {
+    "document": "comment",
+    "label": "tab:violations",
+    "number": "2",
+    "page": 13,
+    "file": "tab_violations.tex"
+  },
+  {
+    "document": "comment",
+    "label": null,
+    "number": null,
+    "page": null,
+    "file": "unlabelled_comment_3.tex"
+  },
+  {
+    "document": "comment",
+    "label": "tab:pg_monthly_fit",
+    "number": "4",
+    "page": 23,
+    "file": "tab_pg_monthly_fit.tex"
+  },
+  {
+    "document": "comment",
+    "label": "tab:probabilities",
+    "number": "A.5",
+    "page": 34,
+    "file": "tab_probabilities.tex"
+  },
+  {
+    "document": "comment",
+    "label": "tab:historical_uncertainty",
+    "number": "D.6",
+    "page": 49,
+    "file": "tab_historical_uncertainty.tex"
+  },
+  {
+    "document": "comment",
+    "label": "tab:pg_design_comparison",
+    "number": "E.7",
+    "page": 50,
+    "file": "tab_pg_design_comparison.tex"
+  },
+  {
+    "document": "comment",
+    "label": "tab:pg_monthly_parameters",
+    "number": "E.8",
+    "page": 51,
+    "file": "tab_pg_monthly_parameters.tex"
+  },
+  {
+    "document": "comment",
+    "label": "tab:pg_physical_decomposition",
+    "number": "E.9",
+    "page": 55,
+    "file": "tab_pg_physical_decomposition.tex"
+  },
+  {
+    "document": "comment",
+    "label": "tab:pg_target_comparison",
+    "number": "E.10",
+    "page": 58,
+    "file": "tab_pg_target_comparison.tex"
+  },
+  {
+    "document": "comment",
+    "label": "tab:pg_conditional_losses",
+    "number": "E.11",
+    "page": 59,
+    "file": "tab_pg_conditional_losses.tex"
+  },
+  {
+    "document": "technical_note",
+    "label": "tab:horizon_risk_adjustments",
+    "number": "S1",
+    "page": 3,
+    "file": "tab_horizon_risk_adjustments.tex"
+  },
+  {
+    "document": "technical_note",
+    "label": "tab:probabilities",
+    "number": "S2",
+    "page": 10,
+    "file": "note_tab_probabilities.tex"
+  },
+  {
+    "document": "technical_note",
+    "label": "tab:allocation",
+    "number": "S3",
+    "page": 11,
+    "file": "tab_allocation.tex"
+  },
+  {
+    "document": "technical_note",
+    "label": "tab:one_loss_monthly",
+    "number": "S4",
+    "page": 14,
+    "file": "tab_one_loss_monthly.tex"
+  },
+  {
+    "document": "technical_note",
+    "label": "tab:pg_monthly_parameters",
+    "number": "S5",
+    "page": 16,
+    "file": "note_tab_pg_monthly_parameters.tex"
+  },
+  {
+    "document": "technical_note",
+    "label": "tab:pg_target_comparison",
+    "number": "S6",
+    "page": 20,
+    "file": "note_tab_pg_target_comparison.tex"
+  },
+  {
+    "document": "technical_note",
+    "label": "tab:pg_gamma_sensitivity",
+    "number": "S7",
+    "page": 25,
+    "file": "tab_pg_gamma_sensitivity.tex"
+  },
+  {
+    "document": "technical_note",
+    "label": "tab:pg_conditional_losses",
+    "number": "S8",
+    "page": 25,
+    "file": "note_tab_pg_conditional_losses.tex"
+  },
+  {
+    "document": "technical_note",
+    "label": "tab:hrr_fit_reaudit",
+    "number": "S9",
+    "page": 26,
+    "file": "tab_hrr_fit_reaudit.tex"
+  },
+  {
+    "document": "comment",
+    "label": null,
+    "file": "unnamed.tex",
+    "description": "iid/persistent numerical illustration"
+  }
+]

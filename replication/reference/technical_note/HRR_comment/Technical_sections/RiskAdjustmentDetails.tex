@@ -1,0 +1,374 @@
+\section{Supplementary risk-adjustment calculations}\label{app:pricing}
+The main text uses independent inflation--consumption blocks. This appendix relaxes that joint restriction while retaining independent consumption losses. It records the loss assumptions, payment-date normalizations and examples needed for the non-identification and monthly-bound exercises in \ref{app:allocation}. These supplementary calculations are not required for the independent-block result in Section~3.1.
+
+\subsection{Loss restrictions beyond the independent-block benchmark}\label{app:loss_restrictions}
+
+\paragraph{Preferences and loss restrictions}
+To examine how the historical loss calibration carries over across horizons, we use a two-block CRRA benchmark. Take the quote date as year 0. The benchmark has three dates, 0, 5 and 10, and two five-year periods, $[0,5]$ and $[5,10]$. Write $C_T$ for consumption at year $T$. Over either window $[S,T]$, write
+\[
+ \log(C_T/C_S)=g_{S,T}+U_{S,T}-\ell_{S,T},
+ \qquad
+ \pi_{S,T}=\mu^\pi_{S,T}+u^\pi_{S,T}+d^\pi_{S,T}.
+\]
+Here $g_{S,T}$ and $\mu^\pi_{S,T}$ are deterministic trends, $U_{S,T}$ and $u^\pi_{S,T}$ are mean-zero ordinary shocks, and $\ell_{S,T}\geq0$ is the cumulative log consumption loss due to disasters between $S$ and $T$. The term $d^\pi_{S,T}$ captures the effects on inflation of disaster shocks in the current or earlier window. Over ten years, $\ell_{0,10}=\ell_{0,5}+\ell_{5,10}$.
+
+Write $\mathbb{P}\coloneqq\mathbb{P}_0$ and $\mathbb{Q}_T\coloneqq\mathbb{Q}^{(r)}_{0,T}$. The notation $\mathbb{E}$ denotes expectation under the physical measure $\mathbb{P}$.
+
+For a fixed threshold $\pi^*$, write $H_{S,T}\coloneqq A_{S,T}(\pi^*)$ for high inflation over $[S,T]$.
+
+The benchmark uses the following assumptions.
+
+\begin{enumerate}
+\renewcommand{\theenumi}{A\arabic{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\setlength{\itemsep}{.25em}
+\item\label{ass:crra_preferences} \textit{Preferences.} Utility is time-separable CRRA, with relative risk aversion $\gamma>0$ and discount factor $\beta\in(0,1)$ per five-year period.
+\item\label{ass:ordinary_risk} \textit{Ordinary consumption risk.} For any five-year window $[S,T]$, $U_{S,T}$ is independent of $(\ell_{S,T},\mathds{1}_{H_{S,T}})$ under $\mathbb{P}$.
+\item\label{ass:mean_loss} \textit{Approximation for the mean loss multiple.} For any five-year window $[S,T]$, the unconditional mean $\mathbb{E}[e^{\gamma\ell_{S,T}}]$ is close to one.
+\item\label{ass:iid_losses} \textit{I.i.d.\ consumption losses.} Under the quote-date law $\mathbb{P}$, the cumulative log losses $\ell_{0,5}$ and $\ell_{5,10}$ in the two consecutive five-year blocks are independent and identically distributed.
+\end{enumerate}
+
+Under Assumption~(\ref{ass:crra_preferences}), the real SDF over either five-year window is
+\[
+ \mathcal{M}_{S,T}=\mathcal{M}_{S,T}^0 V_{S,T},
+ \qquad
+ \mathcal{M}_{S,T}^0\coloneqq\beta e^{-\gamma g_{S,T}},
+ \qquad
+ V_{S,T}\coloneqq e^{-\gamma U_{S,T}+\gamma\ell_{S,T}}.
+\]
+Here $\mathcal{M}_{S,T}^0$ is the trend-growth SDF. The real SDF through year 10 is $\mathcal{M}_{0,10}=\mathcal{M}_{0,5}\mathcal{M}_{5,10}$, with multiple $V_{0,10}=V_{0,5}V_{5,10}$. The deterministic trend factors cancel from Equation~(5). Let $\mu\coloneqq\mathbb{E}[V_{0,5}]$.
+
+Figure~\ref{fig:timing} shows the inflation windows and payment dates. Table~\ref{tab:horizon_risk_adjustments} gives the exact ratios.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,>=Latex]
+  \draw[->,thick] (0,0)--(11.4,0);
+  \foreach \x in {0,5.5,11} {
+    \draw[thin,densely dotted] (\x,-.08)--(\x,-3.6);
+    \fill (\x,0) circle (1.8pt);
+  }
+  \node[anchor=south] at (0,.13) {Today};
+  \node[anchor=south] at (5.5,.13) {Year 5};
+  \node[anchor=south] at (11,.13) {Year 10};
+
+  % Solid lines mark the inflation windows; the dots mark the payment dates.
+  \node[anchor=east] at (-.4,-.86) {Spot 5y};
+  \draw[thick] (0,-.86)--(5.5,-.86);
+  \draw (0,-.78)--(0,-.94);
+  \fill (5.5,-.86) circle (2.3pt);
+  \node at (2.75,-.61) {$\pi_{0,5}>\pi^*$};
+
+  \node[anchor=east] at (-.4,-1.69) {Spot 10y};
+  \draw[thick] (0,-1.69)--(11,-1.69);
+  \draw (0,-1.61)--(0,-1.77);
+  \fill (11,-1.69) circle (2.3pt);
+  \node[anchor=south,fill=white,inner xsep=2pt,inner ysep=0pt] at (5.5,-1.61) {$\pi_{0,10}>\pi^*$};
+
+  \node[anchor=east] at (-.4,-2.52) {Forward 5y5y};
+  \draw[thick] (5.5,-2.52)--(11,-2.52);
+  \draw (5.5,-2.44)--(5.5,-2.6);
+  \fill (11,-2.52) circle (2.3pt);
+  \node at (8.25,-2.27) {$\pi_{5,10}>\pi^*$};
+
+  % Both claims that pay in year 10 use the SDF over the full window.
+  \node[anchor=east] at (-.4,-3.35) {SDF to year 10};
+  \draw[dashed,thick] (0,-3.35)--(11,-3.35);
+  \draw (5.5,-3.27)--(5.5,-3.43);
+  \node at (2.75,-3.1) {$\mathcal{M}_{0,5}$};
+  \node at (8.25,-3.1) {$\mathcal{M}_{5,10}$};
+\end{tikzpicture}
+\caption{Inflation windows and payment dates. The solid segments show the inflation windows, and the filled endpoints mark the payment dates. All claims are priced today. The dashed segments show the two blocks of the SDF for claims paying in year 10.}
+\label{fig:timing}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Risk adjustments in the two-block CRRA benchmark}\label{tab:horizon_risk_adjustments}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+Horizon & High-inflation event $A$ & Payment year $T$ & Ratio $\mathbb{P}(A)/\mathbb{Q}_T(A)$\\
+\midrule
+Spot 5y & $H_{0,5}$ & 5 & $\dfrac{\mu}{\mathbb{E}[V_{0,5}\mid H_{0,5}]}$\\
+\addlinespace
+Spot 10y & $H_{0,10}$ & 10 & $\dfrac{\mathbb{E}[V_{0,10}]}{\mathbb{E}[V_{0,10}\mid H_{0,10}]}$\\
+\addlinespace
+5y5y & $H_{5,10}$ & 10 & $\dfrac{\mathbb{E}[V_{0,10}]}{\mathbb{E}[V_{0,10}\mid H_{5,10}]}$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{The 5y spot calculation}
+For a claim on event $A$ paying in year $T$, the conditional loss frequency and the mean loss multiple on paths with a loss are
+\[
+ \tilde p(A,T)\coloneqq\mathbb{P}(\ell_{0,T}>0\mid A),
+ \qquad
+ m_d(A,T)\coloneqq\mathbb{E}[e^{\gamma\ell_{0,T}}\mid A,\ell_{0,T}>0].
+\]
+
+Under Assumption~(\ref{ass:ordinary_risk}), the ordinary shock factor $e^{-\gamma U_{0,5}}$ cancels from the 5y spot risk adjustment in Equation~(5). Its numerator then reduces to the unconditional mean loss multiple $\mathbb{E}[e^{\gamma\ell_{0,5}}]$. Assumption~(\ref{ass:mean_loss}) approximates this mean by one, requiring the probability-weighted effect of losses to be small.\footnote{For mean-zero $U_{0,5}$, Jensen's inequality gives $\mathbb{E}[e^{-\gamma U_{0,5}}]\geq1$. This ordinary-shock factor cancels under (\ref{ass:ordinary_risk}). The remaining numerator satisfies
+\[
+ \mathbb{E}[e^{\gamma\ell_{0,5}}]-1
+ =\mathbb{P}(\ell_{0,5}>0)\,
+  \mathbb{E}[e^{\gamma\ell_{0,5}}-1\mid\ell_{0,5}>0].
+\]
+Assumption~(\ref{ass:mean_loss}) requires this product to be small.}
+
+Conditional on $H_{0,5}$, the loss multiple equals one on paths with no loss and has mean $m_d(H_{0,5},5)$ on paths with a loss. This gives the 5y spot ratio and its approximation
+\begin{equation}\label{eq:RFAr}
+\frac{\mathbb{P}(H_{0,5})}{\mathbb{Q}_5(H_{0,5})}
+=
+\frac{\mathbb{E}[e^{\gamma \ell_{0,5}}]}{1+\tilde p(H_{0,5},5)[m_d(H_{0,5},5)-1]}
+\simeq
+\frac{1}{1+\tilde p(H_{0,5},5)[m_d(H_{0,5},5)-1]}.
+\end{equation}
+\paragraph{Historical calibration}
+The ratio in Equation~\eqref{eq:RFAr} is valid for any loss distribution with the required finite moments. HRR adopt a Pareto specification to calibrate the conditional loss multiple.
+
+\begin{enumerate}
+\renewcommand{\theenumi}{A\arabic{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\setcounter{enumi}{4}
+\item\label{ass:pareto_loss} \textit{Pareto loss severity.} For any five-year window $[S,T]$, $e^{\ell_{S,T}}$ follows a Pareto distribution conditional on $H_{S,T}$ and $\ell_{S,T}>0$.
+\end{enumerate}
+
+We use the historical inputs described in Section~2.4: $\tilde p_{\mathrm{HRR}}=.356$ and $m_{d,\mathrm{HRR}}\simeq2.431$ at $\gamma=3$. Their sampling uncertainty is considered separately in Appendix~D.
+
+For the numerical analysis below, we set $\pi^*=4\%$ and apply these historical moments to the fixed five-year windows.
+
+\begin{enumerate}
+\renewcommand{\theenumi}{A\arabic{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\setcounter{enumi}{5}
+\item\label{ass:historical_5y} \textit{Historical moments within a five-year window.} For any five-year window $[S,T]$, we apply the historical calibration to the losses in that window:
+\[
+ \mathbb{P}(\ell_{S,T}>0\mid H_{S,T})=\tilde p_{\mathrm{HRR}},
+ \qquad
+ \mathbb{E}[e^{\gamma\ell_{S,T}}\mid H_{S,T},\ell_{S,T}>0]=m_{d,\mathrm{HRR}}.
+\]
+\end{enumerate}
+
+Applying (\ref{ass:historical_5y}) to $[0,5]$ gives the moments $\tilde p(H_{0,5},5)$ and $m_d(H_{0,5},5)$ in Equation~\eqref{eq:RFAr}, so the approximate 5y spot ratio is 0.66.
+
+HRR also use 0.66 to convert the 10y spot and 5y5y real pricing probabilities into physical probabilities. The following calculation examines what remains undetermined under Assumptions~(\ref{ass:crra_preferences})--(\ref{ass:historical_5y}).
+
+
+
+\subsection{What the five-year calibration identifies}\label{sec:forward_pricing}
+
+In the two-block benchmark, we set $U_{0,5}=U_{5,10}=0$, which satisfies Assumption~(\ref{ass:ordinary_risk}) in both blocks. The real SDF then varies only with disaster losses. Assumption~(\ref{ass:iid_losses}) now gives $\mathbb{E}[V_{5,10}]=\mu$ and $\mathbb{E}[V_{0,10}]=\mu^2$, simplifying the numerators in Table~\ref{tab:horizon_risk_adjustments}.\footnote{In this i.i.d.\ disaster-only case, the Epstein--Zin preferences cited by HRR give the same loss multiple as time-separable CRRA utility \citep{Kocherlakota_1990}.}
+
+The fitted Pareto law in (\ref{ass:pareto_loss}) supplies $m_{d,\mathrm{HRR}}$. Applying this moment and $\tilde p_{\mathrm{HRR}}$ to $H_{0,5}$ under (\ref{ass:historical_5y}) gives
+\[
+ w \coloneqq 1+\tilde p_{\mathrm{HRR}}(m_{d,\mathrm{HRR}}-1)
+   = \mathbb{E}[V_{0,5}\mid H_{0,5}].
+\]
+The exact 5y spot ratio is $\mu/w$. Using (\ref{ass:mean_loss}) to approximate $\mu$ by one gives HRR's multiplier.
+
+For a given $\mu$, Table~\ref{tab:horizon_risk_adjustments} shows that computing the 10y spot and 5y5y ratios requires the mean of $V_{0,10}$ conditional on each claim's inflation event. We now examine whether Assumptions~(\ref{ass:crra_preferences})--(\ref{ass:historical_5y}) determine these two conditional means.
+
+\paragraph{Spot 10y}
+For 10y spot, the denominator is the mean of $e^{\gamma(\ell_{0,5}+\ell_{5,10})}$ on paths with ten-year average inflation above 4\%. It depends on $\tilde p(H_{0,10},10)$ and $m_d(H_{0,10},10)$. Both moments depend on which inflation paths cross the threshold and on the cumulative consumption losses along those paths. Assumptions~(\ref{ass:crra_preferences})--(\ref{ass:historical_5y}) leave these conditional moments undetermined. Assigning both moments the historical values in (\ref{ass:historical_5y}) would give $\mu^2/w$. Recovering 0.66 would also require approximating $\mu^2$ by one.\footnote{HRR's illustration of the horizon adjustment (their Section~2.1.3) considers a long-dated option that pays on a two-period disaster. Their risk-adjustment analysis (Sections~3.4 and~4.3) leaves the link between this payoff condition and the common multiplier implicit.}
+
+As a special case, suppose the joint dynamics of consumption and inflation are identical and independent across blocks, a stronger condition than (\ref{ass:iid_losses}). A rare inflation shock then has two opportunities to occur over ten years. If one high block suffices to trigger the ten-year payoff, both the physical probability under $\mathbb{P}$ and the pricing probability under $\mathbb{Q}_{10}$ are nearly twice their five-year values, so the spot ratios remain close. If the payoff requires two high blocks, the ten-year ratio is the square of the five-year ratio. Which case applies depends on $\pi^*$ relative to inflation in the two blocks, and the five-year loss calibration leaves this relationship unspecified.\footnote{The product SDF preserves block independence under $\mathbb{Q}_{10}$. Let $p\coloneqq\mathbb{P}(H_{0,5})$ and $q\coloneqq\mathbb{Q}_5(H_{0,5})$. If one high block suffices, then $H_{0,10}=H_{0,5}\cup H_{5,10}$ and the 10y ratio is $(2p-p^2)/(2q-q^2)\simeq p/q$ for small $p$ and $q$. If both blocks must be high, the event is the intersection and the ratio is $(p/q)^2$. As $p,q\to0$ and $p/q\to0.66$, the respective limits are 0.66 and $0.66^2\simeq0.44$. \ref{app:pricing} gives a rare-shock model and shows how persistence can change the 10y ratio at fixed 5y probabilities and threshold condition.}
+
+\paragraph{5y5y}
+The 5y5y claim pays at year 10, so its SDF includes consumption losses before year 5 (Figure~\ref{fig:timing}). Applying (\ref{ass:historical_5y}) to $[5,10]$ gives $\mathbb{E}[V_{5,10}\mid H_{5,10}]=w$. The full conditional mean also depends on how often earlier losses occur on $H_{5,10}$ and how they coincide with losses in years 5--10.\footnote{The denominator in Table~\ref{tab:horizon_risk_adjustments} is
+\[
+\begin{aligned}
+ \mathbb{E}[V_{0,10}\mid H_{5,10}]
+ &= 1+\tilde p(H_{5,10},10)[m_d(H_{5,10},10)-1]\\
+ &= w + \mathbb{E}[(V_{0,5}-1)V_{5,10}\mid H_{5,10}].
+\end{aligned}
+\]
+Assumption~(\ref{ass:historical_5y}) for $[5,10]$ concerns $\ell_{5,10}$. The moments in the first line concern $\ell_{0,10}$, the cumulative loss through the payment date.}
+
+Independence of $V_{0,5}$ from the pair $(V_{5,10},H_{5,10})$ would give the conditional mean $\mu w$ and recover the exact 5y spot ratio $\mu/w$, even if inflation remains persistent. Assumption~(\ref{ass:iid_losses}) imposes independence of losses alone and leaves this stronger condition open. For example, a shock associated with a first-block loss can raise inflation in the second block. Alternatively, forward high inflation can be equally likely with or without a first-block loss. Among paths with average inflation above 4\% over years 5--10 ($H_{5,10}$), a loss during years 5--10 can still be more common if a loss occurred during years 0--5.
+
+\subsection{Pricing the three-date construction}\label{app:three_date_pricing}
+The construction compares two economies at fixed current option prices. We now specify their consumption process, information and common inflation pricing law; \ref{app:allocation} gives the physical allocations.
+
+\paragraph{Consumption and information}
+The example compares option prices at date 0, conditional on the same initial information. Conditional prices at year 5 can differ once first-block inflation and losses are observed.
+Preferences are $\mathbb{E}[\sum_{T\in\{0,5,10\}}\beta^{T/5} C_T^{1-\gamma}/(1-\gamma)]$, with $\gamma=3$ and $\beta=.95$ per five years. Consumption is
+\[
+ C_0=1,\qquad C_5=e^{-\ell_{0,5}},\qquad C_{10}=C_5 e^{-\ell_{5,10}}.
+\]
+For the probability allocations, write $D_{S,T}\coloneqq\ind_{\{\ell_{S,T}>0\}}$. The two loss indicators are i.i.d.\ under (\ref{ass:iid_losses}). We use the following additional frequency restriction in both the example and the monthly exercise.
+
+\begin{enumerate}
+\renewcommand{\theenumi}{B\arabic{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item\label{ass:block_disaster_rate} \textit{Unconditional loss frequency.} In each of the two five-year blocks $[S,T]$ following a quote date, $\mathbb{P}(\ell_{S,T}>0)=d$, where $d\coloneqq1-(1-.013)^5\simeq6.33\%$.\footnote{HRR's replication code makes the same five-year conversion from an annual rate of 1.3\% attributed to Barro's output-disaster data. The unconditional frequency is an additional input here; HRR's multiplier in Equation~\eqref{eq:RFAr} uses the conditional loss frequency and severity.}
+\end{enumerate}
+
+Given the inflation path and the loss indicators, each $e^{\ell_{S,T}}$ in a block with a loss is an independent Pareto draw with lower bound $z_0=1.03$ and shape $a=5.45$. Thus $\mathbb{P}(e^{\ell_{S,T}}>z\mid\ell_{S,T}>0)=(z_0/z)^a$ for $z\geq z_0$, and
+\[
+ m\coloneqq m_{d,\mathrm{HRR}}=\mathbb{E}[e^{\gamma\ell_{S,T}}\mid\ell_{S,T}>0]
+   =\frac{a z_0^\gamma}{a-\gamma}.
+\]
+The unconditional mean is $\mu=1+d(m-1)\simeq1.091$, and $w=1+\tilde p_{\mathrm{HRR}}(m-1)\simeq1.509$, so $\mu^2\simeq1.189$. These exact means are used in the example; the approximation in (\ref{ass:mean_loss}) enters only the comparison with HRR. Let $\mathcal F_5$ be the information at year 5, when the first-block inflation state and $\ell_{0,5}$ are revealed. The second-block consumption shock is independent of $\mathcal F_5$. Year 10 reveals the remaining variables. Common deterministic consumption growth could be added without changing normalized pricing probabilities.
+
+\paragraph{Normalization across payment dates}\label{app:payment_normalization}
+The CRRA real stochastic discount factors are
+\[
+ \mathcal{M}_{0,5}=\beta V_{0,5},\qquad \mathcal{M}_{5,10}=\beta V_{5,10},\qquad
+ \mathcal{M}_{0,10}=\beta^2 V_{0,10}.
+\]
+The real bond prices at year 0 are $B_5^{(r)}=\beta\mu$ and $B_{10}^{(r)}=\beta^2\mu^2$. The year-5 price of the remaining five-year real bond is $\beta\mu$ in every state. The pricing measures have the following densities relative to $\mathbb{P}$ on the information available at their respective maturities
+\[
+ \frac{\mathrm{d}\mathbb{Q}_5}{\mathrm{d}\mathbb{P}}=\frac{V_{0,5}}{\mu},\qquad
+ \frac{\mathrm{d}\mathbb{Q}_{10}}{\mathrm{d}\mathbb{P}}=\frac{V_{0,10}}{\mu^2}.
+\]
+Then $\mathbb{E}[\mathrm{d}\mathbb{Q}_{10}/\mathrm{d}\mathbb{P}\mid\mathcal F_5]=\mathrm{d}\mathbb{Q}_5/\mathrm{d}\mathbb{P}$. The two measures agree on events known at year 5. Thus $\mathbb{Q}\coloneqq\mathbb{Q}_{10}$ can be used for both spot claims and the forward claim, for which $\mathbb{Q}(H_{5,10})=\mathbb{E}[V_{0,10}\ind_{H_{5,10}}]/\mu^2$.
+
+\paragraph{The common inflation pricing inputs}
+Choose $p_{0,5}\coloneqq\mathbb{P}(H_{0,5})=.10$ and impose
+\[
+ \mathbb{P}(H_{0,5}\mid D_{0,5}=1)=\frac{p_{0,5}\tilde p_{\mathrm{HRR}}}{d},\qquad
+ \mathbb{P}(H_{0,5}\mid D_{0,5}=0)=\frac{p_{0,5}(1-\tilde p_{\mathrm{HRR}})}{1-d}.
+\]
+Bayes' rule gives $\mathbb{P}(D_{0,5}=1\mid H_{0,5})=\tilde p_{\mathrm{HRR}}$, so $q_{0,5}\coloneqq\mathbb{Q}(H_{0,5})=p_{0,5}w/\mu$. Choose the common transition probabilities
+\[
+ \mathbb{Q}(H_{5,10}\mid H_{0,5})=.20,\qquad \mathbb{Q}(H_{5,10}\mid H_{0,5}^{\mathrm c})=.10.
+\]
+These illustrative transition probabilities exclude independent physical inflation--loss pairs: in this loss-only CRRA setting, their independence would be preserved under $\mathbb{Q}_{10}$. No physical stationarity is imposed. They give
+\begin{align*}
+ \mathbb{Q}(H_{0,5}\cap H_{5,10})&=q_{0,5}\times .20,\\
+ \mathbb{Q}(H_{5,10})&=q_{0,5}\times .20+(1-q_{0,5})\times .10.
+\end{align*}
+Together with $\mathbb{Q}(H_{0,5})=q_{0,5}$, these restrictions determine the four inflation-path probabilities, which both physical allocations in \ref{app:allocation} reproduce. All real inflation-contingent claims therefore have identical current prices in both economies. So do nominal claims, whose payoffs in consumption units divide by the price level, a function of the inflation path.
+
+\paragraph{Historical incidence diagnostic}\label{app:iid_diagnostic}
+The historical JST and Barro data contain 1,539 pairs of adjacent five-year windows with complete consumption, GDP and output-disaster coverage. A Barro output-disaster loss year occurs in the second window in 83 of 216 pairs with a loss year in the first window (38.4\%), compared with 128 of 1,323 pairs without one (9.7\%). The same ongoing disaster can be counted in both windows, and the pairs overlap across the five possible calendar offsets. These frequencies describe the incidence of ongoing episodes across blocks.
+
+In the 16 countries in HRR's Barro overlap calculation, consider the 1,472 rolling ten-year windows with complete CPI data and growth years within 1900--2000. Define the loss years of a Barro episode as the years from the peak plus one through the trough, with the first loss year marking the onset. Seven windows contain loss years from two distinct episodes, and the count of windows with two onsets is zero. Of the 783 windows with annualized log inflation above 4\% over ten years, one overlaps two distinct episodes. The count of windows that overlap two distinct episodes is zero among the 451 with annualized log inflation above 4\% in both five-year blocks. In 36 of those windows the two blocks share loss years from a single episode. These counts distinguish the timing of loss years from the timing of new disaster arrivals.
+
+\paragraph{A benchmark with rare shocks}
+Suppose the two five-year blocks have independent and identical dynamics. In each block, positive inflation shocks arrive at Poisson rate $\lambda$. Inflation averages below the threshold in the absence of arrivals, and one shock suffices to push it above. Each arrival independently carries a consumption loss with probability $\eta$. Consumption grows at a constant rate between losses. At a log loss of size $\ell$, consumption is multiplied by $e^{-\ell}$ and the real SDF by $e^{\gamma\ell}$. We use the same Pareto law for $e^\ell$, so the mean of $e^{\gamma\ell}$ is $m$. The physical and real risk-neutral high-inflation probabilities for either block are $1-e^{-\lambda}$ and $1-e^{-\lambda[1+\eta(m-1)]}$. If a single arrival in either block also suffices to lift the ten-year average above the threshold, the 10y spot probabilities replace $\lambda$ by $2\lambda$ in these expressions. The first-block SDF factors out for the 5y5y claim.
+
+As $\lambda$ tends to zero, both spot ratios approach $[1+\eta(m-1)]^{-1}$. The conditional loss frequency within a five-year high-inflation window is $(1-e^{-\lambda\eta})/(1-e^{-\lambda})$, which approaches $\eta$. Taking $\eta=\tilde p_{\mathrm{HRR}}$ and $m=m_{d,\mathrm{HRR}}$ gives the common limit of about 0.66. The unconditional mean of the SDF over one block, expressed as a multiple of its no-disaster value, is $e^{\lambda\eta(m-1)}$, which is close to one when $\lambda\eta(m-1)$ is small.
+
+\paragraph{A persistent inflation shock}
+Keep the five-year loss law above and require both blocks to have high inflation for the ten-year average to cross the threshold. A block has high inflation if it experiences a consumption disaster or a separate inflation shock independent of consumption losses. Let $b$ be the five-year probability of the separate shock and choose it so that $d/[b+(1-b)d]=\tilde p_{\mathrm{HRR}}$. Compare independent draws of the inflation shock in the two blocks with a single draw common to both blocks. Both cases give the same 5y spot ratio of 0.72.
+
+In the common-shock case, ten-year high inflation occurs when the common shock is present or when it is absent and both blocks have a consumption disaster. Under $\mathbb{Q}_{10}$, each disaster indicator has probability $d_Q\coloneqq dm/\mu$ and the two are independent. The common inflation shock has probability $b$ under both measures, so the 10y spot ratio is $[b+(1-b)d^2]/[b+(1-b)d_Q^2]\simeq0.90$. With independent inflation shocks, the ratio is the square of the 5y spot ratio, about 0.52. In the independent case, changing the high inflation outcome so that one high block suffices gives a 10y ratio of about 0.75.
+
+\section{Non-identification at fixed option prices and monthly bounds}\label{app:allocation}
+
+\input{HRR_comment/Technical_sections/ProbabilityAllocations.tex}
+
+\subsection{The complete probability allocations}
+Let $h_{0,5}$ be the indicator of $H_{0,5}$: it equals 1 in the high state and 0 in the low state. For $h,i,k\in\{0,1\}$, define
+\[
+ u_{hik}\coloneqq\mathbb{P}(h_{0,5}=h,D_{0,5}=i)\mathbb{P}(D_{5,10}=k),\qquad
+ x_{hik}\coloneqq\mathbb{P}(h_{0,5}=h,D_{0,5}=i,D_{5,10}=k,H_{5,10}).
+\]
+The $u_{hik}$ are fixed by \ref{app:pricing}. The $x_{hik}$ allocate some of each mass $u_{hik}$ to high inflation in the second period; the remainder, $u_{hik}-x_{hik}$, is allocated to low inflation. Thus $0\leq x_{hik}\leq u_{hik}$ specifies all sixteen discrete joint probabilities while preserving independence of $D_{5,10}$ from first-period information.
+
+\paragraph{Restrictions on the allocation}
+After integrating out independent severities, a path with disaster indicators $(i,k)$ receives a pricing weight $m^{i+k}/\mu^2$. The common inflation prices require
+\[
+ \sum_{i,k}\frac{m^{i+k}}{\mu^2}x_{1ik}=q_{0,5}\times .20,
+ \qquad
+ \sum_{i,k}\frac{m^{i+k}}{\mu^2}x_{0ik}=(1-q_{0,5})\times .10.
+\]
+The within-window calibration for forward high inflation requires
+\[
+ \sum_{h,i,k}k\,x_{hik}=\tilde p_{\mathrm{HRR}}\sum_{h,i,k}x_{hik}.
+\]
+On HH, at most one block has a loss.\footnote{Historical ten-year high-inflation windows rarely overlap two distinct output-disaster episodes. An episode can nevertheless span both blocks, so allowing a loss in only one block is a stronger restriction. See \ref{app:iid_diagnostic} for the counts.} Hence $x_{111}=0$. The unweighted sum of the HH masses is $\mathbb{P}(H_{0,10})$. The same masses receive weight $1/\mu^2$ with no loss and $m/\mu^2$ with one loss, giving
+\[
+ \mu^2 \mathbb{Q}(H_{0,10})
+ = \mathbb{P}(H_{0,10})\bigl[1+(m-1)\tilde p(H_{0,10},10)\bigr].
+\]
+The ten-year loss frequency can vary with the allocation at fixed $\mathbb{Q}(H_{0,10})$.
+
+\begin{table}[htbp]
+\centering
+\caption{Joint physical probability masses defining the two economies}
+\label{tab:allocation}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccrrr@{}}
+\toprule
+First-period & $D_{0,5}$ & $D_{5,10}$ & & Total mass & Assigned to $H_{5,10}$ & Assigned to $H_{5,10}$\\
+inflation & & & & $u$ & $x$, economy A & $x$, economy B\\
+\midrule
+Low & 0 & 0 &  & 81.70\% & 0.00\% & 3.64\%\\
+Low & 0 & 1 &  & 5.52\% & 1.95\% & 2.72\%\\
+Low & 1 & 0 &  & 2.60\% & 1.84\% & 0.00\%\\
+Low & 1 & 1 &  & 0.18\% & 0.18\% & 0.00\%\\
+High & 0 & 0 &  & 6.03\% & 1.10\% & 1.82\%\\
+High & 0 & 1 &  & 0.41\% & 0.00\% & 0.41\%\\
+High & 1 & 0 &  & 3.33\% & 0.90\% & 0.20\%\\
+High & 1 & 1 &  & 0.23\% & 0.00\% & 0.00\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+The entries are joint probability masses. Each allocation places mass $x_{hik}$ on second-block high inflation and the remainder $u_{hik}-x_{hik}$ on second-block low inflation. Calculations use unrounded masses.
+
+For the illustration, we choose a feasible ten-year loss frequency of 45\% in A and 25\% in B. At those frequencies we select allocations that minimize the forward physical probability in A and maximize it in B. The first-block loss frequency conditional on forward high inflation is 48.9\% in A and 2.3\% in B. Convex combinations of the two displayed allocations preserve the common constraints and trace out intermediate pairs of physical probabilities. As an additional check, imposing 35.6\% on HH would fix the 10y spot ratio at $\mu^2/w$. The forward physical probability could still range from 6.1\% to 8.6\% at the same option prices and the same ratios at both spot horizons.
+
+\paragraph{Fixing the lagged association}\label{app:zero_lag}
+The contrast between the lagged associations in A and B is not required for non-identification. Retain the common pricing law, i.i.d.\ losses and within-window calibration, with at most one block loss on HH. Fix $\tilde p(H_{0,10},10)=\tilde p_{\mathrm{HRR}}$ and impose independence of the earlier loss from forward high inflation. This adds the linear allocation constraint
+\[
+ \sum_{h,i,k}(i-d)x_{hik}=0.
+\]
+The forward physical probability can still range from 8.265\% to 8.463\%, with the same 10.0\% and 2.181\% physical probabilities at 5y and 10y spot. At both endpoints the earlier loss is independent of $H_{5,10}$. The allocations differ in how losses in the two blocks coincide conditional on this event: the probability of losses in both blocks is 1.873\% at the lower endpoint and zero at the upper endpoint. This changes $\mathbb{E}[V_{0,5}V_{5,10}\mid H_{5,10}]$ despite fixing the marginal loss frequencies. The range is smaller than in Table~\ref{tab:probabilities}, but remains nondegenerate.
+
+\input{HRR_comment/Technical_sections/MonthlyBounds.tex}
+
+\subsection{Linear programs and additional loss restrictions}\label{app:monthly_bounds}
+Let $h_{0,5}$, $h_{5,10}$ and $h_{0,10}$ indicate average inflation strictly above 4\% over years 0--5, 5--10 and 0--10, respectively. Admissible states satisfy $h_{0,5}h_{5,10}\le h_{0,10}\le\max(h_{0,5},h_{5,10})$. There are 24 possible combinations of these indicators with the two loss indicators $(D_{0,5},D_{5,10})$. In the main calculation we assign zero mass to states with $h_{0,10}=D_{0,5}=D_{5,10}=1$ and solve for the masses of the remaining states. The marginal masses of $(D_{0,5},D_{5,10})$ are the products of two Bernoulli probabilities with the common parameter $d$ defined in \ref{app:pricing}.
+
+Integrating out severity makes the real pricing densities $m^{D_{0,5}}/\mu$ for the 5y claim and $m^{D_{0,5}+D_{5,10}}/\mu^2$ for the 10y and 5y5y claims. We match the three observed real pricing probabilities by weighting $h_{0,5}$, $h_{0,10}$ and $h_{5,10}$ by these densities. The five-year frequency constraints are the zero expectations of $h_{0,5}(D_{0,5}-\tilde p_{\mathrm{HRR}})$ and $h_{5,10}(D_{5,10}-\tilde p_{\mathrm{HRR}})$. The objectives are the expectations of $h_{0,5}$, $h_{0,10}$ and $h_{5,10}$. All constraints and objectives are linear in the state masses.
+
+\paragraph{Allowing losses in both blocks}
+A historical episode can span both five-year blocks (\ref{app:iid_diagnostic}). We therefore repeat the calculation allowing positive mass on states with $h_{0,10}=D_{0,5}=D_{5,10}=1$. The conditional loss frequency at ten years is free and the two block severities are drawn independently, as above. The same 331 months are feasible. At 10y spot and 5y5y, the months in which 0.663 lies outside the bounds are the same as in the main calculation.
+
+\begin{table}[htbp]
+\centering
+\caption{Median monthly endpoints by restriction on block losses on $H_{0,10}$}
+\label{tab:one_loss_monthly}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{10y spot} & \multicolumn{2}{c}{5y5y}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & At most one & Two losses allowed & At most one & Two losses allowed\\
+\midrule
+United States & $[0.49,0.95]$ & $[0.40,0.95]$ & $[0.38,0.79]$ & $[0.38,0.79]$\\
+Euro area & $[0.49,1.17]$ & $[0.23,1.17]$ & $[0.38,0.79]$ & $[0.38,0.79]$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{HRR_comment/Figures/monthly_risk_adjustment_bounds_free_ten_year.pdf}
+\caption{Monthly bounds allowing losses in both blocks on $H_{0,10}$, with the ten-year conditional loss frequency free. The dashed line is HRR's adjustment of 0.663. Gray shading marks the month with an empty feasible set.}
+\label{fig:monthly_free_ten_year}
+\end{figure}
+
+\paragraph{Fixed ten-year loss frequency}
+We keep two losses possible on $H_{0,10}$ and add the following restriction.
+
+\begin{enumerate}
+\renewcommand{\theenumi}{B\arabic{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\setcounter{enumi}{1}
+\item\label{ass:ten_year_overlap} \textit{Conditional loss frequency at 10y spot.} At each quote date in this sensitivity exercise, the probability of at least one loss over the next ten years conditional on $H_{0,10}$ is $\tilde p(H_{0,10},10)=\tilde p_{\mathrm{HRR}}=0.356$.
+\end{enumerate}
+
+This adds the zero-expectation restriction for $h_{0,10}(\ind_{\{D_{0,5}+D_{5,10}>0\}}-\tilde p_{\mathrm{HRR}})$. The mean SDF on $H_{0,10}$ divided by the no-loss SDF is then
+\[
+ \mathbb{E}[V_{0,10}\mid H_{0,10}]
+ = w+(m^2-m)\mathbb{P}(D_{0,5}=D_{5,10}=1\mid H_{0,10}).
+\]
+The remaining variation in this mean comes from how often both blocks have losses. The constraints are feasible in 153 U.S.\ months and all 166 euro-area months. HRR's ratio lies outside the 10y spot bounds in 67 feasible U.S.\ months and 52 euro-area months. At 5y5y it lies below the lower bound in 10 feasible U.S.\ months and within the bounds in all euro-area months.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{HRR_comment/Figures/monthly_risk_adjustment_bounds.pdf}
+\caption{Sensitivity of the monthly bounds to fixing the conditional loss frequency at 10y spot to 35.6\%. Two losses are allowed on $H_{0,10}$. The dashed line is HRR's adjustment of 0.663. Gray shading marks months with an empty feasible set. The sample runs from January 2011 to October 2024.}
+\label{fig:monthly_fixed_ten_year}
+\end{figure}

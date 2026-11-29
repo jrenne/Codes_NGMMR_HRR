@@ -12,7 +12,7 @@ Checks completed:
 - Consumption moments reconstructed from 148 US levels, 1870-2017.
 - Scores, White/NW6/NW12/NW18 matrices and parameter-plus-filtering intervals
   recomputed for nominal and real spot targets.
-- All 23 referenced figures regenerated with identical text and rendered pixels.
+- All 23 figure assets are unchanged; their document mapping includes the technical note.
 - Four generated table fragments reproduce the reference rows exactly.
 - Published-label versus aligned-threshold counts: US 61/16; euro area 2/0.
 - Historical scalar inference, monthly simplex bounds and the supplementary
@@ -26,3 +26,7 @@ archived survey/CPI panel are supplied inputs, not re-collected by this package.
 Model intervals condition on the historical moment targets; they do not include
 sampling uncertainty in those targets. Independent survey ratios use option
 probabilities, not the fitted model's pricing probabilities.
+
+The comment has been condensed from 84 to 65 pages. Complete removed calculations
+and implementation details are preserved in the public supplementary technical note.
+Model estimates, data, intervals and plotting outputs are unchanged.

@@ -1,0 +1,24 @@
+\section{Nominal versus real spot estimation targets}\label{app:pg_target_comparison}
+The retained estimate uses nominal payment-forward spot distributions. The earlier reference uses the corresponding supplied real spot distributions. Both use 14 parameters, the same independent-high-mark specification, exact JST moments, physical surveys, CPI information, dates and source precisions. Only the two market targets and their pricing observation operators change. The reference-covariance rule is the same; its full-sample market probabilities are recomputed for the chosen measure. Neither nominal nor adjusted annual forwards enters either criterion.
+
+\input{HRR_comment/Technical_sections/TargetComparisonTable.tex}
+The common-data comparison in Table~\ref{tab:pg_target_comparison} avoids comparing likelihoods across different observations. Risk aversion changes from 7.821 to 7.783. Nominal 10y fit improves moderately, nominal 5y fit is almost unchanged, and both excluded annual RMSEs rise slightly. Survey fit also deteriorates modestly. Real 10y diagnostics improve while real 5y diagnostics change little. Real and nominal spot observations are derived from the same option data, so these are alternative weighting and measurement comparisons, not independent validation samples.
+
+At October 2024, the real-denominator ratios above 3.5\% change from .334 to .314 at five years and from .152 to .151 at 5y5y. Above 5\%, they change from .139 to .132 and from .0382 to .0383. The corresponding nominal-denominator ratios change from .369 to .348 and .177 to .175 at 3.5\%, and from .165 to .156 and .0482 to .0483 at 5\%. Estimation directly on nominal spots therefore leaves the low real 5y5y ratios largely intact within this joint model. It does not validate HRR's annual real adjustment.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\textwidth]{HRR_comment/Figures/PG_monthly_targets_comparison_high.pdf}
+\caption{Real-denominator high-inflation ratios under nominal and real spot estimation targets. Black is the retained nominal-target estimate; dashed grey is the earlier real-target estimate. Both use the same joint mark law, JST targets and survey information, and both denominators are $Q^{(r)}$ for the stated payment date. Bands combine the 12-lag sandwich and first-order filtering uncertainty. The dotted line is HRR's real high-tail scalar.}\label{fig:pg_target_comparison_high}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\textwidth]{HRR_comment/Figures/PG_monthly_targets_comparison_low.pdf}
+\caption{Real-denominator low-inflation ratios under the same two estimation-target choices as Figure~\ref{fig:pg_target_comparison_high}.}\label{fig:pg_target_comparison_low}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\textwidth]{HRR_comment/Figures/PG_monthly_nominal_ratios.pdf}
+\caption{Nominal-denominator high-inflation ratios $P/Q^{(n)}$ under the same two estimates. Each nominal denominator uses its own payment-date normalization; 5y5y pays at year 10 while inflation is averaged over years 6--10. These are distinct from the real-denominator ratios and from the annual forward marginals used for excluded fit checks. No HRR real scalar is shown as a nominal benchmark.}\label{fig:pg_nominal_ratios}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\textwidth]{HRR_comment/Figures/PG_monthly_nominal_spot_comparison.pdf}
+\caption{Nominal spot distributions under the two estimates. Circles are the supplied nominal bin masses, black is the retained nominal-target estimate and dashed grey is the real-target estimate evaluated under nominal payment measures. Vertical bars are the retained estimate's pointwise 95\% parameter-plus-filtering intervals. Both models are evaluated on the same dates and nominal data. Lines join bin masses for readability and are not densities.}\label{fig:pg_nominal_spot_comparison}
+\end{figure}

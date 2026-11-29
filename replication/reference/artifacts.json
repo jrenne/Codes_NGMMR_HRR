@@ -1,94 +1,163 @@
 [
   {
     "file": "HRR_comment/Figures/PG_external_risk_gap.pdf",
-    "sha256": "9e38cd2fc3094122925a2ebf74082bb40e847c574e0a1a067ad6762f373c9173"
+    "sha256": "9e38cd2fc3094122925a2ebf74082bb40e847c574e0a1a067ad6762f373c9173",
+    "documents": [
+      "comment"
+    ]
   },
   {
     "file": "HRR_comment/Figures/PG_monthly_annual_distributions.pdf",
-    "sha256": "3d24b24a609ffda46179c0264956dd69a0dce4119d86662c8974000329004b04"
+    "sha256": "3d24b24a609ffda46179c0264956dd69a0dce4119d86662c8974000329004b04",
+    "documents": [
+      "comment"
+    ]
   },
   {
     "file": "HRR_comment/Figures/PG_monthly_consumption.pdf",
-    "sha256": "3fe3cf15730d3dc47e16e3a3a00b9509d9afbf1883e522970b1ef504687c55a4"
+    "sha256": "3fe3cf15730d3dc47e16e3a3a00b9509d9afbf1883e522970b1ef504687c55a4",
+    "documents": [
+      "comment"
+    ]
   },
   {
     "file": "HRR_comment/Figures/PG_monthly_empirical_spot.pdf",
-    "sha256": "575a713e37ffac68384faab275e26aa256db3596ac3819b0f9de77257d554625"
+    "sha256": "575a713e37ffac68384faab275e26aa256db3596ac3819b0f9de77257d554625",
+    "documents": [
+      "comment"
+    ]
   },
   {
     "file": "HRR_comment/Figures/PG_monthly_fit_RMSE.pdf",
-    "sha256": "b80a3dbcabfbffde745c8b6ebda5825307edad600877053f1dc7812aaefd54d7"
+    "sha256": "b80a3dbcabfbffde745c8b6ebda5825307edad600877053f1dc7812aaefd54d7",
+    "documents": [
+      "comment"
+    ]
   },
   {
     "file": "HRR_comment/Figures/PG_monthly_forward_P.pdf",
-    "sha256": "5abed040978123894f4b05fca523b3716752e1ef44af7bd27bda8f25c1d8d38d"
+    "sha256": "5abed040978123894f4b05fca523b3716752e1ef44af7bd27bda8f25c1d8d38d",
+    "documents": [
+      "comment"
+    ]
   },
   {
     "file": "HRR_comment/Figures/PG_monthly_low_ratios.pdf",
-    "sha256": "5a2e4b43c1ede7e350d96aa99ad0b339a8aaf5eee609aa184e2ff90434aaaa25"
+    "sha256": "5a2e4b43c1ede7e350d96aa99ad0b339a8aaf5eee609aa184e2ff90434aaaa25",
+    "documents": [
+      "comment"
+    ]
   },
   {
     "file": "HRR_comment/Figures/PG_monthly_model_ratios.pdf",
-    "sha256": "7979e554b39f75c8de5cb12fe00ecf8f39ac44cf9f6970b5348a72fe7977239e"
+    "sha256": "7979e554b39f75c8de5cb12fe00ecf8f39ac44cf9f6970b5348a72fe7977239e",
+    "documents": [
+      "comment"
+    ]
   },
   {
     "file": "HRR_comment/Figures/PG_monthly_nominal_ratios.pdf",
-    "sha256": "d2411ae99234f40707fa6a276500cc2208bc07a94530911aff3e161ede5564bb"
+    "sha256": "d2411ae99234f40707fa6a276500cc2208bc07a94530911aff3e161ede5564bb",
+    "documents": [
+      "technical_note"
+    ]
   },
   {
     "file": "HRR_comment/Figures/PG_monthly_nominal_spot_comparison.pdf",
-    "sha256": "371adc76efe306b9dd1135111f0ce659a56cd65f4969b912d827d218f6d063e8"
+    "sha256": "371adc76efe306b9dd1135111f0ce659a56cd65f4969b912d827d218f6d063e8",
+    "documents": [
+      "technical_note"
+    ]
   },
   {
     "file": "HRR_comment/Figures/PG_monthly_physical_HRR.pdf",
-    "sha256": "84a09bc15604bbe3981ce26a6ef23f328f5c80843f07c2f4852b5a09dc06cca4"
+    "sha256": "84a09bc15604bbe3981ce26a6ef23f328f5c80843f07c2f4852b5a09dc06cca4",
+    "documents": [
+      "comment"
+    ]
   },
   {
     "file": "HRR_comment/Figures/PG_monthly_severe_high.pdf",
-    "sha256": "933d7ba953d8d98395ac5d8d0bef98cca26b32efe51c6dcc85358b268e820951"
+    "sha256": "933d7ba953d8d98395ac5d8d0bef98cca26b32efe51c6dcc85358b268e820951",
+    "documents": [
+      "comment"
+    ]
   },
   {
     "file": "HRR_comment/Figures/PG_monthly_severe_low.pdf",
-    "sha256": "69dc426b0e15c2a05781c2a3ae7fe8c3a084ec183d6e331ced5b06dd79ee6b18"
+    "sha256": "69dc426b0e15c2a05781c2a3ae7fe8c3a084ec183d6e331ced5b06dd79ee6b18",
+    "documents": [
+      "comment"
+    ]
   },
   {
     "file": "HRR_comment/Figures/PG_monthly_spot_distributions.pdf",
-    "sha256": "517017c8f41d33e44f02f68100bde30e02607b695741d97f0f4d99854e3a867a"
+    "sha256": "517017c8f41d33e44f02f68100bde30e02607b695741d97f0f4d99854e3a867a",
+    "documents": [
+      "comment"
+    ]
   },
   {
     "file": "HRR_comment/Figures/PG_monthly_states.pdf",
-    "sha256": "6fe29748c074cbc99f3686141cbbcd2608bcd3e164c50afc19163a6a0dfe0abb"
+    "sha256": "6fe29748c074cbc99f3686141cbbcd2608bcd3e164c50afc19163a6a0dfe0abb",
+    "documents": [
+      "technical_note"
+    ]
   },
   {
     "file": "HRR_comment/Figures/PG_monthly_targets_comparison_high.pdf",
-    "sha256": "e91c04917e18d383de7066d69f70d00fd74aa30d9ea9fb76fa5664531952093f"
+    "sha256": "e91c04917e18d383de7066d69f70d00fd74aa30d9ea9fb76fa5664531952093f",
+    "documents": [
+      "technical_note"
+    ]
   },
   {
     "file": "HRR_comment/Figures/PG_monthly_targets_comparison_low.pdf",
-    "sha256": "1cc500958762e9c332e7efab9ba93de5abf69c43b8179d187949ed0ef225789b"
+    "sha256": "1cc500958762e9c332e7efab9ba93de5abf69c43b8179d187949ed0ef225789b",
+    "documents": [
+      "technical_note"
+    ]
   },
   {
     "file": "HRR_comment/Figures/R2_HRR_threshold_grid.pdf",
-    "sha256": "94e5ee5f6716d6b13af8f4bf9e2dd8fce24d963e463ac37030ce3718ed4a52cc"
+    "sha256": "94e5ee5f6716d6b13af8f4bf9e2dd8fce24d963e463ac37030ce3718ed4a52cc",
+    "documents": [
+      "comment"
+    ]
   },
   {
     "file": "HRR_comment/Figures/R2_hrr_survey_bounds.pdf",
-    "sha256": "ba484a72e1cb83381a5a0ee5effaffa426680c85a89676398f00b4267cdca10f"
+    "sha256": "ba484a72e1cb83381a5a0ee5effaffa426680c85a89676398f00b4267cdca10f",
+    "documents": [
+      "comment"
+    ]
   },
   {
     "file": "HRR_comment/Figures/Replies_R2_HRR_bootstrap_ratio.pdf",
-    "sha256": "db594c9c8a11862e476c642381d67fc652f3ca5178c59e72e6c19be608e8748f"
+    "sha256": "db594c9c8a11862e476c642381d67fc652f3ca5178c59e72e6c19be608e8748f",
+    "documents": [
+      "replies"
+    ]
   },
   {
     "file": "HRR_comment/Figures/monthly_risk_adjustment_bounds.pdf",
-    "sha256": "0b53dfcd40425b784b182ce202db04e4f1cb6cceb75451886eba7bfb94b23ace"
+    "sha256": "0b53dfcd40425b784b182ce202db04e4f1cb6cceb75451886eba7bfb94b23ace",
+    "documents": [
+      "technical_note"
+    ]
   },
   {
     "file": "HRR_comment/Figures/monthly_risk_adjustment_bounds_free_ten_year.pdf",
-    "sha256": "764482407393d9c664cd9319eae17b3f7ec2949f6ad11b2d78e5659e3806c07a"
+    "sha256": "764482407393d9c664cd9319eae17b3f7ec2949f6ad11b2d78e5659e3806c07a",
+    "documents": [
+      "technical_note"
+    ]
   },
   {
     "file": "HRR_comment/Figures/monthly_risk_adjustment_bounds_one_loss.pdf",
-    "sha256": "f5372d0b287a4c18760616def090e66330370777df21f50029b3a8e3569be5c5"
+    "sha256": "f5372d0b287a4c18760616def090e66330370777df21f50029b3a8e3569be5c5",
+    "documents": [
+      "technical_note"
+    ]
   }
 ]

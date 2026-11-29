@@ -1,0 +1,162 @@
+%%
+%% Copyright 2007-2020 Elsevier Ltd
+%%
+%% 'Elsarticle Bundle'.
+
+
+
+\documentclass[final,12pt,authoryear]{elsarticle}
+
+\usepackage[latin1]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{natbib}
+\usepackage[nodisplayskipstretch]{setspace}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{threeparttable}
+\usepackage{multirow}
+		\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{comment}
+\usepackage{eurosym}
+\usepackage{mathtools}
+\usepackage{rotating}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,amsfonts,dsfont}
+\usepackage[tight]{subfigure}
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{soul}
+\newcommand{\mathcolorbox}[2]{\colorbox{#1}{$\displaystyle #2$}}
+\usepackage{geometry}
+\usepackage{times,mathpazo}
+\usepackage[colorlinks,pdfborder={0 0 0}]{hyperref}
+\usepackage{pict2e}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{lscape}
+\usepackage{longtable}
+\usepackage{subfigure}
+\usepackage{tabu}
+\usepackage{setspace}
+\usepackage{threeparttable}
+\usepackage{multirow}
+\usepackage[capposition=top]{floatrow}
+\usepackage{ragged2e}
+\usepackage{pdfpages}
+\usepackage{chngcntr}
+\usepackage{float}
+\usepackage{footmisc}
+\usepackage{array}
+\usepackage{booktabs}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.7}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+
+\usepackage[pagewise]{lineno}
+
+
+
+\definecolor{citecol}{rgb}{0,0,1}
+\definecolor{anchor}{rgb}{1,0,0}
+\hypersetup{citecolor=citecol}
+\hypersetup{anchorcolor=anchor}
+\hypersetup{linkcolor=anchor}
+\geometry{hmargin=2.2cm,vmargin=2.2cm}
+\renewcommand{\baselinestretch}{1.1}
+\renewcommand{\thesubfigure}{(\Alph{subfigure})}
+\setlength{\subfigcapskip}{-2em}
+\widowpenalty = 10000
+\clubpenalty = 10000
+\interfootnotelinepenalty=10000
+
+\renewcommand\thefootnote{\textcolor{red}{\arabic{footnote}}}
+
+\newcommand{\rlo}{\rule[-0.20in]{0.0in}{0.1in}}
+\newcommand{\rlobis}{\rule[-0.10in]{0.0in}{0.1in}}
+\newcommand{\rhi}{\rule{0.0in}{0.30in}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{assumption}{Assumption}
+\newenvironment{proofcms}[1][Proof]{\noindent\emph{#1.} }{\ \rule{0.5em}{0.5em}}
+
+\newcommand*{\footnotemarkcolor}{black}
+\makeatletter
+\renewcommand*{\@makefnmark}{\hbox{\@textsuperscript{%
+  \color{\footnotemarkcolor}\normalfont\@thefnmark}}}
+\makeatother
+\newcommand{\bv}[1]{\mathbf{#1}}
+
+
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\newtheorem{assum}{Assumption}
+\newtheorem{defin}{Definition}
+
+
+
+\newcommand{\hlcyan}[1]{{\sethlcolor{cyan}\hl{#1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{multirow} % Required for multirows
+\usepackage{lscape}
+\usepackage{pdflscape}
+%\usepackage{gensymb}
+\usepackage{adjustbox}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+%====================================
+%====================================
+%=== Type of Appendix ===============
+\def\isSupplementary{0}
+%====================================
+%====================================
+%====================================
+
+
+%====================================
+%====================================
+%=== Type of Appendix ===============
+\def\isAnonymous{0}
+%====================================
+%====================================
+%====================================
+
+
+
+
+\usepackage{mdframed}
+
+
+%\journal{XX}
+
+\graphicspath{{../manuscript/}}
+\begin{document}
+\begin{frontmatter}
+\title{How Likely Is an Inflation Disaster? A Comment\\Supplementary Technical Note}
+\author{Jean-Paul Renne, Sophie Guilloux-Nefussi, Magali Marx and Sarah Mouabbi}
+\begin{abstract}
+This note supplies complete probability allocations and monthly bounds under supplementary consumption-loss restrictions, numerical implementation details, alternative estimation targets and consumption calibrations, and a replication check of HRR's published fit illustration. These calculations accompany the comment; they do not add targets to its retained monthly estimation.
+\end{abstract}
+\end{frontmatter}
+\newcommand{\ind}{\mathds{1}}
+\setstretch{1.35}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\thesection}{S\arabic{section}}
+\numberwithin{equation}{section}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\noindent Section, equation, figure and table numbers prefixed by S refer to this note. Other numbered references refer to the accompanying comment. The complete source and numerical calculations are supplied in the replication package.
+\input{HRR_comment/Technical_sections/RiskAdjustmentDetails.tex}
+\input{HRR_comment/Technical_sections/NumericalImplementation.tex}
+\input{HRR_comment/Technical_sections/AlternativeTargets.tex}
+\input{HRR_comment/Technical_sections/ConsumptionCalibrations.tex}
+\input{HRR_comment/Technical_sections/FitIllustration.tex}
+\input{References.tex}
+\end{document}

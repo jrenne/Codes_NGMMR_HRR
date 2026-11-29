@@ -1,12 +1,16 @@
 {
   "documents": {
     "HRR_comment_R2": {
-      "pages": 84,
-      "sha256": "dc57270faa7f829c2b562bfd28f020c7c2d96a97486904f9c4ae6a88ad6d79e5"
+      "pages": 65,
+      "sha256": "36457664fc7d061c368b3757ef878ce385797a2dead7e8db711b2ed2261ccb83"
     },
     "Replies_R2": {
       "pages": 23,
-      "sha256": "c0f40ca5bde103aa705c5b8c30cd7b4d35ae035ab1b065e6ed1240e1d7360e95"
+      "sha256": "1ffde2f2177fea3197455a09e7423e3c948ee73a03fa3b02b78c01b9e5c37d00"
+    },
+    "Technical_note": {
+      "pages": 26,
+      "sha256": "823cd9ba67be1cadb29fa8b86166f016a65dee53ce89f7663ed352e05583088d"
     }
   },
   "reply_page_references_checked": 17,
@@ -152,5 +156,12 @@
   "supplementary_illustration_check_recomputed": true,
   "estimation_rerun": false,
   "layout": "Automatic float placement; no internal manual space reservations; each referee response starts on its own page.",
-  "inflation_notation": "pi_t for monthly annualized log inflation, bar-pi for its window average; i_{t,T} reserved for the nominal interest rate."
+  "inflation_notation": "pi_t for monthly annualized log inflation, bar-pi for its window average; i_{t,T} reserved for the nominal interest rate.",
+  "appendix_condensation": {
+    "paper_pages_before": 84,
+    "paper_pages_after": 65,
+    "model_estimates_and_figures_unchanged": true,
+    "monthly_model_proofs_retained": true,
+    "full_supplementary_calculations": "reference/technical_note/Technical_note.pdf"
+  }
 }

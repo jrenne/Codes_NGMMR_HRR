@@ -1,0 +1,22 @@
+\subsection{Monthly bounds at fixed risk-neutral tail probabilities}\label{sec:monthly_bounds}
+
+We now replace the example's illustrative pricing inputs with HRR's monthly data and compute the admissible interval of physical-to-risk-neutral ratios at each horizon. The inputs are their three real risk-neutral probabilities of average inflation strictly above 4\%. We use the option-implied tails at 5y and 10y spot and the fitted tail at 5y5y, interpreted as probabilities normalized by the real bond price at each claim's payment date. This exercise takes HRR's nominal-to-real and horizon adjustments as given.
+
+We retain the CRRA preferences (\ref{ass:crra_preferences}), the i.i.d.\ block loss law (\ref{ass:iid_losses}), the example's independent Pareto draws based on (\ref{ass:pareto_loss}), the within-window calibration (\ref{ass:historical_5y}), and the unconditional frequency (\ref{ass:block_disaster_rate}). We set ordinary consumption shocks to zero, satisfying (\ref{ass:ordinary_risk}), and keep the unconditional SDF means exact. The approximation in (\ref{ass:mean_loss}) enters only HRR's reference multiplier.
+
+As in the example, at most one block has a loss on $H_{0,10}$, and the conditional loss frequency on that event remains free. Mixed inflation paths can fall on either side of the ten-year threshold, so $H_{0,10}$ is no longer restricted to HH. We also relax the example's independence of the second-block loss from all year-5 information: this loss can depend on first-block inflation while remaining independent of the first-block loss. The real bond price at year 5 can therefore vary across states; we continue to normalize each claim's price by the real bond price for its payment date.
+
+At each date, we minimize and maximize each physical tail probability over joint laws that satisfy the loss restrictions and simultaneously match the three pricing probabilities. Dividing the endpoints by the corresponding pricing probability bounds the ratio $\mathbb{P}(A)/\mathbb{Q}_T(A)$. The three pricing inputs vary from month to month, changing which combinations of inflation and losses are feasible. \ref{app:monthly_bounds} describes the linear programs.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{HRR_comment/Figures/monthly_risk_adjustment_bounds_one_loss.pdf}
+\caption{Monthly bounds on the physical-to-risk-neutral probability ratio for average inflation strictly above 4\%, with at most one loss on $H_{0,10}$ and the ten-year conditional loss frequency free. The dashed line is HRR's adjustment of 0.663. Gray shading marks the month with an empty feasible set. The sample runs from January 2011 to October 2024.}
+\label{fig:monthly_risk_adjustment}
+\end{figure}
+
+Figure~\ref{fig:monthly_risk_adjustment} shows a unique 5y spot ratio of 0.723 in every feasible month. This is $\mu/w$ given (\ref{ass:block_disaster_rate}). The dashed line is HRR's multiplier of 0.663, which uses the approximation in (\ref{ass:mean_loss}). At 10y spot, the median lower bound is 0.49 in both regions. The median upper bound is 0.95 in the United States and 1.17 in the euro area. HRR's ratio exceeds the upper bound in four of the 165 feasible U.S.\ months and lies inside the bounds in all 166 euro-area months.
+
+For 5y5y, the corresponding medians are 0.38 and 0.79 in both regions. HRR's ratio lies inside the bounds in every feasible month: the inputs and restrictions admit this forward adjustment, but do not select it. The constraints and pricing inputs are jointly infeasible in one U.S.\ month, March 2022.
+
+Allowing losses in both blocks on $H_{0,10}$ lowers the median lower bound at 10y spot. It yields the same feasible months and the same months in which 0.663 falls outside the bounds at 10y spot or 5y5y (Table~\ref{tab:one_loss_monthly} and Figure~\ref{fig:monthly_free_ten_year}). Figure~\ref{fig:monthly_fixed_ten_year} shows the effect of fixing the ten-year frequency to 35.6\% with two losses allowed.

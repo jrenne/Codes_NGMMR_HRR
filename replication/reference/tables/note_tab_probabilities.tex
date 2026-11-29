@@ -1,0 +1,37 @@
+\begin{table}[htbp]
+\centering
+\caption{Common calibration and different physical probabilities at identical option prices}
+\label{tab:probabilities}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Quantity & Economy A & Economy B\\
+\midrule
+\multicolumn{3}{l}{\textit{Shared loss law and calibration}}\\
+$\mathbb{P}(\ell_{0,5}>0)=\mathbb{P}(\ell_{5,10}>0)$ & 6.33\% & 6.33\%\\
+$\mathbb{P}(\ell_{0,5}>0,\ell_{5,10}>0)$ & 0.401\% & 0.401\%\\
+$\mathbb{P}(\ell_{0,5}>0,\ell_{5,10}>0\mid H_{0,10})$ & 0\% & 0\%\\
+$\mathbb{P}(\ell_{0,5}>0\mid H_{0,5})$ & 35.6\% & 35.6\%\\
+$\mathbb{P}(\ell_{5,10}>0\mid H_{5,10})$ & 35.6\% & 35.6\%\\
+Conditional loss multiple $m_{d,\mathrm{HRR}}$ & 2.431 & 2.431\\
+\addlinespace[.4em]
+\multicolumn{3}{l}{\textit{Conditional loss frequencies left open by the calibration}}\\
+$\mathbb{P}(\ell_{0,10}>0\mid H_{0,10})$ & 45.0\% & 25.0\%\\
+$\mathbb{P}(\ell_{0,5}>0\mid H_{5,10})$ & 48.9\% & 2.3\%\\
+\addlinespace[.4em]
+\multicolumn{3}{l}{\textit{Physical probabilities (common pricing probability in parentheses)}}\\
+5y spot (13.8\%) & 10.0\% & 10.0\%\\
+10y spot (2.8\%) & 2.0\% & 2.4\%\\
+5y5y (11.4\%) & 6.0\% & 8.8\%\\
+\addlinespace[.4em]
+\multicolumn{3}{l}{\textit{Physical-to-risk-neutral ratios}}\\
+5y spot & 72.3\% & 72.3\%\\
+10y spot & 72.4\% & 87.6\%\\
+5y5y & 52.4\% & 77.2\%\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\textwidth}
+\footnotesize
+Both economies use CRRA preferences with $\gamma=3$ and $\beta=.95$ (\ref{ass:crra_preferences}), zero ordinary consumption shocks (\ref{ass:ordinary_risk}), and i.i.d.\ losses (\ref{ass:iid_losses}) with HRR's Pareto severity law (\ref{ass:pareto_loss}). The common five-year conditional moments satisfy (\ref{ass:historical_5y}). Numerical ratios depend on the additional unconditional frequency (\ref{ass:block_disaster_rate}). Mean SDF multiples are retained exactly: $\mu\simeq1.091$ and $\mu^2\simeq1.189$; (\ref{ass:mean_loss}) is used only for HRR's reference ratio of 0.663. Calculations use unrounded values.
+\end{minipage}
+\end{table}

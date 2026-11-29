@@ -1,0 +1,34 @@
+\section{Earlier consumption calibrations and event marks}\label{app:pg_gamma_sensitivity}
+The earlier fixed-$\gamma$ comparison illustrates the preference--severity tradeoff: estimates at three and ten had similar inflation ratios but different consumption losses. Those versions used a postwar growth anchor and fixed Gaussian consumption risk. Historical moments subsequently supplied additional information, and independent random high inflation amplitudes attenuated a severe conditional consumption implication. Table~\ref{tab:pg_gamma_sensitivity} records these earlier exercises alongside the retained nominal-target version. The comparison changes calibration, event marks and, in the last column, pricing targets; it is not a nested risk-aversion test.
+
+\begin{table}[htbp]\centering\small
+\caption{Earlier consumption calibrations and the retained estimate}\label{tab:pg_gamma_sensitivity}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+ & Earlier ten & Earlier three & Fixed-mark JST & Nominal JST\\\midrule
+Risk aversion $\gamma$ & 10 & 3 & 6.182 & 7.783\\
+Real spot 5y RMSE (pp) & 3.915 & 3.931 & 3.919 & 4.063\\
+Real spot 10y RMSE (pp) & 2.771 & 2.768 & 2.771 & 2.912\\
+Adjusted annual RMSE (pp) & 9.392 & 9.717 & 9.466 & 7.865\\\addlinespace
+Mean high-event consumption drop & 7.00\% & 24.61\% & 11.73\% & 4.32\%\\
+High-event drop: 95th percentile & 11.51\% & 31.40\% & 17.20\% & 8.03\%\\
+Stationary five-year log-growth SD & 6.04\% & 14.17\% & 8.20\% & 8.20\%\\
+Largest conditional five-year SD & 8.08\% & 23.88\% & 12.03\% & 11.85\%\\\addlinespace
+October 2024: 5y $P/Q^{(r)}$, $>3.5\%$ & .203 & .200 & .202 & .314\\
+October 2024: 10y $P/Q^{(r)}$, $>3.5\%$ & .073 & .074 & .073 & .094\\
+October 2024: 5y5y $P/Q^{(r)}$, $>3.5\%$ & .145 & .153 & .148 & .151\\\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{.98\textwidth}\footnotesize All columns have 14 estimated coordinates and three filtered factors. The earlier columns have fixed high inflation marks and real spot targets. The first two use the former postwar consumption calibration; the third imposes the long-sample JST moments. The retained estimate keeps those JST targets, uses independent exponential inflation and gamma consumption marks for high events, and fits nominal spots. Real spot and adjusted annual RMSEs compare identical objects across columns. The earlier 19.07\% stationary-SD ceiling is replaced by exact moment matching in the JST versions. Event drops are $1-e^{-L^h}$.\end{minipage}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Consumption changes conditional on high inflation, October 2024}\label{tab:pg_conditional_losses}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+ & & Fixed marks & Independent marks & Independent marks\\
+Block & Threshold & Real targets & Real targets & Nominal targets\\\midrule
+0--5 years & Above 4\% & $-15.4\%$ & $-4.9\%$ & $-5.1\%$\\
+0--5 years & Above 5\% & $-25.2\%$ & $-8.4\%$ & $-8.7\%$\\
+5--10 years & Above 4\% & $-15.1\%$ & $-4.5\%$ & $-4.7\%$\\
+5--10 years & Above 5\% & $-24.5\%$ & $-9.0\%$ & $-9.3\%$\\\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{.98\textwidth}\footnotesize Entries are $100\mathbb E_t[C_T/C_S-1\mid\bar\pi_{S,T}>100\log(1+k/100)]$ under P. Inflation and consumption refer to the same five-year block. All three estimates impose identical unconditional JST targets. The joint affine transform includes Gaussian consumption risk. These are conditional mean changes, not losses relative to an unconditional forecast or confidence bounds.\end{minipage}
+\end{table}

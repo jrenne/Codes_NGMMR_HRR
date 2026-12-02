@@ -13,7 +13,6 @@ if(!is.finite(curv$diagnostic$newton_decrement)||curv$diagnostic$newton_decremen
 zc<-fitted$best$z;free<-seq_len(14)
 J<-diag(zc*(1-zc)/(fitted$anchor*(1-fitted$anchor)))%*%fitted$M%*%fitted$W
 Vz<-J%*%solve(curv$H)%*%t(J)
-Rcpp::sourceCpp(file.path(dest,'code/uncertainty.cpp'),cacheDir=file.path(dest,'rcpp_cache'))
 basis<-t(chol((Vz+t(Vz))/2));n<-ncol(basis);nt<-length(panel$months);nc<-length(panel$cuts)
 decode_local<-function(a){z<-zc;z[free]<-zc[free]+drop(basis%*%a);decode(z)}
 spec<-do.call(rbind,lapply(c('5y','10y','5y5y'),function(h)

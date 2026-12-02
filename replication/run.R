@@ -1,11 +1,14 @@
 local_file<-tryCatch(sys.frame(1)$ofile,error=function(e)NULL)
-if(is.null(local_file))local_file<-sub('^--file=','',grep('^--file=',commandArgs(),value=TRUE)[1])
-root<-normalizePath(dirname(local_file))
+if(is.null(local_file)) {
+    arg<-grep('^--file=',commandArgs(),value=TRUE)[1]
+    local_file<-gsub('~+~',' ',sub('^--file=','',arg),fixed=TRUE)
+}
+root<-normalizePath(dirname(local_file),mustWork=TRUE)
 args<-commandArgs(trailingOnly=TRUE)
 mode<-if(length(args))args[1]else'--all'
 stopifnot(mode%in%c('--all','--figures','--validate','--prepare','--inference','--estimate','--bounds','--historical','--supplementary'))
 for(d in c('validation','model/validation','model/results','model/rcpp_cache',
-           'paper/results/Figures','paper/validation','paper/previews','paper/rcpp_cache',
+           'paper/results/Figures','paper/validation','paper/previews',
            'diagnostics/results','diagnostics/validation','diagnostics/figures','diagnostics/output/figures'))
     dir.create(file.path(root,d),recursive=TRUE,showWarnings=FALSE)
 needed<-c('Rcpp','RcppEigen','haven','readxl','ragg')
@@ -13,7 +16,10 @@ missing<-needed[!vapply(needed,requireNamespace,logical(1),quietly=TRUE)]
 if(length(missing))stop('Install the documented dependencies first: ',paste(missing,collapse=', '))
 run<-function(path,arguments=character()) {
     message('Replication: ',path)
-    status<-system2(file.path(R.home('bin'),'Rscript'),c(shQuote(file.path(root,path)),shQuote(arguments)))
+    # Relative script paths avoid Rscript encoding spaces in --file.
+    previous<-setwd(root)
+    on.exit(setwd(previous))
+    status<-system2(file.path(R.home('bin'),'Rscript'),c(shQuote(path),shQuote(arguments)))
     if(status!=0)stop('Replication step failed: ',path)
 }
 if(mode=='--prepare')run('model/code/prepare.R')

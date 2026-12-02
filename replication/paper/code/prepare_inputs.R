@@ -18,9 +18,8 @@ write.csv(f,file.path(inp,'fit_nominal.csv'),row.names=FALSE)
 
 # Additional real-bin uncertainty, computed under the NEW nominal estimate.
 # Finite differences include refiltering under the nominal target likelihood.
-env<-new.env();env$source<-function(file,...)base::source(file,local=env,...)
+env<-new.env()
 source(file.path(newdir,'code/setup.R'),local=env)
-Rcpp::sourceCpp(file.path(newdir,'code/uncertainty.cpp'),cacheDir=file.path(out,'rcpp_cache'),env=env)
 bd<-do.call(rbind,lapply(seq_along(panel$months),function(t)do.call(rbind,lapply(1:2,function(h) {
  edges<-panel$groups[[t]][[h]]$edges+1L
  data.frame(month=panel$months[t],source=paste0('market_',c('5y','10y')[h]),bin=1:8,time=t,
@@ -82,13 +81,11 @@ widths<-do.call(rbind,lapply(c('5y','5y5y'),function(h)do.call(rbind,lapply(name
  data.frame(horizon=h,method=m,median_width=median(a$upper-a$lower))
 }))))
 write.csv(widths,file.path(inp,'band_widths.csv'),row.names=FALSE)
-file.copy(file.path(newdir,'code/monthly_arg_limit.cpp'),file.path(out,'code/model_snapshot.h'),overwrite=TRUE)
-Rcpp::sourceCpp(file.path(out,'code/conditional.cpp'),cacheDir=file.path(out,'rcpp_cache'))
 cs<-list();g<-env$grid_for(r$parameters)
 for(h in c('5y','5y5y')) {
  wi<-if(h=='5y')c(0,60)else c(60,120);cuts<-100*log1p(c(3,3.5,4,5)/100)
- m<-conditional_loss_moments(r$parameters,g$u,g$w,cuts,tail(r$filter$states,1),wi[1],wi[2],wi[1],wi[2])
- l<-conditional_loss_laplace(r$parameters,g$u,g$w,cuts,tail(r$filter$states,1),wi[1],wi[2],wi[1],wi[2],-1)
+ m<-env$conditional_loss_moments(r$parameters,g$u,g$w,cuts,tail(r$filter$states,1),wi[1],wi[2],wi[1],wi[2])
+ l<-env$conditional_loss_laplace(r$parameters,g$u,g$w,cuts,tail(r$filter$states,1),wi[1],wi[2],wi[1],wi[2],-1)
  cs[[h]]<-data.frame(model='nominal',horizon=h,threshold=c(3,3.5,4,5),mean_consumption_change=
   as.vector(exp(60*r$drift_month+30*r$gaussian_monthly_sd^2)*l$weighted_probability/m$probability)-1)
 }

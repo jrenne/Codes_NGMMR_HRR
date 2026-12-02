@@ -3,7 +3,7 @@
     "source": "Explorations/monthly_ARG_nominal_spot_JST_20261128/code/setup.R",
     "target": "replication/model/code/setup.R",
     "source_sha256": "164c1c526193d60e596e14d59a0f7e06886297c67ec5b10b79c80da722b1a0e3",
-    "release_sha256": "164c1c526193d60e596e14d59a0f7e06886297c67ec5b10b79c80da722b1a0e3"
+    "release_sha256": "5175ca16c9e79747cbe0ead1cbfec19a19161985f639b59c24283f0dba590218"
   },
   {
     "source": "Explorations/monthly_ARG_nominal_spot_JST_20261128/code/prepare.R",
@@ -21,31 +21,19 @@
     "source": "Explorations/monthly_ARG_nominal_spot_JST_20261128/code/intervals.R",
     "target": "replication/model/code/intervals.R",
     "source_sha256": "b133c3526b3f7fac0c4a8a37d52f98544d30e97d99c4efc97ee616150ae81905",
-    "release_sha256": "120ed33df11367c45ad559100dbb482e07a5fa13a60b53f559705ac4dc9199aa"
-  },
-  {
-    "source": "Explorations/monthly_ARG_nominal_spot_JST_20261128/code/monthly_arg_measures.cpp",
-    "target": "replication/model/code/monthly_arg_measures.cpp",
-    "source_sha256": "efcb5d0f1afe606ad279b1f0c4ed6e2248ee2718ae19812befd4c8ef5a405488",
-    "release_sha256": "efcb5d0f1afe606ad279b1f0c4ed6e2248ee2718ae19812befd4c8ef5a405488"
+    "release_sha256": "5ab9193bcedc4fcf91495fa35c3d1a3dca15ea5844de4379e45f1ccb4babf8c3"
   },
   {
     "source": "Explorations/monthly_ARG_nominal_spot_JST_20261128/code/common.R",
     "target": "replication/model/code/common.R",
     "source_sha256": "c29a2fb674eeeac302397ffc96969cebbc7a80818677f6d66865ab76c868693f",
-    "release_sha256": "c29a2fb674eeeac302397ffc96969cebbc7a80818677f6d66865ab76c868693f"
+    "release_sha256": "2a2be42a4fddacd07a744a74f23a85c68c36dd74bd7af7a945606b57660cef76"
   },
   {
     "source": "Explorations/monthly_ARG_nominal_spot_JST_20261128/code/compare.R",
     "target": "replication/model/code/compare.R",
     "source_sha256": "93c8db475d98077b71d2c4944806212ef1c09032af227a5e5c872825e03b9e46",
-    "release_sha256": "c1c17c0e21b5acaf0e5c587005aa5098dde562423cac9a3f4f970ff6645069a9"
-  },
-  {
-    "source": "Explorations/monthly_ARG_nominal_spot_JST_20261128/code/uncertainty.cpp",
-    "target": "replication/model/code/uncertainty.cpp",
-    "source_sha256": "8714cedc31020aa23742e672a64c4d103ed05895b34183c7d4b94beec4f96f1f",
-    "release_sha256": "8714cedc31020aa23742e672a64c4d103ed05895b34183c7d4b94beec4f96f1f"
+    "release_sha256": "8c34ea897d9fe19a1da5feb16dd528e59a52005320bcbd606d401e6c1472c774"
   },
   {
     "source": "Explorations/monthly_ARG_nominal_spot_JST_20261128/code/run.R",
@@ -57,7 +45,25 @@
     "source": "Explorations/monthly_ARG_nominal_spot_JST_20261128/code/monthly_arg_limit.cpp",
     "target": "replication/model/code/monthly_arg_limit.cpp",
     "source_sha256": "16a8312833a74d1ceb4ce37f9022db0c40a8c20c31eb8e40494858ae03fcc7d5",
-    "release_sha256": "16a8312833a74d1ceb4ce37f9022db0c40a8c20c31eb8e40494858ae03fcc7d5"
+    "release_sha256": "7eebdb2fa9ee1f9b7a34a20a7fd759626bda41b3304a0cf6bd6abcf7703b4a5e",
+    "additional_sources": [
+      {
+        "source": "Explorations/monthly_ARG_nominal_spot_JST_20261128/code/monthly_arg_measures.cpp",
+        "source_sha256": "efcb5d0f1afe606ad279b1f0c4ed6e2248ee2718ae19812befd4c8ef5a405488"
+      },
+      {
+        "source": "Explorations/monthly_ARG_nominal_spot_JST_20261128/code/uncertainty.cpp",
+        "source_sha256": "8714cedc31020aa23742e672a64c4d103ed05895b34183c7d4b94beec4f96f1f"
+      },
+      {
+        "source": "Explorations/HRR_nominal_reference_paper_20261128/code/conditional.cpp",
+        "source_sha256": "b4a508c529747901d22c6577f14237ff89688514cad4d105aea945c2f0438d9c"
+      },
+      {
+        "source": "Explorations/HRR_nominal_reference_paper_20261128/code/model_snapshot.h",
+        "source_sha256": "16a8312833a74d1ceb4ce37f9022db0c40a8c20c31eb8e40494858ae03fcc7d5"
+      }
+    ]
   },
   {
     "source": "Explorations/monthly_ARG_nominal_spot_JST_20261128/inputs/spot_tail_observations.csv",
@@ -351,7 +357,7 @@
     "source": "Explorations/HRR_nominal_reference_paper_20261128/code/prepare_inputs.R",
     "target": "replication/paper/code/prepare_inputs.R",
     "source_sha256": "30d24117cca1eeeccf4ccff3f47b723a516ed0701fb11770c9fe9181d10e2055",
-    "release_sha256": "f220b7f91cadba295c0fb93926e0b7656100f2958d1ae08150016ef2af2761bb"
+    "release_sha256": "8b103bc51d3521caf94d6a5a7896a841c1458cb3430155762d7aafe03a770427"
   },
   {
     "source": "Explorations/HRR_nominal_reference_paper_20261128/code/validate_inputs.R",
@@ -370,18 +376,6 @@
     "target": "replication/paper/code/update_diagnostics.R",
     "source_sha256": "353c48c32cabc1f1b56de30e9b0b1cb7bf8ab6c898f09be4ab94cf74e0c57cfb",
     "release_sha256": "d43da9f2fe2ca271a6a93fbae50699cdd4c0cb87a9bfe407f334ebf0dc3d64f7"
-  },
-  {
-    "source": "Explorations/HRR_nominal_reference_paper_20261128/code/conditional.cpp",
-    "target": "replication/paper/code/conditional.cpp",
-    "source_sha256": "b4a508c529747901d22c6577f14237ff89688514cad4d105aea945c2f0438d9c",
-    "release_sha256": "b4a508c529747901d22c6577f14237ff89688514cad4d105aea945c2f0438d9c"
-  },
-  {
-    "source": "Explorations/HRR_nominal_reference_paper_20261128/code/model_snapshot.h",
-    "target": "replication/paper/code/model_snapshot.h",
-    "source_sha256": "16a8312833a74d1ceb4ce37f9022db0c40a8c20c31eb8e40494858ae03fcc7d5",
-    "release_sha256": "16a8312833a74d1ceb4ce37f9022db0c40a8c20c31eb8e40494858ae03fcc7d5"
   },
   {
     "source": "Explorations/monthly_ARG_JST_HAC_comparison_20261128/inputs/hrr_spot_comparison.csv",

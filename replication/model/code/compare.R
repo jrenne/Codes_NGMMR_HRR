@@ -1,6 +1,5 @@
 script<-sub('^--file=','',grep('^--file=',commandArgs(),value=TRUE))
 source(file.path(dirname(normalizePath(script)),'setup.R'))
-Rcpp::sourceCpp(file.path(here,'monthly_arg_measures.cpp'),cacheDir=file.path(out,'rcpp_cache'))
 fits<-list(current=readRDS(file.path(out,'inputs/baseline_fit.rds')),nominal=readRDS(file.path(out,'results/fit.rds')))
 spotobs<-read.csv(file.path(out,'inputs/spot_observations.csv'))
 annualobs<-read.csv(file.path(out,'inputs/annual_forward_observations.csv'))

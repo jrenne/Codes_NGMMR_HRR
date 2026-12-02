@@ -333,3 +333,175 @@ List arg_extended_filter(NumericVector p,NumericVector frequencies,NumericVector
     _["negative_updates_by_lag"]=IntegerVector::create(projected_by_lag[0],projected_by_lag[1],projected_by_lag[2]),
     _["minimum_raw_intensity"]=minimum_raw,_["criterion"]="Probability-bin heteroscedastic extended Kalman approximation, no projection penalty");
 }
+
+// Payment-specific transforms for annual forward contracts.
+// E_t[M^R(t,payment) exp(-sum_{1:prefix} pi) exp(i*u*Ywindow)].
+// Inflation states are annualized log percentage points, so pi_month=r/1200.
+// prefix=0: real payment-forward; prefix=payment: nominal payment-forward;
+// prefix=window_start: annual-inflation reweighting of nominal forward quotes.
+Coeff window_raw(const Model& m,C u,int start,int end,int payment,int prefix) {
+  Coeff z;z.a=0;for(int j=0;j<3;++j)z.b[j]=0;
+  for(int t=payment;t>=1;--t) {
+    double w=(t>start&&t<=end)?1.0/(end-start):0;
+    C exposure=C(t<=prefix?-1.0/1200:0,0)+C(0,1)*u*w;
+    C v=z.b[0]+exposure;
+    z.a+=exposure*m.mean+.5*m.sigma*m.sigma*v*v+.5*m.transient*m.transient*exposure*exposure;
+    z.b[0]=m.rho*v;
+    for(int s=0;s<2;++s) {
+      C f=m.mark(s,-m.gamma,(s==0?1.0:-1.0)*exposure);
+      C arg=z.b[s+1]+f-C(1,0)+m.y[s],den=C(1,0)-m.eta[s]*arg;
+      if(!std::isfinite(std::abs(den))||(std::abs(u)==0&&den.real()<=0))stop("Mixed real/nominal horizon moment outside domain");
+      z.a-=m.nu[s]*std::log(den);
+      z.b[s+1]=(m.phi[s]/m.eta[s])*(C(1,0)/den-C(1,0));
+      double d=1-m.eta[s]*(m.y[s]+m.fa[s]-1);
+      z.a+=m.nu[s]*std::log(d);
+      z.b[s+1]-=(m.phi[s]/m.eta[s])*(1/d-1);
+    }
+  }
+  return z;
+}
+
+// [[Rcpp::export]]
+ComplexMatrix arg_window_coefficients(NumericVector p,ComplexVector frequencies,
+ int start,int end,int payment,int prefix) {
+  if(start<0||end<=start||payment<end||prefix<0||prefix>payment)stop("Invalid window/payment/prefix");
+  Model m(p);Coeff zero=window_raw(m,C(0,0),start,end,payment,prefix);
+  ComplexMatrix ans(frequencies.size(),4);
+  for(int i=0;i<frequencies.size();++i) {
+    Rcomplex ui=frequencies[i];Coeff z=window_raw(m,C(ui.r,ui.i),start,end,payment,prefix);
+    Rcomplex r;r.r=(z.a-zero.a).real();r.i=(z.a-zero.a).imag();ans(i,0)=r;
+    for(int k=0;k<3;++k){C b=z.b[k]-zero.b[k];r.r=b.real();r.i=b.imag();ans(i,k+1)=r;}
+  }
+  return ans;
+}
+
+
+// Probability and state derivatives used for uncertainty propagation.
+// [[Rcpp::export]]
+List arg_all_probability_derivatives(NumericVector p,NumericVector u,NumericVector weights,
+ NumericVector cuts,NumericMatrix states) {
+ Model m(p);int ng=u.size(),nt=states.nrow(),nc=cuts.size();
+ int starts[9]={0,0,0,60,0,60,0,0,60},ends[9]={60,120,60,120,120,120,60,120,120};
+ bool pricing[9]={true,true,false,false,false,true,true,true,true};
+ bool nominal[9]={false,false,false,false,false,false,true,true,true};
+ std::vector<Coeff> co[9];std::vector<C> kernels(ng*nc);
+ for(int h=0;h<9;++h){Coeff zero=backward(m,0,starts[h],ends[h],pricing[h],nominal[h]);
+  for(int j=0;j<ng;++j){Coeff z=backward(m,u[j],starts[h],ends[h],pricing[h],nominal[h]);z.a-=zero.a;
+   for(int k=0;k<3;++k)z.b[k]-=zero.b[k];co[h].push_back(z);}}
+ for(int j=0;j<ng;++j)for(int c=0;c<nc;++c)
+  kernels[nc*j+c]=weights[j]/(PI_ARG*u[j])*std::exp(C(0,-u[j]*cuts[c]));
+ NumericMatrix means(nt,9*nc);NumericVector derivatives(nt*9*nc*3);
+ derivatives.attr("dim")=IntegerVector::create(nt,9*nc,3);
+ for(int t=0;t<nt;++t)for(int h=0;h<9;++h)for(int c=0;c<nc;++c){
+  int col=h*nc+c;means(t,col)=.5;
+  for(int j=0;j<ng;++j){const Coeff& z=co[h][j];
+   C cf=std::exp(z.a+z.b[0]*states(t,0)+z.b[1]*states(t,1)+z.b[2]*states(t,2));
+   C v=kernels[nc*j+c]*cf;means(t,col)-=std::imag(v);
+   for(int k=0;k<3;++k)derivatives[t+nt*col+nt*9*nc*k]-=std::imag(v*z.b[k]);}}
+ return List::create(_["cdf"]=means,_["gradient"]=derivatives);
+}
+
+
+// Derivatives at v=0 of E[exp(i*u*average_inflation+v*loss)].
+// component: 0=both disaster losses, 1=high loss, 2=low loss,
+// 3=high count, 4=low count. No re-estimation or pricing tilt.
+struct JointJet { Coeff z[3]; };
+JointJet joint_jet(const Model& m,double u,int start,int end,int loss_start,int loss_end,int component) {
+  JointJet j;
+  for(int k=0;k<3;++k){j.z[k].a=0;for(int s=0;s<3;++s)j.z[k].b[s]=0;}
+  for(int t=std::max(end,loss_end);t>=1;--t) {
+    double w=(t>start && t<=end)?1.0/(end-start):0;
+    C v=j.z[0].b[0]+C(0,u*w);
+    j.z[0].a+=C(0,u*w*m.mean)+.5*m.sigma*m.sigma*v*v-.5*m.transient*m.transient*u*u*w*w;
+    j.z[0].b[0]=m.rho*v;
+    for(int s=0;s<2;++s) {
+      C f=m.mark(s,0,C(0,(s==0?1:-1)*u*w)),f1=0,f2=0;
+      bool active=t>loss_start && t<=loss_end;
+      bool loss=component==0 || component==s+1;
+      bool count=component==s+3;
+      if(active && loss) {
+        double q=m.beta[s]*m.mu[s];
+        if(s==0 || std::isinf(m.kappa[s])){f1=f*q;f2=f*(q*q+m.theta*q);}
+        else {
+          // Retained low-inflation marks have gamma shape one.
+          if(m.kappa[s]!=1)stop("Diagnostic expects exponential random marks");
+          f1=f*f*q;f2=2.0*f*f*f*q*q+f*f*m.theta*q;
+        }
+      }
+      if(active && count){f1=f;f2=f;}
+      C arg=j.z[0].b[s+1]+f-C(1,0),d=C(1,0)-m.eta[s]*arg;
+      C a1=j.z[1].b[s+1]+f1,a2=j.z[2].b[s+1]+f2;
+      j.z[0].a-=m.nu[s]*std::log(d);
+      j.z[1].a+=m.nu[s]*m.eta[s]*a1/d;
+      j.z[2].a+=m.nu[s]*(m.eta[s]*a2/d+m.eta[s]*m.eta[s]*a1*a1/(d*d));
+      j.z[0].b[s+1]=m.phi[s]*arg/d;
+      j.z[1].b[s+1]=m.phi[s]*a1/(d*d);
+      j.z[2].b[s+1]=m.phi[s]*(a2/(d*d)+2*m.eta[s]*a1*a1/(d*d*d));
+    }
+  }
+  return j;
+}
+
+// [[Rcpp::export]]
+List conditional_loss_moments(NumericVector p,NumericVector frequencies,NumericVector weights,
+  NumericVector cutoffs,NumericMatrix states,int start,int end,int loss_start,int loss_end,int component=0) {
+  Model m(p);int n=states.nrow(),nc=cutoffs.size();
+  NumericMatrix probability(n,nc),first(n,nc),second(n,nc),unconditional(n,2);
+  JointJet z0=joint_jet(m,0,start,end,loss_start,loss_end,component);
+  for(int i=0;i<n;++i) {
+    C v[3];for(int k=0;k<3;++k){v[k]=z0.z[k].a;for(int s=0;s<3;++s)v[k]+=z0.z[k].b[s]*states(i,s);}
+    unconditional(i,0)=v[1].real();unconditional(i,1)=(v[2]+v[1]*v[1]).real();
+    for(int c=0;c<nc;++c){probability(i,c)=.5;first(i,c)=.5*unconditional(i,0);second(i,c)=.5*unconditional(i,1);}
+  }
+  for(int g=0;g<frequencies.size();++g) {
+    double u=frequencies[g];JointJet z=joint_jet(m,u,start,end,loss_start,loss_end,component);
+    for(int i=0;i<n;++i) {
+      C v[3];for(int k=0;k<3;++k){v[k]=z.z[k].a;for(int s=0;s<3;++s)v[k]+=z.z[k].b[s]*states(i,s);}
+      C cf=std::exp(v[0]),cf1=cf*v[1],cf2=cf*(v[2]+v[1]*v[1]);
+      for(int c=0;c<nc;++c) {
+        C kernel=weights[g]/(PI_ARG*u)*std::exp(C(0,-u*cutoffs[c]));
+        probability(i,c)+=std::imag(kernel*cf);
+        first(i,c)+=std::imag(kernel*cf1);second(i,c)+=std::imag(kernel*cf2);
+      }
+    }
+  }
+  return List::create(_["probability"]=probability,_["first"]=first,_["second"]=second,_["unconditional"]=unconditional);
+}
+
+Coeff joint_laplace(const Model& m,double u,int start,int end,int loss_start,int loss_end,double tilt) {
+  Coeff z;z.a=0;for(int s=0;s<3;++s)z.b[s]=0;
+  for(int t=std::max(end,loss_end);t>=1;--t) {
+    double w=(t>start && t<=end)?1.0/(end-start):0;
+    C v=z.b[0]+C(0,u*w);
+    z.a+=C(0,u*w*m.mean)+.5*m.sigma*m.sigma*v*v-.5*m.transient*m.transient*u*u*w*w;
+    z.b[0]=m.rho*v;
+    for(int s=0;s<2;++s) {
+      C f=m.mark(s,(t>loss_start && t<=loss_end)?-tilt:0,C(0,(s==0?1:-1)*u*w));
+      C arg=z.b[s+1]+f-C(1,0),den=C(1,0)-m.eta[s]*arg;
+      z.a-=m.nu[s]*std::log(den);z.b[s+1]=m.phi[s]*arg/den;
+    }
+  }
+  return z;
+}
+
+// [[Rcpp::export]]
+List conditional_loss_laplace(NumericVector p,NumericVector frequencies,NumericVector weights,
+  NumericVector cutoffs,NumericMatrix states,int start,int end,int loss_start,int loss_end,double tilt) {
+  Model m(p);int n=states.nrow(),nc=cutoffs.size();
+  NumericMatrix weighted_probability(n,nc);NumericVector marginal(n);
+  Coeff zero=joint_laplace(m,0,start,end,loss_start,loss_end,tilt);
+  for(int i=0;i<n;++i) {
+    C v=zero.a;for(int s=0;s<3;++s)v+=zero.b[s]*states(i,s);
+    marginal[i]=std::exp(v.real());
+    for(int c=0;c<nc;++c)weighted_probability(i,c)=.5*marginal[i];
+  }
+  for(int g=0;g<frequencies.size();++g) {
+    double u=frequencies[g];Coeff z=joint_laplace(m,u,start,end,loss_start,loss_end,tilt);
+    for(int i=0;i<n;++i) {
+      C v=z.a;for(int s=0;s<3;++s)v+=z.b[s]*states(i,s);
+      C cf=std::exp(v);
+      for(int c=0;c<nc;++c)weighted_probability(i,c)+=std::imag(weights[g]/(PI_ARG*u)*std::exp(C(0,-u*cutoffs[c]))*cf);
+    }
+  }
+  return List::create(_["weighted_probability"]=weighted_probability,_["marginal"]=marginal);
+}

@@ -30,32 +30,3 @@ coefficients <- function(p,g,all=FALSE) {
 }
 
 evaluate_cdfs <- function(co,p,g,cuts,states) lapply(co,function(cc)arg_cdf(cc,g$u,g$w,cuts,states))
-
-consumption_variance <- function(p,state,H=60,stationary=FALSE) {
- v <- H*(.04767265/sqrt(60))^2
- for(s in 0:1) {
-  j <- 7+6*s; rate<-p[j];phi<-p[j+1];eta<-p[j+2]
-  mu<-p[j+3];kappa<-p[j+4];beta<-p[j+5]
-  nu<-rate*(1-phi)/eta;previous<-if(stationary)rate else state[s+2]
-  sum_lambda<-var_sum<-0
-  for(t in seq_len(H)) {
-   innovation_var<-nu*eta^2+2*phi*eta*previous
-   previous<-rate*(1-phi)+phi*previous;sum_lambda<-sum_lambda+previous
-   var_sum<-var_sum+innovation_var*((1-phi^(H-t+1))/(1-phi))^2
-  }
-  if(stationary)var_sum<-var_sum+nu*(eta/(1-phi))^2*(phi*(1-phi^H)/(1-phi))^2
-  mean_mark<-beta*kappa*mu
-  var_mark<-p['theta']*mean_mark+beta^2*kappa*(kappa+1)*mu^2
-  v<-v+var_mark*sum_lambda+mean_mark^2*var_sum
- }
- unname(v)
-}
-
-systematic <- function(w,uniform=runif(1)) {
- n<-length(w);u<-(uniform+0:(n-1))/n
- findInterval(u,cumsum(w))+1L
-}
-
-# The earlier particle filter uses a different observation model. It is kept
-# in the previous exploration and must not silently be used with this panel.
-particle_filter <- function(...) stop('Particle validation requires the new probability-bin observation model; use the compiled extended filter here.')

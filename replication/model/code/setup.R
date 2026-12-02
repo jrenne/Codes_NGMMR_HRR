@@ -1,6 +1,6 @@
 local_file<-tryCatch(sys.frame(1)$ofile,error=function(e)NULL)
-source(file.path(dirname(normalizePath(local_file)),'common.R'))
-Rcpp::sourceCpp(file.path(here,'monthly_arg_limit.cpp'),cacheDir=file.path(out,'rcpp_cache'))
+source(file.path(dirname(normalizePath(local_file)),'common.R'),local=TRUE)
+Rcpp::sourceCpp(file.path(here,'monthly_arg_limit.cpp'),cacheDir=file.path(out,'rcpp_cache'),env=environment())
 panel<-readRDS(file.path(out,'inputs/panel_heteroscedastic.rds'))
 reference<-readRDS(file.path(out,'inputs/baseline_fit.rds'))
 targets<-readRDS(file.path(out,'inputs/JST_moments.rds'))
